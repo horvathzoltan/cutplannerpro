@@ -192,4 +192,17 @@ public:
         return ok;
     }
 
+
+    inline void*
+    GetCollectionPtr(
+        void* object,
+        const MetaField& field)
+    {
+        return
+            field.GetPtr(
+                reinterpret_cast<char*>(object));
+    }
+
+
+
 };

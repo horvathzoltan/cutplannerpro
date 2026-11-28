@@ -399,6 +399,26 @@ bool WorkSheetSummaryRepository::loadFromFile(
     zInfo("\n***\n***\n***");
     zInfo("WorkSheetSummaryRepository::loadFromFile START");
 
+
+    zInfo(
+        "\n=== WORKSHEET ORDER META start ===");
+
+    for(const auto& field :
+         WorkSheetOrderInfo::Meta().fieldsRef())
+    {
+        zInfo(
+            QString(
+                "%1 kind=%2 accessor=%3")
+                .arg(field.name)
+                .arg((int)field.kind)
+                .arg(field.collectionAccessor != nullptr));
+    }
+
+
+    zInfo(
+        "\n=== WORKSHEET ORDER META end ===");
+
+
     QFile f(filePath);
 
     if(f.open(
@@ -430,6 +450,36 @@ bool WorkSheetSummaryRepository::loadFromFile(
 
             const auto& root = doc.data.last();
 
+            zInfo(
+                "\n=== SUMMARY NODE TEST ===");
+
+            auto summary =
+                Materialize<
+                    WorkSheetSummary>(
+                    root);
+
+            zInfo(
+                QString(
+                    "summary orders=%1")
+                    .arg(
+                        summary.orders.size()));
+
+            for(int orderIndex = 0;
+                 orderIndex < summary.orders.size();
+                 ++orderIndex)
+            {
+                const auto& order =
+                    summary.orders[orderIndex];
+
+                zInfo(
+                    QString(
+                        "order[%1] materials=%2")
+                        .arg(
+                            orderIndex)
+                        .arg(
+                            order.materials.size()));
+            }
+
             auto ordersIt =
                 root.children.find("orders");
 
@@ -442,6 +492,8 @@ bool WorkSheetSummaryRepository::loadFromFile(
                 auto materialsIt =
                     firstOrder.children.find(
                         "materials");
+
+
 
                 if(materialsIt != firstOrder.children.end()
                     && !materialsIt->isEmpty())
@@ -464,45 +516,75 @@ bool WorkSheetSummaryRepository::loadFromFile(
                                 .arg(v.value.metaType().name()));
                     }
 
-                    WorkSheetMaterialInfo material;
 
-                    bool ok = Materialize(materialNode,material);
-
-                    zInfo(
-                        QString(
-                            "Materialize result=%1")
-                            .arg(ok));
+                    auto material2 =Materialize<WorkSheetMaterialInfo>(materialNode);
 
                     zInfo(
                         QString(
-                            "Materialized length=%1")
+                            "Materialized2 length=%1")
                             .arg(
-                                material.cutLengthMm));
+                                material2.cutLengthMm));
 
-                    const MaterialMaster* mat = MaterialRegistry::instance().findById(material.materialId);
-                    auto msg = mat?mat->toReportLabel():"<unknown material>";
-
+                    const MaterialMaster* mat2 =
+                        MaterialRegistry::instance()
+                            .findById(
+                                material2.materialId);
 
                     zInfo(
                         QString(
-                            "Materialized materialId=%1 \n%2")
-                            .arg(material.materialId.toString())
-                            .arg(msg)
-                        );
+                            "Materialized2 materialId=%1\n%2")
+                            .arg(
+                                material2.materialId.toString())
+                            .arg(
+                                mat2
+                                    ? mat2->toReportLabel()
+                                    : "<unknown material>"));
 
 
+                    zInfo(
+                        "\n=== ORDER NODE TEST ===");
 
+                    auto order =
+                        Materialize<
+                            WorkSheetOrderInfo>(
+                            firstOrder);
+
+                    zInfo(
+                        QString(
+                            "materials count=%1")
+                            .arg(
+                                order.materials.size()));
+
+                    for(int i = 0;
+                         i < order.materials.size();
+                         ++i)
+                    {
+                        const auto& material =
+                            order.materials[i];
+
+                        const MaterialMaster* mat =
+                            MaterialRegistry::instance()
+                                .findById(
+                                    material.materialId);
+
+                        zInfo(
+                            QString(
+                                "material[%1] length=%2 id=%3")
+                                .arg(i)
+                                .arg(material.cutLengthMm)
+                                .arg(material.materialId.toString()));
+
+                        zInfo(
+                            mat
+                                ? mat->toReportLabel()
+                                : "<unknown material>");
+                    }
                 }
             }
         }
-
         zInfo("WorkSheetSummaryRepository::loadFromFile END");
         zInfo("\n***\n***\n***");
-
     }
-
-
-
     return false;
 }
 

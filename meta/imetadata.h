@@ -1,6 +1,7 @@
 #pragma once
 
 #include "meta/metafield.h"
+#include "imetafactory.h"
 #include <QMap>
 #include <QString>
 
@@ -17,4 +18,7 @@ public:
     virtual const QList<MetaField>& fieldsRef() const = 0;
 
     virtual void Finalize() = 0;
+
+    virtual const IMetaFactory*
+    Factory() const = 0;
 };

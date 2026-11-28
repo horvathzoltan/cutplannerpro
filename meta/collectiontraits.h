@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QList>
+#include <QVector>
 
 // Collection type introspection utilities.
 // Used by MetaField to determine collection element type.
@@ -23,3 +24,11 @@ struct CollectionTraits<QList<T>>
 
     using ItemType = T;
 };
+
+// template<typename T>
+// struct CollectionTraits<QVector<T>>
+// {
+//     static constexpr bool IsCollection = true;
+
+//     using ItemType = T;
+// };

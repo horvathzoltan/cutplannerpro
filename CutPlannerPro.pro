@@ -244,10 +244,13 @@ HEADERS += \
     meta/enumtraits.h \
     meta/icollectionaccessor.h \
     meta/imetadata.h \
+    meta/imetadata_helper.h \
+    meta/imetafactory.h \
     meta/meta.h \
     meta/meta_log.h \
     meta/metadiscovery.h \
     meta/metadumpworker.h \
+    meta/metafactory.h \
     meta/metafield.h \
     meta/metahelpers.h \
     meta/metareference.h \

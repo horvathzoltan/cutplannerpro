@@ -2,7 +2,6 @@
 
 #include <typeindex>
 
-
 class ICollectionAccessor
 {
 public:
@@ -15,6 +14,9 @@ public:
     virtual const void* ItemAt(
         const void* collection,
         int index) const = 0;
+
+    virtual void* AppendNew(
+        void* collection) const = 0;
 
     virtual std::type_index ItemType() const = 0;
 };

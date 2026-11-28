@@ -13,6 +13,7 @@
 #include "imetadata.h"
 #include "metaregistry.h"
 #include "qlistaccessor.h"
+#include "metafactory.h"
 #include "meta/typeadapter/typecsv_binding.h"
 
 //#define AddMetaField(b) _meta.AddField(#b, QMetaType::fromType<decltype(_meta._instance.b)>(), (char*)(&_meta._instance.b));
@@ -315,7 +316,18 @@ private:
         return nullptr;
     }
 
+    static MetaFactory<T> _factory;
+
 public:
+
+public:
+
+    const IMetaFactory*
+    Factory() const override
+    {
+        return &_factory;
+    }
+
     // AddMetaRef-ben használjuk az indexét
     int GetMetaFieldIx(const QString& name){
         int L= _fields.count();
@@ -617,5 +629,6 @@ public:
 };
 
 
-
+template<typename T>
+MetaFactory<T> MetaData<T>::_factory;
 

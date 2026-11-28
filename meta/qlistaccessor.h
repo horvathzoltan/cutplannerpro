@@ -38,4 +38,20 @@ public:
     {
         return typeid(T);
     }
+
+
+    void* AppendNew(
+        void* collection) const override
+    {
+        auto* list =
+            static_cast<
+                QList<T>*>(
+                collection);
+
+        list->append(
+            T{});
+
+        return
+            &list->last();
+    }
 };

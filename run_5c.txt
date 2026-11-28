@@ -1,353 +1,4 @@
-Szerintem a tegnapi terv meglepően jól öregedett. 🙂
 
-Nem új terv kell, hanem egy státuszfelülvizsgálat, hogy mi készült el, mi részben készült el, és mi előttünk van még.
-
-1. mérföldkő állapota
-Cél
-RBCSV file
- ↓
-RbCsvDocument
- ↓
-Dump
- ↓
-Log
-
-Állapot
-
-🟢 Folyamatban, jó úton halad.
-
-Még nem kész.
-
-1. Parser osztály
-Terv
-class RbCsvImportParser
-{
-public:
-    static RbCsvDocument Parse(
-        const QString& text);
-};
-
-Állapot
-
-✅ Kész
-
-2. Fájl kettévágása
-Terv
-#SCHEMA
-...
-#DATA
-...
-
-
-szétválasztás.
-
-Állapot
-
-✅ Kész
-
-Bizonyíték:
-
-INFO:RBCSV schema lines: 9
-INFO:RBCSV data lines: 9969
-
-3. Sor parser
-Terv
-2815;Bor M.;1;450
-
-
-↓
-
-QStringList
-
-Állapot
-
-🟡 Gyakorlatilag kész, de implicit.
-
-Jelenleg:
-
-line.split(';',Qt::KeepEmptyParts);
-
-
-több helyen.
-
-Még nincs külön:
-
-RbCsvRowParser
-
-
-osztály.
-
-De a funkcionalitás megvan.
-
-Én egyelőre nem bontanám külön.
-
-4. Sor típus felismerés
-Terv
-LineType
-{
-    Empty,
-    SectionBegin,
-    SectionEnd,
-    Record
-}
-
-Állapot
-
-🟡 Részben kész.
-
-Jelenleg:
-
-IsSectionBegin()
-
-
-létezik.
-
-line.startsWith("END")
-
-
-létezik.
-
-De nincs még egységes:
-
-LineType Detect(...)
-
-
-függvény.
-
-5. Schema parser
-Terv
-
-Schema →
-
-RbCsvImportNode
-
-
-fa.
-
-Állapot
-
-✅ Első verzió kész.
-
-Bizonyíték:
-
-[schema]
-  [orders]
-    [materials]
-
-
-és:
-
-0=filePath
-1=fileName
-...
-
-5/a. Schema rekordok
-Terv
-0 -> externalReference
-1 -> ownerName
-
-Állapot
-
-✅ Kész
-
-5/b. Schema lookup
-Terv
-
-Schema-ból tudjuk:
-
-0 -> externalReference
-
-Állapot
-
-✅ Kész
-
-Ezt bizonyítja:
-
-BuildDataRecord()
-
-6. BuildDataRecord
-Terv
-2826;Generálkiv., Pécs;1;700
-
-
-↓
-
-{
-    externalReference=2826
-    ownerName=Generálkiv., Pécs
-    quantity=1
-    fullWidthMm=700
-}
-
-Állapot
-
-✅ Kész
-
-Bizonyított.
-
-A log ezt egyértelműen mutatja:
-
-BuildDataRecord fields=4
-
-externalReference=2826
-ownerName=Generálkiv., Pécs
-quantity=1
-fullWidthMm=700
-
-7. Hierarchia visszaépítése stackkel
-Terv
-QStack<RbCsvImportNode*>
-
-
-és:
-
-orders
- ↓
-push
-
-END # orders
- ↓
-pop
-
-Állapot
-
-🔴 Nincs kész.
-
-Ez szerintem MOST a legfontosabb hiányzó elem.
-
-Miért?
-
-A jelenlegi schema parser:
-
-RbCsvImportNode* current
-
-
-modellt használ.
-
-És:
-
-END
-
-
-sorokat ignorálja.
-
-Ez addig működik, amíg:
-
-root
- └─ orders
-      └─ materials
-
-
-van.
-
-De általános esetben nem.
-
-8. Data parser
-Terv
-dataLines
- ↓
-document.data
-
-Állapot
-
-🔴 Még nincs.
-
-Ez a következő nagy feladat.
-
-9. Parser validáció
-Terv
-
-Ellenőrizni:
-
-túl sok END
-
-nyitva maradt szekció
-
-ismeretlen szekció
-
-Állapot
-
-🔴 Nincs.
-
-A terv legnagyobb felismerése
-
-Ez tegnap még csak hipotézis volt.
-
-Ma már bizonyított.
-
-✅ Működik:
-
-Schema
- ↓
-index -> mezőnév
- ↓
-Data
- ↓
-mezőnév -> érték
-
-
-A BuildDataRecord() ezt gyakorlatilag igazolta.
-
-Amit MOST nem csinálnék
-
-Továbbra sem:
-
-MetaValue
-
-FromMetaValues
-
-WorkSheetSummary
-
-Migration
-
-
-Mert még nincs kész:
-
-RBCSV file
- ↓
-RbCsvDocument
-
-Szerintem a következő helyes sorrend
-Következő patch
-
-Schema parser stackesítése.
-
-QStack<RbCsvImportNode*>
-
-
-bevezetése.
-
-Az END # ... sorok tényleges kezelése.
-
-Utána
-
-Data parser.
-
-QStringList dataLines
- ↓
-document.data
-
-Utána
-
-Parser validáció.
-
-Utána
-
-Az első milestone teljesül:
-
-RBCSV file
- ↓
-RbCsvDocument
- ↓
-Dump
-
-
-Őszintén szerintem most kb. 65-70%-nál járunk az első milestone felé vezető úton. A legnagyobb technikai kockázat, a schema-alapú mezőfeloldás (BuildDataRecord) már kipipálható. Innentől a fő munka a stackes hierarchiaépítés és a DATA blokk tényleges feldolgozása lesz. 🚀
-
-
-
-
-Nagyon jó ötlet. Inkább csináljunk egy projekt audit táblát, ne csak "kész / nincs kész" listát.
 
 Tervpont                   Eredeti cél                    Állapot     Kell még?       Megjegyzés
 --------------------------------------------------------------------------------------------------------------
@@ -433,585 +84,648 @@ Pointer stability          Realloc biztonság             ✅ Kész      ✅ Ige
 
 Data tree dump audit       Valós adatok ellenőrzése      ✅ Kész      ❌ Nem          Több száz rekord validálva
 
-Meta materializer          Node -> MetaValue             ❌ Nincs     ✅ Igen         Következő nagy mérföldkő
-
-MetaValue                  RBCSV -> Meta                 ❌ Nincs     ✅ Igen         Materializer része
-
-Meta type conversion       QString -> valódi típus       ❌ Nincs     ✅ Igen         int, enum, bool, QDate stb.
-
-FromMetaValues             Meta -> Objektum              ❌ Nincs     ✅ Igen         Materializer használja
-
-Collection materializer    QList child kezelés           ❌ Nincs     ✅ Igen         orders/materials feltöltés
-
-Composition materializer   Beágyazott objektumok         ❌ Nincs     ✅ Igen         MetaFieldKind::Composition
-
-WorkSheetMaterialInfo      Objektumépítés                ❌ Nincs     ✅ Igen         Első materializer célpont
-
-WorkSheetOrderInfo         Objektumépítés                ❌ Nincs     ✅ Igen         Második lépcső
-
-WorkSheetSummary           Objektumépítés                ❌ Nincs     ✅ Igen         Végső cél
-
+Meta materializer          Node -> Objektum            ✅ Kész      ✅ Igen
+MetaValue                  Korábbi terv                ❌ Nem kell  ❌ Nem
+Meta type conversion       QVariant alapú              ✅ Kész      ✅ Igen
+FromMetaValues             Korábbi terv                ❌ Nem kell  ❌ Nem
+Collection materializer    QList child kezelés         ✅ Kész      ✅ Igen
+Composition materializer   Rekurzív composition        ✅ Kész      ✅ Igen
+WorkSheetMaterialInfo      Objektumépítés              ✅ Kész      ✅ Igen
+WorkSheetOrderInfo         Objektumépítés              ✅ Kész      ✅ Igen
+WorkSheetSummary           Objektumépítés              ✅ Kész      ✅ Igen
+MaterializeNode            Rekurzív motor              ✅ Kész      ✅ Igen
+Single composition         Nem collection composition  ❌ Nincs     ✅ Igen
+MetaFactory                Runtime példányosítás       🟡 Halasztva 🟡 Talán
+MetaRegistry Create        Runtime create              🟡 Halasztva 🟡 Talán
 Migráció                   Schema migration              ❌ Nincs     ❌ Nem          Később
 
 Normalization              Domain utófeldolgozás         ❌ Nincs     ❌ Nem          Később
+Szerintem most már olyan állapotban van a rendszer, hogy a "proof of concept" szakaszból át lehet lépni a konszolidációs és általánosítási szakaszba.
 
-Ami külön érdekes
+A legfontosabb felismerés a friss logból:
 
-Van néhány pont, ami a tervben szerepelt, de ma már szerintem nem prioritás.
+summary orders=13
 
-Elem	Akkor	MostKülön RbCsvRowParser osztály	Jó ötlet volt	Nem szükséges
-LineType enum	Jó ötlet	Nem biztos, hogy kell
-Schema parser refaktor	Szükségesnek tűnt	Jelenleg működik
-Mi van valójában kész?
-
-Ha az eredeti célt nézzük:
-
-RBCSV file
- ↓
-RbCsvDocument
- ↓
-Dump
-
-
-akkor szerintem így állunk:
-
-RBCSV file
- ↓
-schema
- ✅
-
-data
- ❌
-
-dump
- ✅
-
-
-Vagyis:
-
-schema ág: ~90%
-data ág: 0-10%
-
-Mi a következő helyes feladat?
-
-Szerintem nem a validáció.
-
-Nem a migráció.
-
-Nem a meta.
-
-Nem a WorkSheetSummary.
-
-Hanem:
-
-Data parser
-
-
-Ehhez pedig először:
-
-QStack<RbCsvImportNode*>
-
-
-és
-
-push()
-pop()
-END # ...
-
-
-mechanizmus.
-
-Amit ma már bizonyítottunk
-
-Ez volt a legnagyobb technikai kockázat:
-
-Schema
- ↓
-index -> field name
- ↓
-Data row
- ↓
-field name -> value
-
-
-A BuildDataRecord() log alapján ez kipipálható:
-
-✅ Megoldott probléma.
-
-Ha prioritási sorrendet kellene mondanom:
-
-Stackes parser
-Data parser
-document.data feltöltés
-Dump a data oldalra
-Parser-validáció
-
-és csak utána bármi más. Szerintem ezzel az első milestone már valóban befejezhető lesz. 🚀
-
-
-
-
-
-
-
-
-
-
-
-
-
-Szerintem most először érdemes szétválasztani a tervezési mérföldköveket és a konkrét patcheket, mert tegnap még a "Materialize a scalar field-eket" korszakban voltunk, ma viszont már bebizonyítottuk, hogy:
-
-RbCsvImportNode
-    ->
-MetaField lookup
-    ->
-csvBinding->fromCsv()
-    ->
-domain objektum
-
-
-működik.
-
-A materializer valódi végcélja tehát:
-
-WorkSheetSummary summary =
-    Materialize<WorkSheetSummary>(
-        rootNode);
-
-
-ahol a materializer:
-
-létrehozza a root objektumot
-feltölti a scalar mezőket
-létrehozza az order objektumokat
-feltölti az order scalar mezőit
-létrehozza a material objektumokat
-feltölti a material mezőit
-a kollekciókba behelyezi őket
-visszatér a teljes gráffal
-
-sehol:
-
-WorkSheetOrderInfo order;
-WorkSheetMaterialInfo material;
-
-
-nem szerepel kézzel.
-
-1. Mérföldkő: Scalar materializer
-Cél
-
-Bizonyítani:
-
-RbCsvImportNode
-    ->
-T
-
-
-ahol T nem tartalmaz compositon-t.
-
-Állapot
-✅ KÉSZ
-
-
-A mostani log ezt bizonyítja:
-
-cutLengthMm=3465
-materialId=NP-T
-
-↓
-
-WorkSheetMaterialInfo
-
-2. Mérföldkő: Objektum létrehozás a materializerben
-Cél
-
-A materializer maga készítse a példányt.
-
-Most:
-
-T object;
-Materialize(node,object);
-
-
-Cél:
-
-T object =
-    Materialize<T>(node);
-
-Patch A1
-
-Új overload:
-
-template<typename T>
-T Materialize(
-    const RbCsvImportNode& node)
-{
-    T object;
-
-    Materialize(
-        node,
-        object);
-
-    return object;
-}
-
-Elvárt teszt
-auto material =
-    Materialize<
-        WorkSheetMaterialInfo>(
-        materialNode);
-
-Eredmény
-✅ első truly self-materializing API
-
-3. Mérföldkő: Meta alapú composition felismerés
-Cél
-
-A materializer felismerje:
-
-MetaFieldKind::Composition
-
-
-mezőket.
-
-Patch B1
-
-Új helper:
-
-bool IsComposition(
-    const MetaField& field);
-
-
-bár valójában:
-
-field.kind
-
-
-már tudja.
-
-Patch B2
-
-Materialize scalar mezők:
-
-most:
-
-for(field : meta.fieldsRef())
-
-
-↓
-
-szétválasztani:
-
-Value
-Composition
-
-
-ágakra.
-
-Elvárt állapot
-MetaFieldKind::Value
-
-
-továbbra is működik.
-
-MetaFieldKind::Composition
-
-
-még logol.
-
-4. Mérföldkő: Child lookup
-Cél
-
-Meta mezőnév
-
-↓
-
-ImportNode gyermek
-
-leképzés.
-
-Példa:
-
-materials
-
-
-↓
-
-node.children["materials"]
-
-Patch C1
-
-Új helper:
-
-const QList<RbCsvImportNode>*
-FindChildren(
-    const RbCsvImportNode& node,
-    const MetaField& field);
-
-Teszt
-field.name == "materials"
-
-
-↓
-
-6 child node
-
-5. Mérföldkő: Generikus objektumgyártás meta alapján
-
-Ez a projekt kulcspontja.
-
-Cél
-
-Ne legyen:
-
-Materialize<WorkSheetMaterialInfo>
-Materialize<WorkSheetOrderInfo>
-
-
-speciális kód.
-
-Ehhez kell:
-
-MetaRegistry
-
-
-amit tegnap végre értelmeztünk.
-
-Van:
-
-field.itemType
-
-
-és
-
-MetaRegistry::Find(...)
-
-
-De hiányzik:
-
-CreateInstance(type)
-
-Patch D1
-
-Meta rendszer bővítés
-
-Valamelyik új struktúra:
-
-struct IMetaFactory
-{
-    virtual void* Create() const = 0;
-};
-
-
-vagy
-
-template<typename T>
-struct MetaFactory
-
-Patch D2
-
-MetaRegistry
-
-ne csak:
-
-Find()
-
-
-tudjon,
-
-hanem:
-
-Create()
-
-
-is.
-
-Cél
-
-Ez működjön:
-
-field.itemType
-    ->
-WorkSheetMaterialInfo
-
-
-↓
-
-új példány.
-
-6. Mérföldkő: Collection materialization
-Cél
-
-Ez:
-
-QVector<WorkSheetMaterialInfo>
-
-
-automatikusan feltöltődjön.
-
-Patch E1
-
-Collection write API
-
-A jelenlegi meta rendszer tud olvasni:
-
-QListAccessor
-
-
-Nem tud írni.
-
-Új interfész:
-
-class ICollectionAccessor
-{
-public:
-
-    virtual void AppendDefault(
-        void* collection) const = 0;
-
-    virtual void* MutableItemAt(
-        void* collection,
-        int index) const = 0;
-};
-
-Patch E2
-
-QListAccessor bővítés
-
-list->append(T{});
-
-Patch E3
-
-Materializer:
-
-child node
-    ↓
-append
-    ↓
-MutableItemAt
-    ↓
-rekurzív Materialize
-
-7. Mérföldkő: Rekurzív composition materializer
-Cél
-
-Ez működjön:
-
-WorkSheetOrderInfo
-
-
-↓
-
-materials
-
-
-↓
-
-WorkSheetMaterialInfo
-
-Patch F1
-
-Új belső függvény:
-
-MaterializeNode(
-    node,
-    meta,
-    object);
-
-Patch F2
-
-Value ág
-
-(már kész)
-
-Patch F3
-
-Composition ág
-
-(új)
-
-8. Mérföldkő: WorkSheetOrderInfo
-Teszt
-auto order =
-    Materialize<
-        WorkSheetOrderInfo>(
-        orderNode);
-
-Elvárt
-externalReference
-ownerName
-quantity
+order[0] materials=2
 ...
-materials[6]
+order[12] materials=2
 
 
-helyes.
+Ez nem egyszerűen egy újabb patch sikerét jelenti.
 
-9. Mérföldkő: WorkSheetSummary
-Teszt
+Ez azt jelenti, hogy a teljes eredeti cél:
+
 auto summary =
     Materialize<
         WorkSheetSummary>(
-        rootNode);
+        root);
 
-Elvárt
-filePath
-fileName
-fileHash
-presence
 
-orders[3]
+már működik.
 
-materials összesen:
-18
+Javasolt befejezési terv
+Fázis 1 - Stabilizálás
+STEP 1
 
-Végső implementációs/patching terv
-PATCH A1
-Materialize<T>(node) overload
+Materializer debug logok kiszervezése.
 
-PATCH B1
-Value/Composition ágak szétválasztása
+Most tele van ilyennel:
 
-PATCH C1
-FindChildren()
+Composition field: ...
+field=...
+meta=...
 
-PATCH D1
-MetaFactory koncepció
 
-PATCH D2
-MetaRegistry Create()
+Ezek bizonyításra kellettek.
 
-PATCH E1
-ICollectionAccessor író API
+Helyettük:
 
-PATCH E2
-QListAccessor append + mutable access
+if(MetaLog::Materializer)
+{
+    ...
+}
 
-PATCH F1
-Rekurzív MaterializeNode()
+STEP 2
 
-PATCH F2
+Materializer helper-ek szétválasztása.
+
+Most minden egy függvényben van:
+
+MaterializeNode()
+
+
+Javaslat:
+
+MaterializeValueField()
+
+MaterializeCollectionComposition()
+
+MaterializeSingleComposition()
+
+MaterializeNode()
+
+STEP 3
+
+Single composition ág előkészítése.
+
+Most:
+
+if(field.collectionAccessor)
+{
+    ...
+}
+
+
+van.
+
+Egészítsük ki:
+
+if(field.collectionAccessor)
+{
+    MaterializeCollectionComposition(...);
+}
+else
+{
+    MaterializeSingleComposition(...);
+}
+
+
+A második ág egyelőre:
+
+zWarning(...)
+
+
+is elég.
+
+Fázis 2 - Valódi általánosítás
+STEP 4
+
+Worksheet-specifikus tesztek eltávolítása.
+
+Most még van:
+
+=== MATERIAL NODE TEST ===
+
+=== ORDER NODE TEST ===
+
+=== SUMMARY NODE TEST ===
+
+
+Ezeket fokozatosan validációs tesztekbe vagy unit tesztekbe kell átvinni.
+
+STEP 5
+
+Repository integráció.
+
+Most:
+
+auto summary =
+    Materialize<
+        WorkSheetSummary>(
+        root);
+
+
+csak teszt.
+
+A cél:
+
+registry.Add(summary);
+
+
+vagy az aktuális repository mechanizmus.
+
+STEP 6
+
+Valódi loadFromFile() implementáció.
+
+Most a függvény vége:
+
+return false;
+
+
+Pedig a materializáció működik.
+
+A cél:
+
+summary létrejön
+↓
+registry feltöltődik
+↓
+return true
+
+Fázis 3 - Hardening
+STEP 7
+
+Schema validáció.
+
+Jelenleg hiányzik:
+
+túl sok END
+hiányzó END
+hibás szekció
+
+
+kezelés.
+
+STEP 8
+
+Data validáció.
+
+Hiányzó mező:
+
+materialId hiányzik
+cutLengthMm hiányzik
+
+
+stb.
+
+STEP 9
+
+Materializer hibagyűjtés.
+
+Most:
+
+false
+
+
+visszatérés többnyire elveszik.
+
+Később:
+
+MaterializeResult
+{
+    bool success;
+    QStringList warnings;
+    QStringList errors;
+}
+
+Fázis 4 - Elhalasztott témák
+MetaFactory
+
+Jelenlegi státusz:
+
+NEM BLOKKOLÓ
+
+
+A WorkSheetSummary komplett objektumgráfja nélküle is működik.
+
+MetaRegistry::Create()
+
+Jelenlegi státusz:
+
+NEM SZÜKSÉGES
+
+
+Még nincs olyan use case, ami kikényszerítené.
+
+Végső állapot
+Bizonyított
+ImportNode
+    ↓
+Meta
+    ↓
+Value materialization
+    ↓
+Composition materialization
+    ↓
 Collection materialization
+    ↓
+Recursive MaterializeNode
+    ↓
+WorkSheetSummary
 
-PATCH F3
-WorkSheetOrderInfo teszt
+Kész
+PATCH A1 ✅
+PATCH B1 ✅
+PATCH C1 ✅
+PATCH C2 ✅
+PATCH D1 ✅
+PATCH D2 ✅
+PATCH E1 ✅
+PATCH E2 ✅
+PATCH E3 ✅
+PATCH E4 ✅
+PATCH F0 ✅
+PATCH F1 ✅
+PATCH F2 ✅
+PATCH F3 ✅
 
-PATCH F4
-WorkSheetSummary teszt
-
-PATCH F5
-WorkSheetSummaryRepository::loadFromFile
-    rootNode
-        ->
-    Materialize<WorkSheetSummary>()
-        ->
-    registry.registerData()
-
-=== MATERIALIZER MILESTONE COMPLETE ===
+Még hátra van
+G1  Materializer refactor helper-ekre
+G2  Single composition támogatás
+G3  Repository integráció
+G4  Validation & error handling
+G5  Debug cleanup
 
 
-Szerintem a legnagyobb tervezési kockázatot már tegnap és ma megoldottuk: a MetaField::SetValue() + csvBinding->fromCsv() irány működik. Innen már nagyrészt infrastruktúra-építés van hátra, nem alapelvi bizonytalanság. 🚀
+Szerintem most már teljesen más jellegű feladatok maradtak hátra, mint amikkel az elején küzdöttünk.
+
+Korábban:
+
+"Lehetséges-e egyáltalán?"
+
+
+volt a kérdés.
+
+Most:
+
+"Hogyan tisztítsuk, általánosítsuk és termékesítsük?"
+
+G1 - Materializer refaktor helper-ekre
+Mi a probléma?
+
+A jelenlegi:
+
+MaterializeNode()
+
+
+függvény már működik, de túl sok felelőssége van.
+
+Most egyszerre:
+
+Value materialization
+↓
+Composition lookup
+↓
+Collection append
+↓
+Recursion
+
+
+mindent csinál.
+
+Cél
+
+A következő szerkezet:
+
+MaterializeNode()
+{
+    for(...)
+    {
+        switch(...)
+        {
+            ...
+        }
+    }
+}
+
+
+csak orchestration legyen.
+
+PATCH G1.1
+
+Emeljük ki:
+
+MaterializeValueField()
+
+
+(már kész)
+
+PATCH G1.2
+
+Új helper:
+
+inline bool MaterializeCollectionComposition(
+    const RbCsvImportNode& node,
+    void* object,
+    const MetaField& field)
+
+
+Tartalma:
+
+A mostani:
+
+FindChildren()
+GetCollectionPtr()
+AppendNew()
+MetaRegistry::Find()
+MaterializeNode()
+
+
+teljes blokk.
+
+PATCH G1.3
+
+A Composition ág:
+
+most:
+
+case MetaFieldKind::Composition:
+{
+    ...
+}
+
+
+helyett:
+
+case MetaFieldKind::Composition:
+{
+    MaterializeComposition(
+        node,
+        object,
+        field);
+
+    break;
+}
+
+Eredmény
+
+A MaterializeNode kb. 80%-kal rövidebb lesz.
+
+G2 - Single composition támogatás
+
+Ez szerintem a következő igazi funkcionális mérföldkő.
+
+Miért kell?
+
+A DetectFieldKind ezt már támogatja:
+
+HasMeta(field.declaredType)
+
+
+↓
+
+single composition
+
+
+Példa:
+
+class Order
+{
+    CustomerInfo customer;
+};
+
+
+Jelenleg csak ez működik:
+
+QList<Material>
+materials;
+
+PATCH G2.1
+
+MetaField helper:
+
+bool IsCollectionComposition() const
+{
+    return collectionAccessor != nullptr;
+}
+
+PATCH G2.2
+
+Composition szétválasztás:
+
+if(field.collectionAccessor)
+{
+    MaterializeCollectionComposition(...);
+}
+else
+{
+    MaterializeSingleComposition(...);
+}
+
+PATCH G2.3
+
+SingleComposition implementáció
+
+Ehhez valószínűleg kell egy:
+
+GetObjectPtr(
+    object,
+    field);
+
+
+helper.
+
+Hasonló a mostani:
+
+GetCollectionPtr()
+
+
+megoldáshoz.
+
+Kimenet
+
+Ez működik:
+
+class A
+{
+    B child;
+};
+
+
+meta alapján.
+
+G3 - Repository integráció
+
+Jelenleg a materializer bizonyít.
+
+Nem tölt még repository-t.
+
+Most
+auto summary =
+    Materialize<
+        WorkSheetSummary>(
+        root);
+
+Cél
+
+A load valóban ezt csinálja:
+
+auto summary =
+    Materialize<
+        WorkSheetSummary>(
+        root);
+
+registry.Add(
+    summary);
+
+PATCH G3.1
+
+Tesztkód eltávolítás
+
+Törölhető:
+
+=== MATERIAL NODE TEST ===
+
+=== ORDER NODE TEST ===
+
+=== SUMMARY NODE TEST ===
+
+PATCH G3.2
+
+Valódi repository flow
+
+Materialize()
+↓
+registry insert
+↓
+true
+
+PATCH G3.3
+
+return true
+
+Most még:
+
+return false;
+
+
+maradt bent.
+
+G4 - Validation & Error Handling
+
+Ez szerintem a legfontosabb, mielőtt "késznek" neveznénk.
+
+PATCH G4.1
+
+Hiányzó mező log
+
+Most:
+
+if(it == end())
+{
+    return false;
+}
+
+
+csendben történik.
+
+Javaslat:
+
+zWarning(
+    QString(
+        "Missing field: %1")
+        .arg(
+            field.wcode));
+
+PATCH G4.2
+
+Hiányzó meta log
+
+Most:
+
+childMeta == nullptr
+
+
+némán történik.
+
+Legyen:
+
+zError(...)
+
+PATCH G4.3
+
+MaterializeResult
+
+Most:
+
+bool
+
+
+Később:
+
+struct MaterializeResult
+{
+    bool success;
+
+    QStringList warnings;
+
+    QStringList errors;
+};
+
+G5 - Debug cleanup
+
+Ez szerintem a végső takarítás.
+
+PATCH G5.1
+
+Eltávolítani:
+
+field=...
+meta=...
+childCount=...
+
+PATCH G5.2
+
+Debug kategória
+
+MetaLog::Materializer
+
+PATCH G5.3
+
+Repository tesztkód törlése
+
+Most kb. 100+ sor:
+
+MATERIAL NODE TEST
+ORDER NODE TEST
+SUMMARY NODE TEST
+
+
+maradt bent.
+
+Végső sorrend
+
+Én ezt a végrehajtási sorrendet javaslom:
+
+G1.1  Composition helper-ek
+G1.2  MaterializeCollectionComposition()
+G1.3  MaterializeNode tisztítás
+
+G2.1  IsCollectionComposition()
+G2.2  Collection / Single split
+G2.3  SingleComposition implementáció
+
+G3.1  Repository tesztkód eltávolítás
+G3.2  Registry feltöltés
+G3.3  return true
+
+G4.1  Missing field warning
+G4.2  Missing meta error
+G4.3  MaterializeResult
+
+G5.1  Log cleanup
+G5.2  MetaLog::Materializer
+G5.3  Final cleanup
 
 
