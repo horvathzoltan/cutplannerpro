@@ -816,9 +816,12 @@ StartupStatus StartupManager::initWorkSheetSummaryRegistry()
             continue;
         }
 
-        zInfo(
-            QString("♻️ Cache-ben már szerepel: %1")
-                .arg(file));
+        if(verbose)
+        {
+            zInfo(
+                QString("♻️ Cache-ben már szerepel: %1")
+                    .arg(file));
+        }
         summary->presence =
             WorkSheetPresence::Present;
         filesCached.push_back(file);

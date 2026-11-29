@@ -1,5 +1,6 @@
 #include "worksheetsummary.h"
 
+#include "meta_binders/csv/QByteArray_CsvBinding.h"
 #include "meta_binders/csv/WorkSheetPresence_CsvBinding.h"
 
 
@@ -37,6 +38,8 @@ void WorkSheetSummary::MetaInit()
 
     _meta.Bind<WorkSheetPresence_CsvBinding>("presence",BindContext::CsvExport);
     //_meta.Bind<MaterialBarcodeBinding>("materialId",BindContext::CsvExport);
+    _meta.Bind<QByteArray_CsvBinding>("fileHash",BindContext::CsvExport);
+
 
     _meta.setInitialized();
     _meta.RegisterSelf();

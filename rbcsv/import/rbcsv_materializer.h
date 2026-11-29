@@ -6,52 +6,21 @@
 
 #include <meta/metaregistry.h>
 
-inline void*
-GetCollectionPtr(
-    void* object,
+static bool sbcsv_materializer_verbose = false;
+
+inline bool MaterializeNode(
+    const RbCsvImportNode& node,
+    IMetaData* meta,
+    void* object);
+
+
+inline bool IsCollectionComposition(
     const MetaField& field)
 {
     return
-        field.GetPtr(
-            reinterpret_cast<char*>(object));
+        field.collectionAccessor
+        != nullptr;
 }
-
-inline const void*
-GetCollectionPtr(
-    const void* object,
-    const MetaField& field)
-{
-    return
-        field.GetPtr(
-            const_cast<char*>(
-                reinterpret_cast<
-                    const char*>(
-                    object)));
-}
-
-
-// template<typename TObject>
-// bool MaterializeValueField(
-//     const RbCsvImportNode& node,
-//     TObject& object,
-//     const MetaField& field)
-// {
-//     auto it =
-//         node.record.values.find(
-//             field.name);
-
-//     if(it ==
-//         node.record.values.end())
-//     {
-//         return false;
-//     }
-
-//     return
-//         field.SetValue(
-//             reinterpret_cast<char*>(&object),
-//             QVariant(it.value()));
-// }
-
 
 inline const QList<RbCsvImportNode>*
 FindChildren(
@@ -70,6 +39,40 @@ FindChildren(
 
     return &it.value();
 }
+
+inline const RbCsvImportNode*
+FindSingleChild(
+    const RbCsvImportNode& node,
+    const QString& sectionName)
+{
+    const auto* children =
+        FindChildren(
+            node,
+            sectionName);
+
+    if(!children)
+    {
+        return nullptr;
+    }
+
+    if(children->isEmpty())
+    {
+        return nullptr;
+    }
+
+    if(children->size() > 1)
+    {
+        zWarning(
+            QString(
+                "Single composition '%1' has %2 children")
+                .arg(sectionName)
+                .arg(children->size()));
+    }
+
+    return
+        &children->first();
+}
+
 
 
 inline bool MaterializeValueField(
@@ -95,6 +98,110 @@ inline bool MaterializeValueField(
                 it.value()));
 }
 
+inline bool MaterializeSingleComposition(
+    const RbCsvImportNode& node,
+    void* object,
+    const MetaField& field)
+{
+    const auto* child =
+        FindSingleChild(
+            node,
+            field.name);
+
+    if(!child)
+    {
+        return true;
+    }
+
+    void* childObject = field.GetPtr(object);
+
+    IMetaData* childMeta =
+        MetaRegistry::Find(
+            field.declaredType);
+
+    if(!childMeta)
+    {
+        return false;
+    }
+
+    return
+        MaterializeNode(
+            *child,
+            childMeta,
+            childObject);
+}
+
+
+inline bool MaterializeChildComposition(
+    const RbCsvImportNode& childNode,
+    const MetaField& field,
+    void* childObject)
+{
+    IMetaData* childMeta =
+        MetaRegistry::Find(
+            field.itemType);
+
+    if(sbcsv_materializer_verbose)
+    {
+        zInfo(
+            QString(
+                "field=%1 type=%2 meta=%3")
+                .arg(field.name)
+                .arg(field.itemType.name())
+                .arg(
+                    childMeta
+                        ? childMeta->baseTypeName()
+                        : "<null>"));
+    }
+
+    if(!childMeta)
+    {
+        return false;
+    }
+
+    return
+        MaterializeNode(
+            childNode,
+            childMeta,
+            childObject);
+}
+
+inline bool MaterializeCollectionComposition(
+    const RbCsvImportNode& node,
+    void* object,
+    const MetaField& field)
+{
+    const auto* children =
+        FindChildren(
+            node,
+            field.name);
+
+    if(!children)
+    {
+        return true;
+    }
+
+    void* collectionPtr = field.GetPtr(object);
+
+    for(const auto& child : *children)
+    {
+        void* childItem =
+            field.collectionAccessor
+                ->AppendNew(
+                    collectionPtr);
+
+        if(!MaterializeChildComposition(
+                child,
+                field,
+                childItem))
+        {
+            return false;
+        }
+
+    }
+
+    return true;
+}
 
 inline bool MaterializeNode(
     const RbCsvImportNode& node,
@@ -113,92 +220,43 @@ inline bool MaterializeNode(
         {
         case MetaFieldKind::Value:
         {
-            MaterializeValueField(
+            if(!MaterializeValueField(
                 node,
                 object,
-                field);
+                    field)){
+                return false;
+            }
 
             break;
         }
 
         case MetaFieldKind::Composition:
         {
-
-            if(!field.collectionAccessor)
+            if(IsCollectionComposition(
+                    field))
             {
-                zInfo(
-                    QString(
-                        "Single composition detected: %1")
-                        .arg(
-                            field.name));
-
-                break;
-            }
-
-            const auto* children =
-                FindChildren(
-                    node,
-                    field.name);
-
-            int count =
-                children
-                    ? children->size()
-                    : 0;
-
-            void* collectionPtr = GetCollectionPtr(object,field);
-
-            zInfo(
-                QString(
-                    "Composition field: %1 childCount=%2")
-                    .arg(
-                        field.name)
-                    .arg(
-                        count));
-
-            if(field.collectionAccessor
-                && children)
-            {
-
-
-
-                //
-                // PATCH E3
-                // első valódi child materializáció
-                //
-
-                for(const auto& child : *children)
+                if(!MaterializeCollectionComposition(
+                        node,
+                        object,
+                        field))
                 {
-                    void* childItem =
-                        field.collectionAccessor
-                            ->AppendNew(
-                                collectionPtr);
-
-                    IMetaData* childMeta =
-                        MetaRegistry::Find(
-                            field.itemType);
-
-                    zInfo(
-                        QString(
-                            "field=%1 type=%2 meta=%3")
-                            .arg(field.name)
-                            .arg(field.itemType.name())
-                            .arg(
-                                childMeta
-                                    ? childMeta->baseTypeName()
-                                    : "<null>"));
-
-                    if(childMeta)
-                    {
-                        MaterializeNode(
-                            child,
-                            childMeta,
-                            childItem);
-                    }
+                    return false;
+                }
+            }
+            else
+            {
+                if(!MaterializeSingleComposition(
+                    node,
+                    object,
+                    field))
+                {
+                    return false;
                 }
             }
 
             break;
         }
+
 
         case MetaFieldKind::Reference:
         {

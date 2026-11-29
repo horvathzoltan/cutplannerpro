@@ -10,4 +10,6 @@ public:
 
     static RbCsvDocument Parse(
         const QString& text);
+
+    static bool verbose;
 };

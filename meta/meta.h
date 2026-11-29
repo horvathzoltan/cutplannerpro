@@ -316,17 +316,17 @@ private:
         return nullptr;
     }
 
-    static MetaFactory<T> _factory;
+   // static MetaFactory<T> _factory;
 
 public:
 
 public:
 
-    const IMetaFactory*
-    Factory() const override
-    {
-        return &_factory;
-    }
+    // const IMetaFactory*
+    // Factory() const override
+    // {
+    //     return &_factory;
+    // }
 
     // AddMetaRef-ben használjuk az indexét
     int GetMetaFieldIx(const QString& name){
@@ -629,6 +629,6 @@ public:
 };
 
 
-template<typename T>
-MetaFactory<T> MetaData<T>::_factory;
+// template<typename T>
+// MetaFactory<T> MetaData<T>::_factory;
 

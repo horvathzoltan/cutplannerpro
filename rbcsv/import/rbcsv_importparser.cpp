@@ -11,6 +11,9 @@
 #include "rbcsv/import/rbcsv_pathutils.h"
 #include "datanodepath.h"
 
+
+bool RbCsvImportParser::verbose = false;
+
 namespace
 {
 
@@ -201,12 +204,14 @@ ParseData(
 
             path.Pop();
 
-            zInfo(
-                QString(
-                    "LEAVE SECTION: %1")
-                    .arg(
-                        leavingSection));
-
+            if(RbCsvImportParser::verbose)
+            {
+                zInfo(
+                    QString(
+                        "LEAVE SECTION: %1")
+                        .arg(
+                            leavingSection));
+            }
             continue;
         }
 
@@ -219,15 +224,17 @@ ParseData(
                     schemaRoot,
                     PathString(path));
 
-            zInfo(
-                QString(
-                    "ENTER SECTION: %1 -> %2")
-                    .arg(
-                        PathString(path))
-                    .arg(
-                        schemaNode
-                            ? schemaNode->sectionName
-                            : "NULL"));
+            if(RbCsvImportParser::verbose){
+                zInfo(
+                    QString(
+                        "ENTER SECTION: %1 -> %2")
+                        .arg(
+                            PathString(path))
+                        .arg(
+                            schemaNode
+                                ? schemaNode->sectionName
+                                : "NULL"));
+            }
 
             if(!schemaNode)
             {
@@ -267,8 +274,10 @@ ParseData(
             continue;
         }
 
-        zInfo(
-            QString("DATA RECORD path=%1 fields=%2").arg(PathString(path)).arg(record.values.size()));
+        if(RbCsvImportParser::verbose){
+            zInfo(
+                QString("DATA RECORD path=%1 fields=%2").arg(PathString(path)).arg(record.values.size()));
+        }
 
         const QString currentPath =PathString(path);
 
@@ -311,11 +320,15 @@ ParseData(
         nodePath.items.append({leaf,childIndex});
 
         ctx.lastRecordAtPath[currentPath] = nodePath;
-        zInfo(
-            QString(
-                "NODE CREATED path=%1 parent=%2")
-                .arg(currentPath)
-                .arg(parentPath));
+
+        if(RbCsvImportParser::verbose)
+            {
+            zInfo(
+                QString(
+                    "NODE CREATED path=%1 parent=%2")
+                    .arg(currentPath)
+                    .arg(parentPath));
+            }
 
     }
 

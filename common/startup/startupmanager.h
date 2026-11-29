@@ -55,6 +55,7 @@ private:
     bool _isDump = false;
     bool _isDump2 = false;
     bool _isDump3 = false;
+    bool verbose = false;
 
     bool hasMinimumMaterials(int minCount);
 

@@ -395,197 +395,44 @@ bool WorkSheetSummaryRepository::loadFromFile(
     WorkSheetSummaryRegistry& registry,
     const QString& filePath)
 {
-
-    zInfo("\n***\n***\n***");
-    zInfo("WorkSheetSummaryRepository::loadFromFile START");
-
-
-    zInfo(
-        "\n=== WORKSHEET ORDER META start ===");
-
-    for(const auto& field :
-         WorkSheetOrderInfo::Meta().fieldsRef())
-    {
-        zInfo(
-            QString(
-                "%1 kind=%2 accessor=%3")
-                .arg(field.name)
-                .arg((int)field.kind)
-                .arg(field.collectionAccessor != nullptr));
-    }
-
-
-    zInfo(
-        "\n=== WORKSHEET ORDER META end ===");
-
-
     QFile f(filePath);
 
-    if(f.open(
+    if(!f.open(
             QIODevice::ReadOnly |
             QIODevice::Text))
     {
-        QTextStream in(&f);
-
-        in.setEncoding(
-            QStringConverter::Utf8);
-
-        QString text = in.readAll();
-
-        RbCsvDocument doc = RbCsvImportParser::Parse(text);
-
-        zInfo("\n***\n***\n***");
-        zInfo("RbCsvDocument dump:");
-
-        zInfo(doc.ToString());
-
-
-
-
-        if(!doc.data.isEmpty())
-        {
-
-            zInfo("WorkSheetSummaryRepository::loadFromFile Materialize");
-            zInfo("\n***\n***\n***");
-
-            const auto& root = doc.data.last();
-
-            zInfo(
-                "\n=== SUMMARY NODE TEST ===");
-
-            auto summary =
-                Materialize<
-                    WorkSheetSummary>(
-                    root);
-
-            zInfo(
-                QString(
-                    "summary orders=%1")
-                    .arg(
-                        summary.orders.size()));
-
-            for(int orderIndex = 0;
-                 orderIndex < summary.orders.size();
-                 ++orderIndex)
-            {
-                const auto& order =
-                    summary.orders[orderIndex];
-
-                zInfo(
-                    QString(
-                        "order[%1] materials=%2")
-                        .arg(
-                            orderIndex)
-                        .arg(
-                            order.materials.size()));
-            }
-
-            auto ordersIt =
-                root.children.find("orders");
-
-            if(ordersIt != root.children.end()
-                && !ordersIt->isEmpty())
-            {
-                const auto& firstOrder =
-                    ordersIt->first();
-
-                auto materialsIt =
-                    firstOrder.children.find(
-                        "materials");
-
-
-
-                if(materialsIt != firstOrder.children.end()
-                    && !materialsIt->isEmpty())
-                {
-                    const auto& materialNode =
-                        materialsIt->first();
-
-                    zInfo("\n=== MATERIAL NODE TEST ===");
-
-                    auto values =
-                        NodeToMetaValues(
-                            materialNode);
-
-                    for(const auto& v : values)
-                    {
-                        zInfo(
-                            QString("%1=%2 (%3)")
-                                .arg(v.metaField_name)
-                                .arg(v.value.toString())
-                                .arg(v.value.metaType().name()));
-                    }
-
-
-                    auto material2 =Materialize<WorkSheetMaterialInfo>(materialNode);
-
-                    zInfo(
-                        QString(
-                            "Materialized2 length=%1")
-                            .arg(
-                                material2.cutLengthMm));
-
-                    const MaterialMaster* mat2 =
-                        MaterialRegistry::instance()
-                            .findById(
-                                material2.materialId);
-
-                    zInfo(
-                        QString(
-                            "Materialized2 materialId=%1\n%2")
-                            .arg(
-                                material2.materialId.toString())
-                            .arg(
-                                mat2
-                                    ? mat2->toReportLabel()
-                                    : "<unknown material>"));
-
-
-                    zInfo(
-                        "\n=== ORDER NODE TEST ===");
-
-                    auto order =
-                        Materialize<
-                            WorkSheetOrderInfo>(
-                            firstOrder);
-
-                    zInfo(
-                        QString(
-                            "materials count=%1")
-                            .arg(
-                                order.materials.size()));
-
-                    for(int i = 0;
-                         i < order.materials.size();
-                         ++i)
-                    {
-                        const auto& material =
-                            order.materials[i];
-
-                        const MaterialMaster* mat =
-                            MaterialRegistry::instance()
-                                .findById(
-                                    material.materialId);
-
-                        zInfo(
-                            QString(
-                                "material[%1] length=%2 id=%3")
-                                .arg(i)
-                                .arg(material.cutLengthMm)
-                                .arg(material.materialId.toString()));
-
-                        zInfo(
-                            mat
-                                ? mat->toReportLabel()
-                                : "<unknown material>");
-                    }
-                }
-            }
-        }
-        zInfo("WorkSheetSummaryRepository::loadFromFile END");
-        zInfo("\n***\n***\n***");
+        return false;
     }
-    return false;
+
+    QTextStream in(&f);
+
+    in.setEncoding(
+        QStringConverter::Utf8);
+
+    QString text =
+        in.readAll();
+
+    const RbCsvDocument doc =
+        RbCsvImportParser::Parse(
+            text);
+
+    if(doc.data.isEmpty())
+    {
+        return false;
+    }
+
+    for(const auto& root : doc.data)
+    {
+        WorkSheetSummary summary =
+            Materialize<
+                WorkSheetSummary>(
+                root);
+
+        registry.registerData(
+            summary);
+    }
+
+    return true;
 }
 
 
@@ -634,9 +481,7 @@ bool WorkSheetSummaryRepository::saveToFile(
 
         first = false;
 
-        out << RbCsvSerializer::SerializeData(
-            builder.plan(),
-            &ws);
+        out << RbCsvSerializer::SerializeData(builder.plan(),&ws);
     }
 
     zInfo("WorkSheetSummaryRepository::saveToFile end");

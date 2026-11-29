@@ -102,7 +102,9 @@ private:
                     }
                 }
 
-                record.append(RbCsvValueFormatter::ToString(field,value));
+                //record.append(RbCsvValueFormatter::ToString(field,value));
+
+                record.append(value.toString());
 
             }
         }

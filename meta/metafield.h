@@ -53,6 +53,7 @@ public:
     QString wcode;
     int _offset;
     char* GetPtr(char* s) const { return s+ _offset; }
+    void* GetPtr(void* object) const{return GetPtr(reinterpret_cast<char*>(object));}
 
     // ez megy ki az UI felé
     MetaValue GetMetaValue(char* s) const

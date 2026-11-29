@@ -19,6 +19,6 @@ public:
 
     virtual void Finalize() = 0;
 
-    virtual const IMetaFactory*
-    Factory() const = 0;
+    //virtual const IMetaFactory*
+    //Factory() const = 0;
 };
