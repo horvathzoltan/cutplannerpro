@@ -1,0 +1,17 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"2873";"Bányai L.";1040;1301;1010;;1;0;0;"";TE-R-23;Width;false;2026.12.04;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2873";"Bányai L.";1040;1301;1013;;1;0;0;"";ROL-P;Width;false;2026.12.04;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2876";"Keczán János";1230;1290;1195;;1;1;0;"";TE-R-23;Width;false;2026.12.04;ROL;ALAP;;SM;Gyartasi;UNKNOWN
+"2876";"Keczán János";1230;1290;1185;;1;1;0;"";ROL-P;Width;false;2026.12.04;ROL;ALAP;;SM;Gyartasi;UNKNOWN
+"2879";"Ro-Konzol, Győr";385;800;360;;1;0;0;"";TE-R-23;Width;false;2027.01.07;ROL;TET;;SM;Gyartasi;UNKNOWN
+"2879";"Ro-Konzol, Győr";385;800;358;;1;0;0;"";ROL-P;Width;false;2027.01.07;ROL;TET;;SM;Gyartasi;UNKNOWN
+"2882";"MolKomfort, Eger";330;350;295;;1;0;1;"";TE-R-23;Width;false;2026.12.02;ROL;ALAP;;SM;Gyartasi;UNKNOWN
+"2882";"MolKomfort, Eger";330;350;285;;1;0;1;"";ROL-P;Width;false;2026.12.02;ROL;ALAP;;SM;Gyartasi;UNKNOWN
+"2885";"Szász József";985;1185;995;;1;0;1;"";MT-T;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2885";"Szász József";985;1185;990;;1;0;1;"";TE-H-18;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2885";"Szász József";985;1185;980;;1;0;1;"";MT-Z;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2885";"Szász József";985;1185;1185;;1;0;1;"";MT-L2;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2886";"Szász József";915;1195;925;;1;0;1;"";MT-T;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2886";"Szász József";915;1195;920;;1;0;1;"";TE-H-18;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2886";"Szász József";915;1195;910;;1;0;1;"";MT-Z;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2886";"Szász József";915;1195;1195;;1;0;1;"";MT-L2;Width;false;2026.12.04;ROL;TSIN;;SM;Uveg;UNKNOWN

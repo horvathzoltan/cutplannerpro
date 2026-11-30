@@ -1,0 +1,25 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"614";"Szajkó, Győr";3040;2430;3010;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"614";"Szajkó, Győr";3040;2430;3035;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"614";"Szajkó, Győr";3040;2430;2917;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"614";"Szajkó, Győr";3040;2430;2327;;1;0;1;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"614";"Szajkó, Győr";3040;2430;2930;;1;0;1;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"614";"Szajkó, Győr";3040;2430;2865;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"615";"Szajkó, Győr";3040;2430;3010;;1;1;0;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"615";"Szajkó, Győr";3040;2430;3035;;1;1;0;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"615";"Szajkó, Győr";3040;2430;2917;;1;1;0;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"615";"Szajkó, Győr";3040;2430;2327;;1;1;0;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"615";"Szajkó, Győr";3040;2430;2930;;1;1;0;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"615";"Szajkó, Győr";3040;2430;2865;;1;1;0;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"616";"Szajkó, Győr";2820;2430;2790;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"616";"Szajkó, Győr";2820;2430;2815;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"616";"Szajkó, Győr";2820;2430;2697;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"616";"Szajkó, Győr";2820;2430;2327;;1;0;1;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"616";"Szajkó, Győr";2820;2430;2710;;1;0;1;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"616";"Szajkó, Győr";2820;2430;2645;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"617";"Szajkó, Győr";2820;2430;2790;;1;1;0;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"617";"Szajkó, Győr";2820;2430;2815;;1;1;0;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"617";"Szajkó, Győr";2820;2430;2697;;1;1;0;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"617";"Szajkó, Győr";2820;2430;2327;;1;1;0;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"617";"Szajkó, Győr";2820;2430;2710;;1;1;0;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
+"617";"Szajkó, Győr";2820;2430;2645;;1;1;0;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
