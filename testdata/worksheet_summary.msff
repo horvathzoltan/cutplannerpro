@@ -10369,3 +10369,5 @@ NP-ROLL70-7000;2710
 NP-BAR20-6000;2645
 END # materials
 END # orders
+
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261130-185707.txt;cuttingplan_20261130-185707.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]

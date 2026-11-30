@@ -179,7 +179,6 @@ SOURCES += \
     worksheetsummary/registry/worksheetsummary_registry.cpp \
     worksheetsummary/repository/worksheetsummary_repository.cpp \
     worksheetsummary/search/worksheetsummary_searchengine.cpp \
-    worksheetsummary/view/highlight/worksheetsummary_searchhighlighter.cpp \
     worksheetsummary/worksheetsummary_builder.cpp
 
 HEADERS += \
@@ -594,7 +593,6 @@ HEADERS += \
     worksheetsummary/registry/worksheetsummary_registry.h \
     worksheetsummary/repository/worksheetsummary_repository.h \
     worksheetsummary/search/worksheetsummary_searchengine.h \
-    worksheetsummary/view/highlight/worksheetsummary_searchhighlighter.h \
     worksheetsummary/worksheetsummary_builder.h
 
 FORMS += \
@@ -670,8 +668,7 @@ DISTFILES += \
     testdata/ral_colors/p2.csv \
     run.txt \
     testdata/stock.csv \
-    testdata/storages.csv \
-    worksheetsummary/view/worksheetorderrow_columns.h
+    testdata/storages.csv
 
 RESOURCES += \
     resources/statusicons.qrc
