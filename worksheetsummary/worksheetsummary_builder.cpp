@@ -7,6 +7,11 @@
 
 #include <model/repositories/cuttingrequestrepository.h>
 
+#include <product/service/product_variant_inference_service.h>
+
+#include <product/registry/product_subtype_registry.h>
+#include <product/registry/product_type_registry.h>
+
 QByteArray
 WorkSheetSummaryBuilder::calculateFileHash(
     const QString& fileName)
@@ -79,6 +84,78 @@ WorkSheetSummaryBuilder::buildOrderInfos(
             ++order.undefinedCount;
             break;
         }
+    }
+
+    for (auto it = orders.begin();
+         it != orders.end();
+         ++it)
+    {
+        auto& order = it.value();
+
+        if (!order.productTypeId.isNull())
+        {
+            continue;
+        }
+
+        QVector<QUuid> materialIds;
+
+        for (const auto& mat : order.materials)
+        {
+            materialIds.push_back(
+                mat.materialId);
+        }
+
+        auto inferred =
+            ProductVariantInferenceService::
+            infer(materialIds);
+
+        if (inferred.success)
+        {
+            order.productTypeId =
+                inferred.productTypeId;
+
+            order.productSubtypeId =
+                inferred.productSubtypeId;
+
+            auto* type =
+                ProductTypeRegistry::instance()
+                    .findById(
+                        inferred.productTypeId);
+
+            auto* subtype =
+                ProductSubtypeRegistry::instance()
+                    .findById(
+                        inferred.productSubtypeId);
+
+            QString typeName =
+                type
+                    ? type->name
+                    : "???";
+
+            QString subtypeName =
+                subtype
+                    ? subtype->name
+                    : "???";
+
+            zInfo(
+                QString(
+                    "Worksheet inferred '%1' -> %2/%3 score=%4")
+                    .arg(order.externalReference)
+                    .arg(typeName)
+                    .arg(subtypeName)
+                    .arg(inferred.score));
+
+        }
+
+        else
+        {
+            zInfo(
+                QString(
+                    "Worksheet inference failed '%1'")
+                    .arg(order.externalReference));
+        }
+
+
     }
 
     return orders.values().toVector();
