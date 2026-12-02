@@ -10428,3 +10428,115 @@ TE-H-32;1145
 ROL-GYZ;1135
 END # materials
 END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261201-133048.txt;cuttingplan_20261201-133048.txt;U0YvZcLc/6cLZtEgei1VTVif/EXOlwEXVpnR9fgNOwA=;Present;[orders]
+orders
+2897;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2898;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2899;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2900;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2901;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2902;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2903;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+2904;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;629
+ROL-P;632
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261202-082650.txt;cuttingplan_20261202-082650.txt;Zw8QYPlely/L7S0jED9bioSSv+26Wx6vs32ER0hcOz4=;Present;[orders]
+orders
+610;Limaker, Nyh;1;3055;2090;2026-12-09;NP;CIP;Gyartasi;6;0;0;6;RAL 8011;SM;[materials]
+materials
+NP-T;3025
+NP-TF;3050
+NP-CZ-7016;2932
+NP-CL2+CLT2+CLBR2-7016;1987
+NP-ROLL70-7000;2945
+NP-BAR20-6000;2880
+END # materials
+611;Limaker, Nyh;1;2500;2090;2026-12-09;NP;CIP;Gyartasi;6;0;0;6;RAL 8011;SM;[materials]
+materials
+NP-T;2470
+NP-TF;2495
+NP-CZ-7016;2377
+NP-CL2+CLT2+CLBR2-7016;1987
+NP-ROLL70-7000;2390
+NP-BAR20-6000;2325
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261202-094802.txt;cuttingplan_20261202-094802.txt;hgK+L87tQ+M5WsKoRe26+gXBG/8hZOVP5tb6/3VtbyQ=;Present;[orders]
+orders
+1016;TransEU, Msz;1;1050;1390;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1044
+TE-H-32;1027
+SR-Z;1030
+SR-P-3000;1030
+END # materials
+1017;TransEU, Msz;1;1040;1390;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1034
+TE-H-32;1017
+SR-Z;1020
+SR-P-3000;1020
+END # materials
+1018;TransEU, Msz;1;1045;1390;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1039
+TE-H-32;1022
+SR-Z;1025
+SR-P-3000;1025
+END # materials
+1019;TransEU, Msz;1;1310;1320;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1304
+TE-H-32;1287
+SR-Z;1290
+SR-P-3000;1290
+END # materials
+1020;TransEU, Msz;1;1990;1370;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1984
+TE-H-32;1967
+SR-Z;1970
+SR-P-3000;1970
+END # materials
+1023;Fekete A., Bcs;2;666;966;2026-12-08;SR;MINIT;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;676
+TE-H-18;671
+MT-Z+P;659
+MT-L2;966
+END # materials
+END # orders

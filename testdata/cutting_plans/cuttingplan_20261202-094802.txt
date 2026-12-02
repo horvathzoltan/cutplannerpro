@@ -1,0 +1,25 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1016";"TransEU, Msz";1050;1390;1044;;1;1;0;"";SR-T;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1016";"TransEU, Msz";1050;1390;1027;;1;1;0;"";TE-H-32;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1016";"TransEU, Msz";1050;1390;1030;;1;1;0;"";SR-Z;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1016";"TransEU, Msz";1050;1390;1030;;1;1;0;"";SR-P-3000;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1017";"TransEU, Msz";1040;1390;1034;;1;1;0;"";SR-T;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1017";"TransEU, Msz";1040;1390;1017;;1;1;0;"";TE-H-32;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1017";"TransEU, Msz";1040;1390;1020;;1;1;0;"";SR-Z;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1017";"TransEU, Msz";1040;1390;1020;;1;1;0;"";SR-P-3000;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1018";"TransEU, Msz";1045;1390;1039;;1;1;0;"";SR-T;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1018";"TransEU, Msz";1045;1390;1022;;1;1;0;"";TE-H-32;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1018";"TransEU, Msz";1045;1390;1025;;1;1;0;"";SR-Z;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1018";"TransEU, Msz";1045;1390;1025;;1;1;0;"";SR-P-3000;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1019";"TransEU, Msz";1310;1320;1304;;1;1;0;"";SR-T;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1019";"TransEU, Msz";1310;1320;1287;;1;1;0;"";TE-H-32;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1019";"TransEU, Msz";1310;1320;1290;;1;1;0;"";SR-Z;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1019";"TransEU, Msz";1310;1320;1290;;1;1;0;"";SR-P-3000;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1020";"TransEU, Msz";1990;1370;1984;;1;1;0;"";SR-T;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1020";"TransEU, Msz";1990;1370;1967;;1;1;0;"";TE-H-32;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1020";"TransEU, Msz";1990;1370;1970;;1;1;0;"";SR-Z;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1020";"TransEU, Msz";1990;1370;1970;;1;1;0;"";SR-P-3000;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1023";"Fekete A., Bcs";666;966;676;;2;1;1;"";MT-T;Width;false;2026.12.08;SR;MINIT;;SM;Uveg;UNKNOWN
+"1023";"Fekete A., Bcs";666;966;671;;2;1;1;"";TE-H-18;Width;false;2026.12.08;SR;MINIT;;SM;Uveg;UNKNOWN
+"1023";"Fekete A., Bcs";666;966;659;;2;1;1;"";MT-Z+P;Width;false;2026.12.08;SR;MINIT;;SM;Uveg;UNKNOWN
+"1023";"Fekete A., Bcs";666;966;966;;2;1;1;"";MT-L2;Width;false;2026.12.08;SR;MINIT;;SM;Uveg;UNKNOWN
