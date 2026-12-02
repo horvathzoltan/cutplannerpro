@@ -1,0 +1,25 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1009";"Orbán Tibor";810;1900;794;;2;1;1;"RAL 8011";SR-FSN;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1009";"Orbán Tibor";810;1900;777;;2;1;1;"RAL 8011";TE-H-32;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1009";"Orbán Tibor";810;1900;780;;2;1;1;"RAL 8011";SR-Z;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1009";"Orbán Tibor";810;1900;780;;2;1;1;"RAL 8011";SR-P-3000;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1010";"Orbán Tibor";670;1760;654;;1;0;1;"RAL 8011";SR-FSN;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1010";"Orbán Tibor";670;1760;637;;1;0;1;"RAL 8011";TE-H-32;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1010";"Orbán Tibor";670;1760;640;;1;0;1;"RAL 8011";SR-Z;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1010";"Orbán Tibor";670;1760;640;;1;0;1;"RAL 8011";SR-P-3000;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1013";"Kiss Árnyékolás, Pécs";810;1410;794;;2;2;0;"";SR-FSN;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1013";"Kiss Árnyékolás, Pécs";810;1410;777;;2;2;0;"";TE-H-32;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1013";"Kiss Árnyékolás, Pécs";810;1410;780;;2;2;0;"";SR-Z;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1013";"Kiss Árnyékolás, Pécs";810;1410;780;;2;2;0;"";SR-P-3000;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"2889";"L.Zs., Nyh";1165;2100;1130;;1;0;1;"";TE-H-32;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2889";"L.Zs., Nyh";1165;2100;1120;;1;0;1;"";ROL-GYZ;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2890";"L.Zs., Nyh";1165;2100;1130;;1;1;0;"";TE-H-32;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2890";"L.Zs., Nyh";1165;2100;1120;;1;1;0;"";ROL-GYZ;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2891";"L.Zs., Nyh";1235;2100;1200;;1;0;1;"";TE-H-32;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2891";"L.Zs., Nyh";1165;2100;1190;;1;0;1;"";ROL-GYZ;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2892";"L.Zs., Nyh";1235;2100;1200;;1;0;1;"";TE-H-32;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2892";"L.Zs., Nyh";1235;2100;1190;;1;0;1;"";ROL-GYZ;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2893";"L.Zs., Nyh";1180;2100;1145;;1;0;1;"";TE-H-32;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2893";"L.Zs., Nyh";1180;2100;1135;;1;0;1;"";ROL-GYZ;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2894";"L.Zs., Nyh";1180;2100;1145;;1;1;0;"";TE-H-32;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2894";"L.Zs., Nyh";1180;2100;1135;;1;1;0;"";ROL-GYZ;Width;false;2026.12.09;ROL;UJGY;;SM;Gyartasi;UNKNOWN

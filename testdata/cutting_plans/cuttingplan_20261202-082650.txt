@@ -1,0 +1,13 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"610";"Limaker, Nyh";3055;2090;3025;;1;0;1;"RAL 8011";NP-T;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"610";"Limaker, Nyh";3055;2090;3050;;1;0;1;"RAL 8011";NP-TF;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"610";"Limaker, Nyh";3055;2090;2932;;1;0;1;"RAL 8011";NP-CZ-7016;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"610";"Limaker, Nyh";3055;2090;1987;;1;0;1;"RAL 8011";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"610";"Limaker, Nyh";3055;2090;2945;;1;0;1;"RAL 8011";NP-ROLL70-7000;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"610";"Limaker, Nyh";3055;2090;2880;;1;0;1;"RAL 8011";NP-BAR20-6000;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"611";"Limaker, Nyh";2500;2090;2470;;1;0;1;"RAL 8011";NP-T;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"611";"Limaker, Nyh";2500;2090;2495;;1;0;1;"RAL 8011";NP-TF;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"611";"Limaker, Nyh";2500;2090;2377;;1;0;1;"RAL 8011";NP-CZ-7016;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"611";"Limaker, Nyh";2500;2090;1987;;1;0;1;"RAL 8011";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"611";"Limaker, Nyh";2500;2090;2390;;1;0;1;"RAL 8011";NP-ROLL70-7000;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"611";"Limaker, Nyh";2500;2090;2325;;1;0;1;"RAL 8011";NP-BAR20-6000;Width;false;2026.12.09;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
