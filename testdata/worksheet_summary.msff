@@ -10371,3 +10371,60 @@ END # materials
 END # orders
 
 /home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261130-185707.txt;cuttingplan_20261130-185707.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261130-190322.txt;cuttingplan_20261130-190322.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261201-115042.txt;cuttingplan_20261201-115042.txt;F6TFdd6AqGp7CKntp0gFp5YnBWOkR4ZkBOmmlpNfqHI=;Present;[orders]
+orders
+1009;Orbán Tibor;2;810;1900;2026-12-04;SR;TN;Gyartasi;4;0;0;4;RAL 8011;SM;[materials]
+materials
+SR-FSN;794
+TE-H-32;777
+SR-Z;780
+SR-P-3000;780
+END # materials
+1010;Orbán Tibor;1;670;1760;2026-12-04;SR;TN;Gyartasi;4;0;0;4;RAL 8011;SM;[materials]
+materials
+SR-FSN;654
+TE-H-32;637
+SR-Z;640
+SR-P-3000;640
+END # materials
+1013;Kiss Árnyékolás, Pécs;2;810;1410;2026-12-04;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;794
+TE-H-32;777
+SR-Z;780
+SR-P-3000;780
+END # materials
+2889;L.Zs., Nyh;1;1165;2100;2026-12-09;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;1130
+ROL-GYZ;1120
+END # materials
+2890;L.Zs., Nyh;1;1165;2100;2026-12-09;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;1130
+ROL-GYZ;1120
+END # materials
+2891;L.Zs., Nyh;1;1235;2100;2026-12-09;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;1200
+ROL-GYZ;1190
+END # materials
+2892;L.Zs., Nyh;1;1235;2100;2026-12-09;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;1200
+ROL-GYZ;1190
+END # materials
+2893;L.Zs., Nyh;1;1180;2100;2026-12-09;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;1145
+ROL-GYZ;1135
+END # materials
+2894;L.Zs., Nyh;1;1180;2100;2026-12-09;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;1145
+ROL-GYZ;1135
+END # materials
+END # orders

@@ -1,0 +1,17 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"2897";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2897";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2898";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2898";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2899";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2899";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2900";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2900";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2901";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2901";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2902";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2902";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2903";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2903";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2904";"Antal Viktor, Eger";659;1220;629;;1;0;0;"";TE-R-23;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
+"2904";"Antal Viktor, Eger";659;1220;632;;1;0;0;"";ROL-P;Width;false;2026.12.02;ROL;TET_NAGY;;SM;Gyartasi;UNKNOWN
