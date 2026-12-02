@@ -30,6 +30,11 @@ NamedColor::NamedColor(const QColor& color, const QString& name, const QString& 
 
 NamedColor::NamedColor(const QString& code)
 {
+    if(code.trimmed().isEmpty())
+    {
+        return;
+    }
+
     if (code.startsWith("RAL", Qt::CaseInsensitive)) {       
         *this = fromRal(code); // RAL kódok "RAL 1001" formátumban);
     } else if(code.startsWith('#')) {

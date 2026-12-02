@@ -134,14 +134,31 @@ inline TableCellViewModel requestColorCell(const NamedColor& requiredColor,
         colorText = "Nincs szín előírva";
     }
 
+    // QString tooltip =
+    //     QString(
+    //         "Igényelt szín: %1\n"
+    //         "Felület: %2\n"
+    //         "Állapot: %3")
+    //         .arg(colorText)
+    //         .arg(surfaceDisplay)
+    //         .arg(decision.reason);
+
     QString tooltip =
         QString(
             "Igényelt szín: %1\n"
-            "Felület: %2\n"
-            "Állapot: %3")
-            .arg(colorText)
-            .arg(surfaceDisplay)
-            .arg(decision.reason);
+            "Igényelt felület: %2\n"
+            "\n"
+            "Anyag szín: %3\n"
+            "Anyag felület: %4\n"
+            "Festhetőség: %5\n"
+            "\n"
+            "Állapot: %6")
+                          .arg(requiredColor.toString())
+                          .arg(surfaceDisplay)
+                          .arg(matColor.toString())
+                          .arg(SurfaceTypeUtils::toDisplayText(matSurface))
+                          .arg(PaintingModeUtils::toString(matPaintingMode))
+                          .arg(decision.reason);
 
     QWidget* panel = new QWidget();
     QHBoxLayout* layout = new QHBoxLayout(panel);
@@ -157,20 +174,18 @@ inline TableCellViewModel requestColorCell(const NamedColor& requiredColor,
         if (requiredColor.isValid())
         {
 
-            if (requiredColor.isValid()) {
-                QColor fgColor = requiredColor.color().lightness() < 128 ? Qt::white : Qt::black;
-                QLabel* colorBox = new QLabel();
-                //colorBox->setAlignment(Qt::AlignVCenter); // függőleges közép
+            QColor fgColor = requiredColor.color().lightness() < 128 ? Qt::white : Qt::black;
+            QLabel* colorBox = new QLabel();
+            //colorBox->setAlignment(Qt::AlignVCenter); // függőleges közép
 
-                colorBox->setFixedSize(12,12);
-                colorBox->setStyleSheet(QString(
-                                            "background-color: %1; color: %2; "
-                                            "border-radius: 5px; "
-                                            "border: 1px solid #888;"
-                                            ).arg(requiredColor.color().name(), fgColor.name()));
+            colorBox->setFixedSize(12,12);
+            colorBox->setStyleSheet(QString(
+                                        "background-color: %1; color: %2; "
+                                        "border-radius: 5px; "
+                                        "border: 1px solid #888;"
+                                        ).arg(requiredColor.color().name(), fgColor.name()));
 
-                layout->addWidget(colorBox);
-            }
+            layout->addWidget(colorBox);
         }
    // }
 

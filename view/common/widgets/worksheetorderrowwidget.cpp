@@ -77,11 +77,13 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
 
     QLabel* lblDue = createLabel( iconKey + " " + dueDateStr);
 
-    QLabel* lblType =
-        createLabel(
-            QString("%1/%2")
-                .arg(typeText)
-                .arg(subtypeText));
+    auto typeTxt = typeText;
+    if(!subtypeText.isEmpty()){
+        if(!typeTxt.isEmpty()) typeTxt += " / ";
+         typeTxt += subtypeText;
+    }
+
+    QLabel* lblType = createLabel(typeTxt);
 
     QLabel* lblProgress =
         createLabel(
