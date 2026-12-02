@@ -13,6 +13,9 @@ struct ProductVariantInferenceResult
 
     bool success = false;
 
+    bool typeResolved = false;
+    bool subtypeResolved = false;
+
     QString explanation;
 };
 
