@@ -22,6 +22,7 @@ struct ProductVariantInferenceResult
 class ProductVariantInferenceService
 {
 public:
+    static bool verbose;
 
     static ProductVariantInferenceResult infer(
         const QVector<QUuid>& materialIds);

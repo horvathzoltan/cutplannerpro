@@ -466,7 +466,7 @@ CuttingRequestRepository::convertRowToCuttingRequestRow_V8(
 }
 
 std::optional<Cutting::Plan::Request>
-CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& row, CsvReader::FileContext& ctx) {
+CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& row, CsvReader::FileContext& ctx, CSVVersion csv_version) {
     const auto* mat = MaterialRegistry::instance().findByBarcode(row.barcode);
     if (!mat) {
         QString msg = L("⚠️ Ismeretlen barcode '%1'").arg(row.barcode);
@@ -550,17 +550,19 @@ CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& ro
             ?ProductSubtypeRegistry::instance().findByCode(row.subtypeCode)
             :nullptr;
 
-    if (!type) {
-        QString msg = row.typeCode.isEmpty()
-        ?L("⚠️ Nincs productTypeCode")
-        :L("⚠️ Ismeretlen productTypeCode '%1'").arg(row.typeCode);
-        ctx.addError(ctx.currentLineNumber(), msg);
-    }
-    if (!subtype) {
-        QString msg = row.subtypeCode.isEmpty()
-        ?L("⚠️ Nincs productSubtypeCode")
-        :L("⚠️ Ismeretlen productSubtypeCode '%1'").arg(row.subtypeCode);
-        ctx.addError(ctx.currentLineNumber(), msg);
+    if(csv_version >= CSVVersion::V4_ProductVariant) {
+        if (!type) {
+            QString msg = row.typeCode.isEmpty()
+            ?L("⚠️ Nincs productTypeCode")
+            :L("⚠️ Ismeretlen productTypeCode '%1'").arg(row.typeCode);
+            ctx.addError(ctx.currentLineNumber(), msg);
+        }
+        if (!subtype) {
+            QString msg = row.subtypeCode.isEmpty()
+            ?L("⚠️ Nincs productSubtypeCode")
+            :L("⚠️ Ismeretlen productSubtypeCode '%1'").arg(row.subtypeCode);
+            ctx.addError(ctx.currentLineNumber(), msg);
+        }
     }
 
     req.productTypeId    = type?type->id:QUuid();
@@ -596,7 +598,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V1(const QVector<QString>& 
     const auto rowOpt = convertRowToCuttingRequestRow_V1(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V1_OldHandlerSide);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -604,7 +606,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V2(const QVector<QString>& 
     const auto rowOpt = convertRowToCuttingRequestRow_V2(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V2_LeftRightSubtype);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -614,7 +616,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V3(const QVector<QString>& 
     const auto rowOpt = convertRowToCuttingRequestRow_V3(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V3_WithDueDate);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -624,7 +626,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V4(const QVector<QString>& 
     const auto rowOpt = convertRowToCuttingRequestRow_V4(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V4_ProductVariant);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -634,7 +636,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V5(const QVector<QString>& 
     const auto rowOpt = convertRowToCuttingRequestRow_V5(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V5_Attributes);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -644,7 +646,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V6(const QVector<QString>& 
     const auto rowOpt = convertRowToCuttingRequestRow_V6(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V6_Surface);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -655,7 +657,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V7(
     const auto rowOpt = convertRowToCuttingRequestRow_V7(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V7_CalcMode);
 }
 
 std::optional<Cutting::Plan::Request>
@@ -666,7 +668,7 @@ CuttingRequestRepository::convertRowToCuttingRequest_V8(
     const auto rowOpt = convertRowToCuttingRequestRow_V8(parts, ctx);
     if (!rowOpt.has_value()) return std::nullopt;
 
-    return buildCuttingRequestFromRow(rowOpt.value(), ctx);
+    return buildCuttingRequestFromRow(rowOpt.value(), ctx, CSVVersion::V8_RequestState);
 }
 
 bool CuttingRequestRepository::saveToFile(const CuttingPlanRequestRegistry& registry, const QString& filePath) {

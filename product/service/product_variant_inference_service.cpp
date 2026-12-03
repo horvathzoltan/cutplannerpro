@@ -7,6 +7,15 @@
 #include "materials/registry/material_rolegroup_registry.h"
 #include "product/registry/material_role_registry.h"
 
+#include <product/registry/product_subtype_registry.h>
+#include <product/registry/product_type_registry.h>
+
+#include <materials/registry/material_registry.h>
+#include "materialbundles/registry/bundle_registry.h"
+
+
+bool ProductVariantInferenceService::verbose = false;
+
 namespace
 {
 
@@ -34,46 +43,155 @@ inline size_t qHash(
 
 }
 
-static void accumulateScores(
-    const QVector<QUuid>& materialIds,
-    QHash<ProductVariantKey,int>& scores)
+static QSet<QUuid> expandBomMaterials(
+    const QVector<QUuid>& bomMaterials)
 {
-    auto roles =
-        MaterialRoleRegistry::instance()
-            .readAll();
+    QSet<QUuid> result;
 
-    QSet<QUuid> uniqueGroupIds;
-
-    for (const auto& materialId : materialIds)
+    for (const auto& materialId : bomMaterials)
     {
-        auto* group =
-            MaterialRoleGroupRegistry::instance()
-                .findByMaterialId(materialId);
+        const auto* material =
+            MaterialRegistry::instance()
+                .findById(materialId);
 
-        if (!group)
+        if (!material)
         {
             continue;
         }
 
-        uniqueGroupIds.insert(
-            group->id);
+        result.insert(materialId);
+
+        if (!material->hasBundle())
+        {
+            continue;
+        }
+
+        const auto components =
+            BundleRegistry::instance()
+                .componentsOf(
+                    material->bundleCode);
+
+        for (const auto& component : components)
+        {
+            const auto* compMat =
+                MaterialRegistry::instance()
+                    .findById(
+                        component.materialId);
+
+            if(ProductVariantInferenceService::verbose){
+                zInfo(
+                    QString(
+                        "EXPAND %1 -> %2")
+                        .arg(material->barcode)
+                        .arg(compMat
+                                 ? compMat->barcode
+                                 : "NULL"));
+               }
+
+            result.insert(
+                component.materialId);
+        }
     }
 
-    for (const auto& groupId : uniqueGroupIds)
+    return result;
+}
+
+static void accumulateScores(
+    const QVector<QUuid>& materialIds,
+    QHash<ProductVariantKey,int>& scores)
+{
+
+
+    const auto types =
+        ProductTypeRegistry::instance()
+            .readAll();
+
+    const auto subtypes =
+        ProductSubtypeRegistry::instance()
+            .readAll();
+
+    QSet<QUuid> uniqueMaterials(
+        materialIds.begin(),
+        materialIds.end());
+
+    for (const auto& type : types)
     {
-        for (const auto& role : roles)
+        for (const auto& subtype : subtypes)
         {
-            if (role.groupId != groupId)
+            auto bomMaterials =
+                MaterialRegistry::instance()
+                    .generateBom(
+                        type.id,
+                        subtype.id);
+
+            const auto expandedBomMaterials =
+                expandBomMaterials(
+                    bomMaterials);
+
+            for (const auto& matId : bomMaterials)
             {
-                continue;
+                auto* mat =
+                    MaterialRegistry::instance()
+                        .findById(matId);
+
+                if (mat)
+                {
+                    if(ProductVariantInferenceService::verbose){
+                        zInfo(
+                            QString(
+                                "BOM %1/%2 -> %3")
+                                .arg(type.name)
+                                .arg(subtype.name)
+                                .arg(mat->barcode));
+                    }
+                }
             }
 
             ProductVariantKey key{
-                role.productTypeId,
-                role.productSubtypeId
+                type.id,
+                subtype.id
             };
 
-            scores[key]++;
+            int score = 0;
+
+            for (const auto& materialId : uniqueMaterials)
+            {
+                const auto* mat =
+                    MaterialRegistry::instance()
+                        .findById(materialId);
+
+                if(ProductVariantInferenceService::verbose){
+                   zInfo(
+                    QString(
+                        "REQUEST -> %1 (%2)")
+                        .arg(mat ? mat->barcode : "NULL")
+                        .arg(materialId.toString()));
+                }
+
+                bool found =
+                    expandedBomMaterials.contains(
+                        materialId);
+
+                if (found)
+                {
+                    const auto* mat =
+                        MaterialRegistry::instance()
+                            .findById(materialId);
+
+                    if(ProductVariantInferenceService::verbose){
+                    zInfo(
+                        QString(
+                            "MATCH -> %1")
+                            .arg(mat ? mat->barcode : "NULL"));
+                    }
+                    ++score;
+                }
+            }
+
+            if (score > 0)
+            {
+                scores[key] = score;
+            }
         }
     }
 }
@@ -115,19 +233,21 @@ ProductVariantInferenceService::infer(
         }
     }
 
-    zInfo(
-        QString(
-            "Inference candidates=%1 bestScore=%2")
-            .arg(bestCandidates.size())
-            .arg(bestScore));
-
-    for (const auto& c : bestCandidates)
-    {
+    if(ProductVariantInferenceService::verbose){
         zInfo(
             QString(
-                "Candidate type=%1 subtype=%2")
-                .arg(c.productTypeId.toString())
-                .arg(c.productSubtypeId.toString()));
+                "Inference candidates=%1 bestScore=%2")
+                .arg(bestCandidates.size())
+                .arg(bestScore));
+
+        for (const auto& c : bestCandidates)
+        {
+            zInfo(
+                QString(
+                    "Candidate type=%1 subtype=%2")
+                    .arg(c.productTypeId.toString())
+                    .arg(c.productSubtypeId.toString()));
+        }
     }
 
     if (bestCandidates.isEmpty())

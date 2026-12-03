@@ -40,6 +40,17 @@ namespace HandlerSideUtils {
             return true;
         }
 
+        if(str== "none" || str == "n" || str == "")
+        {
+            out = HandlerSide::None;
+            return true;
+        }
+        if(str =="unknown" || str == "u")
+        {
+            out = HandlerSide::None;
+            return true;
+        }
+
         return false;
     }
 

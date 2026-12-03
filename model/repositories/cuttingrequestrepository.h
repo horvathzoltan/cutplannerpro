@@ -88,9 +88,6 @@ private:
     static std::optional<CuttingRequestRow> convertRowToCuttingRequestRow_V8(const QVector<QString>& parts, CsvReader::FileContext& ctx);
     static std::optional<Cutting::Plan::Request> convertRowToCuttingRequest_V8(const QVector<QString>& parts, CsvReader::FileContext& ctx);
 
-
-    static std::optional<Cutting::Plan::Request> buildCuttingRequestFromRow(const CuttingRequestRow &row, CsvReader::FileContext& ctx);
-
     enum class CSVVersion {
         V1_OldHandlerSide,
         V2_LeftRightSubtype,
@@ -104,6 +101,8 @@ private:
     };
 
     static CuttingRequestRepository::CSVVersion detectCsvVersion(const QString& filepath);
+    static std::optional<Cutting::Plan::Request> buildCuttingRequestFromRow(const CuttingRequestRow &row, CsvReader::FileContext& ctx, CSVVersion csv_version);
+
     static QString serializeAttributes(const QMap<QString, QString>& attrs);
     static QMap<QString, QString> parseAttributes(const QString& s);
 };
