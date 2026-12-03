@@ -1,0 +1,9 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1026";"Tarcsai M.";1300;1700;1294;;1;0;1;"";SR-T;Width;false;2026.12.08;SR;T;;SM;Gyartasi;UNKNOWN
+"1026";"Tarcsai M.";1300;1700;1277;;1;0;1;"";TE-H-32;Width;false;2026.12.08;SR;T;;SM;Gyartasi;UNKNOWN
+"1026";"Tarcsai M.";1300;1700;1280;;1;0;1;"";SR-Z;Width;false;2026.12.08;SR;T;;SM;Gyartasi;UNKNOWN
+"1026";"Tarcsai M.";1300;1700;1280;;1;0;1;"";SR-P-3000;Width;false;2026.12.08;SR;T;;SM;Gyartasi;UNKNOWN
+"1029";"Tóth Árpád";1030;1460;1014;;1;1;0;"";SR-FSN;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1029";"Tóth Árpád";1030;1460;997;;1;1;0;"";TE-H-32;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1029";"Tóth Árpád";1030;1460;1000;;1;1;0;"";SR-Z;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
+"1029";"Tóth Árpád";1030;1460;1000;;1;1;0;"";SR-P-3000;Width;false;2026.12.04;SR;TN;;SM;Gyartasi;UNKNOWN
