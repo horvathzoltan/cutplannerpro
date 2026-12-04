@@ -10540,3 +10540,108 @@ MT-Z+P;659
 MT-L2;966
 END # materials
 END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261203-082257.txt;cuttingplan_20261203-082257.txt;DlGSuYh0019GqOabjHz1tDXaOcfVgW61nNMqsxzLXe4=;Present;[orders]
+orders
+620;Generálkiv., Pécs;1;1058;2190;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;1028
+NP-TF;1053
+NP-CZ-7016;935
+NP-CL2+CLT2+CLBR2-7016;2087
+NP-ROLL70-7000;948
+NP-BAR20-6000;883
+END # materials
+621;Generálkiv., Pécs;1;2240;2190;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;2210
+NP-TF;2235
+NP-CZ-7016;2117
+NP-CL2+CLT2+CLBR2-7016;2087
+NP-ROLL70-7000;2130
+NP-BAR20-6000;2065
+END # materials
+622;Generálkiv., Pécs;1;1070;2190;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;1040
+NP-TF;1065
+NP-CZ-7016;947
+NP-CL2+CLT2+CLBR2-7016;2087
+NP-ROLL70-7000;960
+NP-BAR20-6000;895
+END # materials
+623;Generálkiv., Pécs;1;2690;2210;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;2660
+NP-TF;2685
+NP-CZ-7016;2567
+NP-CL2+CLT2+CLBR2-7016;2107
+NP-ROLL70-7000;2580
+NP-BAR20-6000;2515
+END # materials
+624;Generálkiv., Pécs;1;2690;2210;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;2660
+NP-TF;2685
+NP-CZ-7016;2567
+NP-CL2+CLT2+CLBR2-7016;2107
+NP-ROLL70-7000;2580
+NP-BAR20-6000;2515
+END # materials
+625;Generálkiv., Pécs;1;2244;2200;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;2214
+NP-TF;2239
+NP-CZ-7016;2121
+NP-CL2+CLT2+CLBR2-7016;2097
+NP-ROLL70-7000;2134
+NP-BAR20-6000;2069
+END # materials
+626;Generálkiv., Pécs;1;2254;2200;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
+materials
+NP-T;2224
+NP-TF;2249
+NP-CZ-7016;2131
+NP-CL2+CLT2+CLBR2-7016;2097
+NP-ROLL70-7000;2144
+NP-BAR20-6000;2079
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261203-112236.txt;cuttingplan_20261203-112236.txt;u8f59TjDeTIkBA3npyFvSEPzUTt4j/ibMw1FDl+r9UU=;Present;[orders]
+orders
+1026;Tarcsai M.;1;1300;1700;2026-12-08;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1294
+TE-H-32;1277
+SR-Z;1280
+SR-P-3000;1280
+END # materials
+1029;Tóth Árpád;1;1030;1460;2026-12-04;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;1014
+TE-H-32;997
+SR-Z;1000
+SR-P-3000;1000
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261204-121757.txt;cuttingplan_20261204-121757.txt;26bE+tDlB/T4hc2I8ix/iXZCo1vMyqUP2Tg6NWvbtuk=;Present;[orders]
+orders
+629;RedőnyTech_ET/601;1;1000;2360;2026-12-04;NP;CIP;Gyartasi;1;0;0;1;;SM;[materials]
+materials
+NP-CLB2;2257
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261204-135048.txt;cuttingplan_20261204-135048.txt;VVxVChGbznZVp17alj3NobWThQsgDSO31x5xDUKcFKE=;Present;[orders]
+orders
+10008;RolettaMűhely;1;880;1000;2026-12-04;SR;T;Gyartasi;1;0;0;1;;SM;[materials]
+materials
+SR-Z;853
+END # materials
+10009;RolettaMűhely;1;880;1000;2026-12-04;SR;T;Gyartasi;1;0;0;1;;SM;[materials]
+materials
+SR-P-3000;853
+END # materials
+END # orders

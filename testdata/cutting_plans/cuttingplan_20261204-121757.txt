@@ -1,0 +1,2 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"629";"RedőnyTech_ET/601";1000;2360;2257;;1;1;0;"";NP-CLB2;Width;false;2026.12.04;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
