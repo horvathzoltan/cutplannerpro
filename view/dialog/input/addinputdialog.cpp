@@ -1,6 +1,7 @@
 #include "addinputdialog.h"
 
 #include "../../../model/cutting/plan/request.h"
+#include "common/color/colorsurfaceparser.h"
 #include "common/logger.h"
 #include "materials/model/material_paintgroup.h"
 #include "model/cutting/plan/audit/naphalo_profile_postfix.h"
@@ -29,6 +30,9 @@
 #include <product/registry/productattributeregistry.h>
 #include <product/selector/material_selector.h>
 #include <settings/settingsmanager.h>
+
+
+bool AddInputDialog::verbose = false;
 
 QString AddInputDialog::s_lastExternalRef;
 QSet<QString> AddInputDialog::s_ownerCache;
@@ -169,7 +173,7 @@ AddInputDialog::AddInputDialog(QWidget *parent,
     populateMaterialCombo();
 
     populateSurfaceCombo();
-    connect(ui->edit_Color, &QLineEdit::textChanged, this, &AddInputDialog::updatePaintPreview);
+    //connect(ui->edit_Color, &QLineEdit::textChanged, this, &AddInputDialog::updatePaintPreview);
     //connect(ui->comboMaterial, qOverload<int>(&QComboBox::currentIndexChanged), this, &AddInputDialog::updateColorPreview);
 //    connect(ui->editLength, &QLineEdit::textChanged, this, &AddInputDialog::updateColorPreview);
     connect(ui->spinQuantity, qOverload<int>(&QSpinBox::valueChanged), this, &AddInputDialog::updatePaintPreview);
@@ -1304,15 +1308,30 @@ Cutting::Plan::Request AddInputDialog::getModel() const {
 
     req.dueDate = ui->editDueDate->date();
 
-    QString raw_colorName = ui->edit_Color->text().trimmed();
+    //QString raw_colorName = ui->edit_Color->text().trimmed();
+    //auto [colorPart, surfacePart] = SurfaceTypeUtils::extractSurface(raw_colorName);
+    //req.requiredColor = NamedColor::fromUserInput(colorPart);
 
-    auto [colorPart, surfacePart] = SurfaceTypeUtils::extractSurface(raw_colorName);
+    auto parsed =
+        ColorSurfaceParser::parse(
+            ui->edit_Color->text().trimmed());
 
-    req.requiredColor = NamedColor::fromUserInput(colorPart);
+    req.requiredColor =
+        parsed.color;
 
-    QVariant surfaceCode = ui->comboBox_Surface->currentData();
-    if (surfaceCode.isValid())
-        req.surface = SurfaceTypeUtils::fromCode(surfaceCode.toString());
+    QString surfaceCodeString =
+        ui->comboBox_Surface->currentData().toString();
+
+    if (parsed.surface != SurfaceType::Unknown)
+    {
+        surfaceCodeString =
+            SurfaceTypeUtils::toCode(
+                parsed.surface);
+    }
+
+    req.surface =
+        SurfaceTypeUtils::fromCode(
+            surfaceCodeString);
 
     req.fullWidth_mm = ui->spinBox_width->value();
     req.fullHeight_mm = ui->spinBox_height->value();
@@ -2130,19 +2149,44 @@ void AddInputDialog::updatePaintPreview()
     // --- 1) Szín + felület értelmezése ---
     QString raw = ui->edit_Color->text().trimmed();
 
-    // 1.a) Szín + felület szétválasztása
-    auto [colorPart, surfacePart] = SurfaceTypeUtils::extractSurface(raw);
+    auto parsed =
+        ColorSurfaceParser::parse(raw);
 
-    // 1.b) Szín értelmezése
-    NamedColor nc = NamedColor::fromUserInput(colorPart);
-
-    // 1.c) Felület beállítása, ha van
-    if (surfacePart != SurfaceType::Unknown) {
-        auto code = SurfaceTypeUtils::toCode(surfacePart);
-        int ix = ui->comboBox_Surface->findData(code);
-        if (ix >= 0)
-            ui->comboBox_Surface->setCurrentIndex(ix);
+    if(!verbose)
+    {
+        zInfo(
+            QString(
+                "RAW: %3 -> PARSED color=%1 surface=%2")
+                .arg(parsed.color.code())
+                .arg(
+                    SurfaceTypeUtils::toCode(
+                        parsed.surface))
+                .arg(raw));
     }
+    // --- Surface combo automatikus szinkronizálása a beírt színnel ---
+    if (parsed.surface != SurfaceType::Unknown)
+    {
+        QString surfaceCode =
+            SurfaceTypeUtils::toCode(
+                parsed.surface);
+
+        int idx =
+            ui->comboBox_Surface
+                ->findData(surfaceCode);
+
+        if (idx >= 0 &&
+            idx != ui->comboBox_Surface->currentIndex())
+        {
+            QSignalBlocker blocker(
+                ui->comboBox_Surface);
+
+            ui->comboBox_Surface
+                ->setCurrentIndex(idx);
+        }
+    }
+
+    NamedColor nc =
+        parsed.color;
 
     // 1.d) Szín kocka
     QLabel* box = new QLabel();
@@ -2783,8 +2827,26 @@ void AddInputDialog::updateHeadFieldsInRegistry(const QString& ref)
     {
         r->ownerName = current.owner;
         r->dueDate   = current.due;
-        r->requiredColor = NamedColor::fromUserInput(current.color);
-        r->surface = SurfaceTypeUtils::fromCode(current.surfaceCode);
+        auto parsed =
+            ColorSurfaceParser::parse(
+                current.color);
+
+        r->requiredColor =
+            parsed.color;
+
+        QString surfaceCode =
+            current.surfaceCode;
+
+        if (parsed.surface != SurfaceType::Unknown)
+        {
+            surfaceCode =
+                SurfaceTypeUtils::toCode(
+                    parsed.surface);
+        }
+
+        r->surface =
+            SurfaceTypeUtils::fromCode(
+                surfaceCode);
         r->productTypeId = current.typeId;
         r->productSubtypeId = current.subtypeId;
 
@@ -3138,14 +3200,38 @@ bool AddInputDialog::generateAllMaterials() const {
 AddInputDialog::SeriesInput
 AddInputDialog::currentSeriesInput() const
 {
+    auto parsed =
+        ColorSurfaceParser::parse(
+            ui->edit_Color->text().trimmed());
+
+    QString normalizedColor =
+        ui->edit_Color->text().trimmed();
+
+    if (parsed.color.isValid())
+    {
+        normalizedColor =
+            parsed.color.code();
+    }
+
+    QString surfaceCode =
+        ui->comboBox_Surface->currentData().toString();
+
+    if (parsed.surface != SurfaceType::Unknown)
+    {
+        surfaceCode =
+            SurfaceTypeUtils::toCode(
+                parsed.surface);
+    }
+
     return {
         selectedProductTypeId(),
         selectedProductSubtypeId(),
-        ui->edit_Color->text().trimmed(),
-        ui->comboBox_Surface->currentData().toString(),
+        normalizedColor,
+        surfaceCode,
         ui->spinBox_width->value(),
         ui->spinBox_height->value()
     };
+
 }
 
 bool AddInputDialog::isSeriesInputComplete() const
@@ -3209,3 +3295,49 @@ void AddInputDialog::scheduleSeriesRefresh(const QString& key)
 
     _seriesDebounceTimer->start();
 }
+
+
+// void AddInputDialog::normalizeColorInput()
+// {
+//     QString raw =
+//         ui->edit_Color->text().trimmed();
+
+//     if (raw.isEmpty())
+//         return;
+
+//     auto parsed =
+//         ColorSurfaceParser::parse(raw);
+
+//     if (parsed.color.isValid())
+//     {
+//         QString normalized =
+//             parsed.color.code();
+
+//         if (normalized != raw)
+//         {
+//             QSignalBlocker blocker(
+//                 ui->edit_Color);
+
+//             ui->edit_Color->setText(
+//                 normalized);
+//         }
+//     }
+
+//     if (parsed.surface !=
+//         SurfaceType::Unknown)
+//     {
+//         QString code =
+//             SurfaceTypeUtils::toCode(
+//                 parsed.surface);
+
+//         int idx =
+//             ui->comboBox_Surface
+//                 ->findData(code);
+
+//         if (idx >= 0)
+//         {
+//             ui->comboBox_Surface
+//                 ->setCurrentIndex(idx);
+//         }
+//     }
+// }

@@ -13,6 +13,7 @@
 #include "../../common/csvimporter.h"
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
+#include <common/color/colorsurfaceparser.h>
 
 
 // vágási terv nélkül tudunk létezni - mi hozzuk létre őket és ez nem törzsadat
@@ -527,14 +528,41 @@ CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& ro
     //req.color = row.requiredColorName;
 
     // 🎨 Szín hozzárendelés – RAL, HEX vagy üres
+    // if (!row.requiredColorName.isEmpty()) {
+    //     req.requiredColor = NamedColor(row.requiredColorName);
+    //     if (!req.requiredColor.isValid()) {
+    //         QString msg = L("⚠️ Ismeretlen színformátum: %1").arg( row.requiredColorName);
+    //         ctx.addError(ctx.currentLineNumber(), msg);
+    //     }
+    // } else {
+    //     req.requiredColor = NamedColor(); // nincs festve
+    // }
+
+    ColorSurface parsedColor;
+
     if (!row.requiredColorName.isEmpty()) {
-        req.requiredColor = NamedColor(row.requiredColorName);
+
+        parsedColor =
+            ColorSurfaceParser::parse(
+                row.requiredColorName);
+
+        req.requiredColor =
+            parsedColor.color;
+
         if (!req.requiredColor.isValid()) {
-            QString msg = L("⚠️ Ismeretlen színformátum: %1").arg( row.requiredColorName);
-            ctx.addError(ctx.currentLineNumber(), msg);
+            QString msg =
+                L("⚠️ Ismeretlen színformátum: %1")
+                    .arg(row.requiredColorName);
+
+            ctx.addError(
+                ctx.currentLineNumber(),
+                msg);
         }
+
     } else {
-        req.requiredColor = NamedColor(); // nincs festve
+
+        req.requiredColor = NamedColor();
+
     }
 
     req.dueDate = row.dueDate.isValid()
@@ -570,12 +598,39 @@ CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& ro
 
     req.attributes = parseAttributes(row.attributesStr);
 
+    // // 🔍 SurfaceType konverzió
+    // if (!row.surfaceStr.isEmpty()) {
+    //     SurfaceType surf = SurfaceTypeUtils::fromRawCode(row.surfaceStr);
+    //     req.surface = surf;
+    // } else {
+    //     req.surface = SurfaceType::Unknown;
+    // }
+
     // 🔍 SurfaceType konverzió
-    if (!row.surfaceStr.isEmpty()) {
-        SurfaceType surf = SurfaceTypeUtils::fromRawCode(row.surfaceStr);
-        req.surface = surf;
-    } else {
-        req.surface = SurfaceType::Unknown;
+
+    if (csv_version >= CSVVersion::V6_Surface)
+    {
+        if (!row.surfaceStr.isEmpty())
+        {
+            req.surface = SurfaceTypeUtils::fromCode(row.surfaceStr);
+        }
+        else
+        {
+            req.surface = SurfaceType::Unknown;
+        }
+
+        // opcionális kompatibilitási fallback
+        if (req.surface == SurfaceType::Unknown)
+        {
+            req.surface = parsedColor.surface;
+        }
+    }
+    else
+    {
+        // Legacy CSV:
+        // a felület még a színmezőben lehetett
+
+        req.surface = parsedColor.surface;
     }
 
     // 🔍 CalcMode konverzió (ha van)

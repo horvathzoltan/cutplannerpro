@@ -14,6 +14,9 @@ message( "TARGET = "$$TARGI )
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    alias/model/alias.cpp \
+    alias/registry/alias_registry.cpp \
+    alias/repository/alias_repository.cpp \
     calculation/lengthcalculator.cpp \
     common/qrcodegen/qrcodegen.cpp \
     cutting/export/cutinstructionservice.cpp \
@@ -183,6 +186,10 @@ SOURCES += \
     worksheetsummary/worksheetsummary_builder.cpp
 
 HEADERS += \
+    alias/model/alias.h \
+    alias/model/aliastype.h \
+    alias/registry/alias_registry.h \
+    alias/repository/alias_repository.h \
     calculation/naphalo/calculation_naphalo.h \
     calculation/roletta/calculation_roletta.h \
     calculation/roletta/calculation_roletta_alap.h \
@@ -205,6 +212,7 @@ HEADERS += \
     common/audit/agelogicutils.h \
     common/audit/agestate.h \
     common/audit/agestyleutils.h \
+    common/color/colorsurfaceparser.h \
     common/startup/metamodelbootstrap.h \
     common/stringsimilarity_helper.h \
     common/qrcodepainter.h \
@@ -263,6 +271,7 @@ HEADERS += \
     meta/typeadapter/typecsv_adapter.h \
     meta/typeadapter/typecsv_binding.h \
     meta/typehelper.h \
+    meta_binders/csv/AliasType_CsvBinding.h \
     meta_binders/csv/Material_BarcodeBinding.h \
     meta_binders/csv/NamedColor_CsvBinding.h \
     meta_binders/csv/ProductSubtype_CodeBinding.h \
@@ -633,6 +642,7 @@ DISTFILES += \
     run_6.txt \
     run_7.txt \
     run_Refaktor_terv_fokuszpontok \
+    testdata/alias.rbcsv \
     testdata/bom.csv \
     testdata/bundle_components.csv \
     testdata/bundles.csv \

@@ -1,4 +1,14 @@
+alias:
+SRMATT az mi? a surface egy tulajdonság, vagy lehet összetett tulajdonság is?
+struct SurfaceSpecification
+{
+    SurfaceTexture texture;
+    SurfaceGloss gloss;
+};
+
+
 request
+
 a new requestet ne lehessen állandóan nyomogatni, ha a request üres, és aznapi, akkor azt használjuk el, de másnap a dátum miatt a névben már megcsináljuk az újat!
 
 

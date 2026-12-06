@@ -88,6 +88,10 @@ public:
     QString getMaterialPaintGroupMsffFile() const;
 
     QString getWorkSheetSummaryFilePath() const;
+    QString getAliasFilePath() const;
+
+
+
     QStringList findAllCuttingPlans() const;
 
     static QString emojiCacheDir();

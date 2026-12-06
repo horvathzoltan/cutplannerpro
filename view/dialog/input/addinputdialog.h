@@ -247,6 +247,8 @@ private:
     void updateBomWarnings();
     void updateMaterialWarnings(const QUuid &id);
 
+    //void normalizeColorInput();
+
     struct SeriesInput
     {
         QUuid productTypeId;
@@ -289,6 +291,7 @@ private:
 
     SeriesInput _pendingSeriesInput;
 
+    static bool verbose;
 private slots:
     void on_btn_MaterialSearch_clicked();
     void on_btn_Reset_clicked();

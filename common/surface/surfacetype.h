@@ -1,6 +1,10 @@
 #pragma once
 #include <QMap>
+#include <QRegularExpression>
 #include <QString>
+
+#include <common/color/namedcolor.h>
+#include <alias/registry/alias_registry.h>
 
 enum class SurfaceType {
     Smooth,
@@ -61,56 +65,136 @@ inline SurfaceType fromCode(const QString& code) {
     return SurfaceType::Unknown;
 }
 
-inline const QMap<QString, QString>& normalizeMap() {
-    static const QMap<QString, QString> table = {
-        {"FSTR", "FS"},
-        {"FST",  "FS"},
-        {"FSL",  "FS"},
-        {"FSLR", "FS"},
-        {"FSLB", "FS"},
-        {"FSLW", "FS"},
+// inline const QMap<QString, QString>& normalizeMap() {
+//     static const QMap<QString, QString> table = {
+//         {"FSTR", "FS"},
+//         {"FST",  "FS"},
+//         {"FSL",  "FS"},
+//         {"FSLR", "FS"},
+//         {"FSLB", "FS"},
+//         {"FSLW", "FS"},
 
-        {"SM", "SM"},
-        {"CS", "CS"},
-        {"MT", "MT"},
-        {"GL", "GL"},
-        {"ST", "ST"}
-    };
-    return table;
-}
+//         {"SM",     "SM"},
+//         {"SMOOTH", "SM"},
 
-inline QString normalizeRaw(const QString& raw) {
-    QString key = raw.trimmed().toUpper();
-    if (normalizeMap().contains(key))
-        return normalizeMap().value(key);
-    return key;
-}
+//         {"CS",     "CS"},
+//         {"COARSE", "CS"},
 
-inline bool isSurfaceCode(const QString& raw) {
-    QString key = raw.trimmed().toUpper();
-    return normalizeMap().contains(key);
-}
+//         {"MT",     "MT"},
+//         {"MAT",    "MT"},
+//         {"MATT",   "MT"},
 
-inline SurfaceType fromRawCode(const QString& raw) {
-    QString normalized = normalizeRaw(raw);   // FS, SM, CS, MT, GL, ST
-    return fromCode(normalized);
-}
+//         {"GL",      "GL"},
+//         {"GLOSS",   "GL"},
+//         {"GLOSSY",  "GL"},
 
-inline std::pair<QString, SurfaceType> extractSurface(const QString& raw) {
-    QStringList parts = raw.trimmed().split(' ', Qt::SkipEmptyParts);
-    if (parts.isEmpty())
-        return {"", SurfaceType::Unknown};
+//         {"ST",     "ST"},
+//         {"SATIN",  "ST"}
+//     };
+//     return table;
+// }
 
-    QString last = parts.last().trimmed().toUpper();
+// inline const QStringList& surfaceAliases()
+// {
+//     static const QStringList aliases = []
+//     {
+//         QStringList l =
+//             normalizeMap().keys();
 
-    if (isSurfaceCode(last)) {
-        parts.removeLast();
-        QString color = parts.join(" ");
-        SurfaceType st = fromRawCode(last);
-        return {color, st};
+//         std::sort(
+//             l.begin(),
+//             l.end(),
+//             [](const QString& a,
+//                const QString& b)
+//             {
+//                 return a.length() > b.length();
+//             });
+
+//         return l;
+//     }();
+
+//     return aliases;
+// }
+
+// inline QString normalizeRaw(const QString& raw) {
+//     QString key = raw.trimmed().toUpper();
+//     if (normalizeMap().contains(key))
+//         return normalizeMap().value(key);
+//     return key;
+// }
+
+// inline bool isSurfaceCode(const QString& raw) {
+//     QString key = raw.trimmed().toUpper();
+//     return normalizeMap().contains(key);
+// }
+
+// inline SurfaceType fromRawCode(const QString& raw) {
+//     QString normalized = normalizeRaw(raw);   // FS, SM, CS, MT, GL, ST
+//     return fromCode(normalized);
+// }
+
+inline std::pair<QString, SurfaceType>
+extractSurface(const QString& raw)
+{
+    QString text =
+        raw.trimmed();
+
+    if (text.isEmpty())
+    {
+        return {
+            "",
+            SurfaceType::Unknown
+        };
     }
 
-    return {raw.trimmed(), SurfaceType::Unknown};
+    QString upper =
+        text.toUpper();
+
+    for (const Alias& alias : AliasRegistry::instance().surfaceAliases())
+    {
+        QString token = alias.alias.toUpper();
+
+        if (!upper.endsWith(token))
+            continue;
+
+        QString colorPart =text.left(text.length() -token.length());
+
+        colorPart = colorPart.trimmed();
+
+        if (colorPart.isEmpty())
+            continue;
+
+        NamedColor color = NamedColor::fromUserInput(colorPart);
+
+        if (!color.isValid())
+            continue;
+
+        return {
+            colorPart,
+            fromCode(alias.value)
+        };
+    }
+
+    return {
+        text,
+        SurfaceType::Unknown
+    };
 }
+// inline std::pair<QString, SurfaceType> extractSurface(const QString& raw) {
+//     QStringList parts = raw.trimmed().split(' ', Qt::SkipEmptyParts);
+//     if (parts.isEmpty())
+//         return {"", SurfaceType::Unknown};
+
+//     QString last = parts.last().trimmed().toUpper();
+
+//     if (isSurfaceCode(last)) {
+//         parts.removeLast();
+//         QString color = parts.join(" ");
+//         SurfaceType st = fromRawCode(last);
+//         return {color, st};
+//     }
+
+//     return {raw.trimmed(), SurfaceType::Unknown};
+// }
 
 }

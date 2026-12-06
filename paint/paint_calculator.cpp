@@ -1,4 +1,5 @@
 #include "paint_calculator.h"
+#include "common/color/colorsurfaceparser.h"
 #include "materialbundles/model/bundle_definition.h"
 #include "paint/paintingrequirement_helper.h"
 
@@ -57,32 +58,35 @@ PaintPlan PaintCalculator::buildPlan()
                 continue;
             }
 
-            QString colorCode;
+            NamedColor nc = req.requiredColor;
+            SurfaceType sf = req.surface;
 
-            NamedColor nc;
-            SurfaceType sf = SurfaceType::Unknown;
-            if(req.requiredColor.system() != RalSystem::Unknown){
-                colorCode = req.requiredColor.code();
-                nc = req.requiredColor;
-            } else{
-                auto [colorPart, surfacePart] = SurfaceTypeUtils::extractSurface(req.requiredColor.code());
-                nc = NamedColor::fromUserInput(colorPart);
-                colorCode = nc.code();
-                sf = surfacePart;
-            }
+            QString colorCode = nc.code();
+            // NamedColor nc;
+            // SurfaceType sf = SurfaceType::Unknown;
+            // if(req.requiredColor.system() != RalSystem::Unknown){
+            //     colorCode = req.requiredColor.code();
+            //     nc = req.requiredColor;
+            // } else{
+            //     auto parsed = ColorSurfaceParser::parse( req.requiredColor.code());
 
-            if(req.surface != SurfaceType::Unknown){
-                sf = req.surface;
-            }
+            //     nc = parsed.color;
+            //     colorCode = parsed.color.code();
+            //     sf = parsed.surface;
+            // }
 
-            if (colorCode.isEmpty()){
-                zInfo("Nincs szín megadva");
-                continue;
-            }
+            // if(req.surface != SurfaceType::Unknown){
+            //     sf = req.surface;
+            // }
 
-            if (sf == SurfaceType::Unknown){
-                zInfo("Nincs felület megadva"); // ettől még lehet festeni!
-            }
+            // if (colorCode.isEmpty()){
+            //     zInfo("Nincs szín megadva");
+            //     continue;
+            // }
+
+            // if (sf == SurfaceType::Unknown){
+            //     zInfo("Nincs felület megadva"); // ettől még lehet festeni!
+            // }
 
             QString groupCode = (sf != SurfaceType::Unknown)
                 ?colorCode +"_"+ SurfaceTypeUtils::toCode(sf):

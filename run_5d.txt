@@ -1,1080 +1,302 @@
-Szerintem már minden lényeges információ megvan a tervezéshez. Sőt, az a jó, hogy a projektstruktúra alapján nagyon szépen látszik, hová illik ez a funkció, és hová nem.
+Szerintem igen, most már megvan minden fontos információ egy valódi migrációs tervhez.
 
-Először: hová NEM tenném
-Nem a worksheetsummary/
+Én nem egyszerre migrálnám át a teljes rendszert, hanem 4 jól izolálható lépésben.
 
-Mert ez nem worksheet-specifikus probléma.
+0. fázis - Stabilizálás (gyors workaround)
 
-A Worksheet Summary csak az első fogyasztó lesz.
+Cél:
 
-Nem a view/
-
-A következtetés domain logika.
-
-Nem UI logika.
-
-Nem a product/repository/
-
-Nem tárolunk semmit.
-
-Nem IO.
-
-Nem helper .h-only
-
-Most még egyszerűnek tűnik, de hamar jönnek majd:
-
-confidence
-score
-explanation
-ambiguity
-candidate list
+RAL 8016SRMATT
 
 
-és akkor kinő egy helperből.
+ne okozzon hibát.
 
-Hová tenném?
+Most:
 
-Én ide:
-
-product/
- └─ service/
-     ├─ productvariantinference.h
-     └─ productvariantinference.cpp
-
-
-vagy ha a projektben a "service" inkább a felső szintű workflow-ké:
-
-product/inference/
-    productvariantinference.h
-    productvariantinference.cpp
+RAL 8016SRMATT
+    ↓
+RAL 8016SR
+    ↓
+NamedColor("RAL 8016SR")
+    ↓
+warning
 
 
-Nekem az utóbbi tetszik a legjobban.
+Ideiglenesen:
 
-Új domain modell
-PATCH P1
-struct ProductVariantCandidate
+Surface;SRMATT;FS
+
+
+vagy
+
+Surface;SRMATT;MT
+
+
+(alias)
+
+Önmagában nem szép, de azonnal megszünteti a hibákat.
+
+1. fázis - Surface fogalom szétbontása
+
+Most:
+
+enum class SurfaceType
 {
-    QUuid productTypeId;
-    QUuid productSubtypeId;
+    Unknown,
 
-    int score = 0;
+    FS,
+    SM,
+    CS,
+
+    MT,
+    ST,
+    GL
 };
 
-PATCH P2
-struct ProductVariantInferenceResult
+
+Ez kever két fogalmat.
+
+Új:
+
+enum class SurfaceTexture
 {
-    QUuid productTypeId;
-    QUuid productSubtypeId;
+    Unknown,
 
-    int score = 0;
-
-    bool isUnambiguous = false;
+    Smooth,
+    FineStructure,
+    CoarseStructure
 };
 
-Új szolgáltatás
-PATCH P3
-class ProductVariantInference
+enum class SurfaceGloss
 {
-public:
+    Unknown,
 
-    static ProductVariantInferenceResult
-    inferFromMaterials(
-        const QVector<QUuid>& materialIds);
+    Matt,
+    Satin,
+    Gloss
 };
 
-Algoritmus
 
-Ez a lényeg.
+és:
 
-PATCH P4
+struct SurfaceSpecification
+{
+    SurfaceTexture texture =
+        SurfaceTexture::Unknown;
 
-Material →
-
-MaterialRoleGroup
-
-
-leképzés.
-
-Valami ilyesmi:
-
-NP-T-7016
-↓
-RNP-T
+    SurfaceGloss gloss =
+        SurfaceGloss::Unknown;
+};
 
 
-Ehhez már van:
+Ez a teljes migráció alapja.
 
-MaterialRoleGroupRegistry
+2. fázis - Parser átállítása
 
-PATCH P5
+Most:
 
-RoleGroup →
+ParseResult
+{
+    NamedColor color;
+    SurfaceType surface;
+};
 
-MaterialRole
+
+Új:
+
+ParseResult
+{
+    NamedColor color;
+    SurfaceSpecification surface;
+};
 
 
-leképzés.
+A parser logikája:
 
-Példa:
-
-RNP-T
+RAL 8016SRMATT
 
 
 ↓
 
-összes role:
+tokenek:
 
-NP/CIP/Tok
-NP/SIN/Tok
-NP/BOW/Tok
+SR
+MATT
 
-PATCH P6
 
-Pontozás
+ha:
+
+SR
+
+
+akkor:
+
+texture = FineStructure;
+
+
+ha:
+
+MATT
+
+
+akkor:
+
+gloss = Matt;
+
+
+eredmény:
+
+{
+    color   = RAL 8016,
+    texture = FineStructure,
+    gloss   = Matt
+}
+
+3. fázis - Adatmodell migráció
+
+Ahol jelenleg:
+
+SurfaceType
+
+
+van.
+
+Keresés:
+
+SurfaceType
+surface()
+setSurface()
+surfaceCode()
+
+
+Átállítás:
+
+SurfaceSpecification
+
 
 Például:
 
-QHash<ProductKey,int> scores;
+Régi:
+
+request.surface()
 
 
-ahol
+Új:
 
-ProductKey
-{
-    typeId,
-    subtypeId
-}
+request.surface().texture
+request.surface().gloss
 
+4. fázis - Worksheet kompatibilitás
 
-Minden material:
+Ez lesz a fontos.
 
-roleGroup
-↓
-roles
-↓
-score++
+Most:
 
-Példa
-
-Anyagok:
-
-NP-T-7016
-NP-TF-7016
-NP-CZ-7016
+RAL 8016SR ; MT
 
 
-Számolás:
+mentődik.
 
-NP/CIP -> 3
+Új formátum:
 
-NP/SIN -> 2
-
-NP/BOW -> 2
-
-
-Győz:
-
-NP/CIP
-
-PATCH P7
-
-Confidence
-
-Példa:
-
-best=5
-second=2
-
-
-↓
-
-confidence=high
+RAL 8016 ; FS ; MT
 
 
 vagy:
 
-best=3
-second=3
+RAL 8016 ; FineStructure ; Matt
+
+
+Ehhez kell:
+
+WorkSheetSummary v2
+
+
+Betöltés:
+
+először:
+
+try V2
+
+
+ha nem sikerül:
+
+fallback V1
+
+
+V1:
+
+RAL 8016SR
+MT
 
 
 ↓
 
-ambiguous
+új parser
 
-PATCH P8
-
-Debug string
-
-Nagyon hasznos lesz.
-
-QString explanation;
-
-
-Példa:
-
-NP/CIP = 6
-
-Tok      +1
-TokFed   +1
-Zaro     +1
-Lab      +2
-Suly     +1
-
-
-A későbbi tooltiphez aranyat ér.
-
-Hol használjuk először?
-PATCH P9
-
-A WorkSheetSummaryBuilder
-
-Most:
-
-order.productTypeId
-order.productSubtypeId
-
-
-vagy jön a requestből,
-
-vagy üres.
-
-Javaslat:
-
-if(order.productTypeId.isNull())
-{
-    infer...
-}
-
-
-vagy még jobb:
-
-a végén.
-
-Miután az összes anyag összegyűlt.
-
-buildOrderInfos()
-
-
-legvégén:
-
-for(auto& order : orders)
-{
-    if(order.productTypeId.isNull())
-    {
-         auto result =
-             ProductVariantInference::
-                 inferFromMaterials(...);
-
-         order.productTypeId =
-             result.productTypeId;
-
-         order.productSubtypeId =
-             result.productSubtypeId;
-    }
-}
-
-PATCH P10
-
-Worksheet tooltip
-
-Most:
-
-/
-
-
-Később:
-
-Napháló/Cipzáros
-
-Várható eredmény
-
-A te konkrét példád:
-
-NP-T-7016
-NP-TF-7016
-NP-CZ-7016
-NP-ROLL...
-NP-BAR...
-
-
-nagy valószínűséggel:
-
-NP/CIP
-
-
-Ami a képen jelenleg:
-
-/
-
-
-helyett:
-
-Napháló/Cipzáros
-
-
-lesz.
-
-Implementációs sorrend
-
-Én ezt a sorrendet javaslom:
-
-P1  ProductVariantCandidate
-
-P2  ProductVariantInferenceResult
-
-P3  ProductVariantInference osztály
-
-P4  Material -> RoleGroup
-
-P5  RoleGroup -> Role
-
-P6  Score engine
-
-P7  Ambiguity kezelés
-
-P8  Explanation string
-
-P9  WorksheetBuilder integráció
-
-P10 UI megjelenítés
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Igen. Most már szerintem minden megvan a tervezéshez. 🎯
-
-És ami még jobb: a bemásolt kód alapján nem egy teljesen új rendszert kell kitalálni, hanem a meglévő struktúrákra kell ráépülni.
-
-Amit a kódból látok
-
-A jelenlegi kapcsolat:
-
-Material
 ↓
-MaterialRoleGroup
-↓
-MaterialRole
-↓
-(ProductType, ProductSubtype, Family)
 
+texture = FS
+gloss = MT
 
-már létezik.
 
-Sőt, nagyon szépen létezik.
+íráskor már csak:
 
-Konkrétan:
+RAL 8016
+FS
+MT
 
-MaterialRoleGroupRegistry::findByMaterialId()
 
+mehet ki.
 
-már megadja:
+Amit NEM csinálnék
 
-Material → RoleGroup
+Nem csinálnék:
 
+QVector<SurfaceProperty>
 
-átjárást.
 
-És:
+vagy
 
-MaterialRoleRegistry::findRoles(
-    typeId,
-    subtypeId)
+QSet<QString>
 
 
-valószínűleg tudja a másik irányt.
+megoldást.
 
-A nagy felismerés
+Mert a domain jelenlegi ismerete alapján pontosan két ortogonális dimenzió látszik:
 
-A következtetés nem:
+Texture
+Gloss
 
-Material -> Product
+A legkisebb kockázatú patch-sorrend
+Patch 1
+SurfaceSpecification
+SurfaceTexture
+SurfaceGloss
 
 
-lesz.
+bevezetése.
 
-Hanem:
+Semmi használat még.
 
-Materials
-↓
-RoleGroups
-↓
-Candidate(ProductType, ProductSubtype)
-↓
-Score
+Patch 2
 
+Parser tudja:
 
-Mert a:
+SRMATT
+→
+FS + MT
 
-NP-T-7016
+Patch 3
 
+Request model átállítása.
 
-önmagában:
+Patch 4
 
-NP/CIP
-NP/SIN
-NP/BOW
+Worksheet V2.
 
+Patch 5
 
-mind lehet.
+Legacy worksheet migráció.
 
-Viszont:
-
-NP-T-7016
-NP-TF-7016
-NP-CZ-7016
-
-
-együtt már szinte biztos:
-
-NP/CIP
-
-Amit nem kell megmutatnod
-
-Nem kell:
-
-MaterialRegistry
-
-
-további része.
-
-Nem kell:
-
-BundleRegistry
-
-
-sem.
-
-Az inference motorhoz nincs rá szükség.
-
-Hová kerüljön?
-
-A jelenlegi struktúrából:
-
-product/
-
-
-egyértelműen a megfelelő hely.
-
-Én ezt javaslom:
-
-product/
- └─ service/
-      productvariantinferencer.h
-      productvariantinferencer.cpp
-
-
-Nem:
-
-worksheetsummary/
-
-
-alá.
-
-Nem:
-
-materials/
-
-
-alá.
-
-Mert ez domain szintű szolgáltatás.
-
-Az első implementációs terv
-PATCH P1
-
-Új fájl
-
-product/service/productvariantinferencer.h
-
-PATCH P2
-
-Új modell
-
-struct ProductVariantScore
-{
-    QUuid productTypeId;
-    QUuid productSubtypeId;
-
-    int score = 0;
-};
-
-PATCH P3
-
-Új modell
-
-struct ProductVariantInferenceResult
-{
-    QUuid productTypeId;
-    QUuid productSubtypeId;
-
-    int score = 0;
-
-    bool isUnambiguous = false;
-
-    QString explanation;
-};
-
-PATCH P4
-
-Inferencer osztály
-
-class ProductVariantInferencer
-{
-public:
-
-    static ProductVariantInferenceResult
-    infer(
-        const QVector<QUuid>& materialIds);
-};
-
-Első algoritmus
-Step 1
-
-Minden material:
-
-MaterialRoleGroupRegistry
-    .findByMaterialId(...)
-
-Step 2
-
-RoleGroup →
-
-keressük meg az összes:
-
-MaterialRole
-
-
-bejegyzést.
-
-Itt még lehet, hogy kelleni fog egy új API:
-
-MaterialRoleRegistry::
-findRolesByGroup(...)
-
-
-Ez az egyetlen kérdéses pont.
-
-Step 3
-
-Pontozás
-
-QHash<ProductKey,int>
-
-
-Minden találat:
-
-score++
-
-Step 4
-
-Legjobb jelölt.
-
-Példa
-
-Anyagok:
-
-NP-T-7016
-NP-TF-7016
-NP-CZ-7016
-NP-ROLL70-6000
-NP-BAR20-6000
-
-
-Pontok:
-
-NP/CIP  = 5
-NP/SIN  = 3
-NP/BOW  = 3
-
-
-Kimenet:
-
-NP/CIP
-
-PATCH P5
-
-WorksheetBuilder integráció.
-
-Most:
-
-order.productTypeId
-order.productSubtypeId
-
-
-üres maradhat.
-
-A végén:
-
-if(order.productTypeId.isNull())
-{
-    auto r =
-        ProductVariantInferencer::
-            infer(...);
-
-    order.productTypeId =
-        r.productTypeId;
-
-    order.productSubtypeId =
-        r.productSubtypeId;
-}
-
-PATCH P6
-
-UI
-
-A mostani:
-
-/
-
-
-helyett:
-
-Napháló/Cipzáros
-
-Amit még nem tudunk
-
-Egyetlen dolgot:
-
-Van-e:
-
-MaterialRoleRegistry
-
-
-oldalon valami ilyen:
-
-findByGroupId(...)
-findRolesForGroup(...)
-
-
-API.
-
-Ez az egyetlen hiányzó információ.
-
-Összegzés
-
-A tervezéshez szerintem már:
-
-✅ minden lényeges információ megvan
-
-
-amit még legfeljebb megnéznék:
-
-material_role_registry.h
-material_role.h
-
-
-a publikus API miatt.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Szuper. Most már szerintem megvan az a pont, amikor érdemes konkrét, végrehajtható patch-tervre váltani, és nem tovább tervezgetni.
-
-És van egy jó hírem:
-
-Az első verzióhoz nem kell módosítani sem a BOM-rendszert, sem a RoleMap importot, sem a registry-ket.
-
-A meglévő API-k elegendőek.
-
-Cél
-
-A Worksheet Summary-ben jelenleg:
-
-/
-
-
-helyett:
-
-Napháló/Cipzáras
-
-
-jelenjen meg olyan régi cutting plan esetén is, ahol:
-
-productTypeId == QUuid()
-productSubtypeId == QUuid()
-
-PATCH-1
-Új szolgáltatás létrehozása
-
-Új fájl:
-
-product/service/product_variant_inference_service.h
-
-
-Új fájl:
-
-product/service/product_variant_inference_service.cpp
-
-Header tartalma
-#pragma once
-
-#include <QUuid>
-#include <QVector>
-#include <QString>
-
-struct ProductVariantInferenceResult
-{
-    QUuid productTypeId;
-    QUuid productSubtypeId;
-
-    int score = 0;
-
-    bool success = false;
-
-    QString explanation;
-};
-
-class ProductVariantInferenceService
-{
-public:
-
-    static ProductVariantInferenceResult infer(
-        const QVector<QUuid>& materialIds);
-};
-
-PATCH-2
-Privát kulcs struktúra
-
-A cpp tetején:
-
-struct ProductVariantKey
-{
-    QUuid productTypeId;
-    QUuid productSubtypeId;
-
-    bool operator==(const ProductVariantKey& o) const
-    {
-        return
-            productTypeId == o.productTypeId &&
-            productSubtypeId == o.productSubtypeId;
-    }
-};
-
-
-Hash:
-
-inline size_t qHash(
-    const ProductVariantKey& k,
-    size_t seed = 0)
-{
-    return
-        qHash(k.productTypeId, seed)
-        ^
-        qHash(k.productSubtypeId, seed);
-}
-
-PATCH-3
-Material → RoleGroup
-
-Az infer elején:
-
-for (const auto& materialId : materialIds)
-{
-    auto* group =
-        MaterialRoleGroupRegistry::instance()
-            .findByMaterialId(materialId);
-
-    if (!group)
-    {
-        continue;
-    }
-
-    ...
-}
-
-PATCH-4
-RoleGroup → Product jelöltek
-
-Ugyanitt:
-
-auto roles =
-    MaterialRoleRegistry::instance()
-        .readAll();
-
-
-Minden role:
-
-if (role.groupId != group->id)
-{
-    continue;
-}
-
-PATCH-5
-Pontozás
-QHash<ProductVariantKey,int> scores;
-
-
-és
-
-ProductVariantKey key
-{
-    role.productTypeId,
-    role.productSubtypeId
-};
-
-scores[key]++;
-
-PATCH-6
-Győztes kiválasztás
-
-A végén:
-
-legnagyobb pont.
-
-bestScore
-
-
-Eredmény:
-
-result.productTypeId
-result.productSubtypeId
-result.score
-result.success
-
-PATCH-7
-Worksheet Builder integráció
-
-Fájl:
-
-worksheetsummary/worksheetsummary_builder.cpp
-
-
-A
-
-buildOrderInfos()
-
-
-végén.
-
-Még a:
-
-return orders.values().toVector();
-
-
-előtt.
-
-Valami ilyesmi:
-
-for (auto it = orders.begin();
-     it != orders.end();
-     ++it)
-{
-    auto& order = it.value();
-
-    if (!order.productTypeId.isNull())
-    {
-        continue;
-    }
-
-    QVector<QUuid> materialIds;
-
-    for (const auto& m : order.materials)
-    {
-        materialIds.push_back(m.materialId);
-    }
-
-    auto result =
-        ProductVariantInferenceService::
-            infer(materialIds);
-
-    if (result.success)
-    {
-        order.productTypeId =
-            result.productTypeId;
-
-        order.productSubtypeId =
-            result.productSubtypeId;
-    }
-}
-
-PATCH-8
-.pro módosítás
-
-SOURCES:
-
-product/service/product_variant_inference_service.cpp
-
-
-HEADERS:
-
-product/service/product_variant_inference_service.h
-
-PATCH-9
-Debug log
-
-Első körben kötelező.
-
-Infer vége:
-
-zInfo(
-    QString(
-        "Variant inferred: %1/%2 score=%3")
-            .arg(type->name)
-            .arg(subtype->name)
-            .arg(bestScore));
-
-PATCH-10
-Későbbi verzió (MOST NEM)
-
-Ne csináljuk még.
-
-BOM alapú súlyozás.
-
-Most egyszerű:
-
-1 role match = 1 pont
-
-Várható eredmény
-
-Példa:
-
-NP-T-7016
-NP-TF-7016
-NP-CZ-7016
-NP-ROLL70-6000
-NP-BAR20-6000
-
-
-Pontok:
-
-NP/CIP = 5
-
-NP/SIN = 3
-
-NP/BOW = 3
-
-
-Győz:
-
-NP/CIP
-
-
-És automatikusan megszűnik a:
-
-/
-
-
-megjelenítés a Worksheet Detail nézetben.
-
-Ez szerintem az a minimális, biztonságos, auditálható MVP, amit már ma el lehet kezdeni implementálni. 🚀
-
-
-
-majdnem jó, de nem jó:
-
-cuttingplan_20260407-190651.txt detektálva: napháló/sines
-cuttingplan_20260407-205650.txt nincs típus detektálva
-
-externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;handlerSide;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded
-"1173";"frama";0;0;1500;;5;Unknown;"";NP-T-7016;Width;false
-"1274";"frama";0;0;1210;;4;Unknown;"";NP-T-7016;Width;false
-"1275";"frama";0;0;1250;;5;Unknown;"";NP-T-7016;Width;false
-"1276";"frama";0;0;1280;;8;Unknown;"";NP-T-7016;Width;false
-"1277";"frama";0;0;1810;;2;Unknown;"";NP-T-7016;Width;false
-"1278";"frama";0;0;1800;;2;Unknown;"";NP-T-7016;Width;false
-"1279";"frama";0;0;1250;;5;Unknown;"";NP-T-7016;Width;false
-"1280";"frama";0;0;1660;;4;Unknown;"";NP-T-7016;Width;false
-"1281";"frama";0;0;1700;;10;Unknown;"";NP-T-7016;Width;false
-"1282";"frama";0;0;1170;;2;Unknown;"";NP-T-7016;Width;false
-"1283";"frama";0;0;1070;;1;Unknown;"";NP-T-7016;Width;false
-"1284";"frama";0;0;1170;;1;Unknown;"";NP-T-7016;Width;false
-"1285";"frama";0;0;1040;;2;Unknown;"";NP-T-7016;Width;false
-"1286";"frama";0;0;1040;;2;Unknown;"";NP-T-7016;Width;false
-"1287";"frama";0;0;1960;;1;Unknown;"";NP-T-7016;Width;false
-"1288";"frama";0;0;1960;;1;Unknown;"";NP-T-7016;Width;false
-"1289";"frama";0;0;1960;;1;Unknown;"";NP-T-7016;Width;false
-"1290";"frama";0;0;1960;;1;Unknown;"";NP-T-7016;Width;false
-
-
-externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;handlerSide;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded
-"1273";"frama";0;0;1140;;5;Unknown;"";NP-SL-7016;Width;false
-"1274";"frama";0;0;850;;4;Unknown;"";NP-SL-7016;Width;false
-"1275";"frama";0;0;790;;5;Unknown;"";NP-SL-7016;Width;false
-"1276";"frama";0;0;720;;8;Unknown;"";NP-SL-7016;Width;false
-"1277";"frama";0;0;1780;;2;Unknown;"";NP-SL-7016;Width;false
-"1278";"frama";0;0;2850;;2;Unknown;"";NP-SL-7016;Width;false
-"1279";"frama";0;0;790;;5;Unknown;"";NP-SL-7016;Width;false
-"1280";"frama";0;0;1630;;4;Unknown;"";NP-SL-7016;Width;false
-"1281";"frama";0;0;1670;;10;Unknown;"";NP-SL-7016;Width;false
-"1282";"frama";0;0;1210;;2;Unknown;"";NP-SL-7016;Width;false
-"1283";"frama";0;0;1100;;1;Unknown;"";NP-SL-7016;Width;false
-"1284";"frama";0;0;1910;;1;Unknown;"";NP-SL-7016;Width;false
-"1285";"frama";0;0;860;;2;Unknown;"";NP-SL-7016;Width;false
-"1286";"frama";0;0;860;;2;Unknown;"";NP-SL-7016;Width;false
-"1287";"frama";0;0;1430;;1;Unknown;"";NP-SL-7016;Width;false
-"1288";"frama";0;0;1430;;1;Unknown;"";NP-SL-7016;Width;false
-"1289";"frama";0;0;1430;;1;Unknown;"";NP-SL-7016;Width;false
-"1290";"frama";0;0;1430;;1;Unknown;"";NP-SL-7016;Width;false
-
-az adatopk ismeretében a vélemény:
-cuttingplan_20260407-190651.txt :  napháló tok, nem tudjuk milyen altípus, de a típus teljesen biztos,
-ez egy napháló. de mivel a tok minden altípusnak része, nem tudjuk eldönteni, ne is döntsük el! 
-
-mindegy hogy megrendelésenként egy vagy több material van kérve, ezt nem soronként, hanem a sorokat tételszámra aggregálva - mivel az reprezentál egy terméket - kell vizsgálnunk
-
-pl:
-
-externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
-"614";"Szajkó, Győr";3040;2430;3010;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"614";"Szajkó, Győr";3040;2430;3035;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"614";"Szajkó, Győr";3040;2430;2917;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"614";"Szajkó, Győr";3040;2430;2327;;1;0;1;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"614";"Szajkó, Győr";3040;2430;2930;;1;0;1;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"614";"Szajkó, Győr";3040;2430;2865;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"615";"Szajkó, Győr";3040;2430;3010;;1;1;0;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"615";"Szajkó, Győr";3040;2430;3035;;1;1;0;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"615";"Szajkó, Győr";3040;2430;2917;;1;1;0;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"615";"Szajkó, Győr";3040;2430;2327;;1;1;0;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"615";"Szajkó, Győr";3040;2430;2930;;1;1;0;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"615";"Szajkó, Győr";3040;2430;2865;;1;1;0;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"616";"Szajkó, Győr";2820;2430;2790;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"616";"Szajkó, Győr";2820;2430;2815;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"616";"Szajkó, Győr";2820;2430;2697;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"616";"Szajkó, Győr";2820;2430;2327;;1;0;1;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"616";"Szajkó, Győr";2820;2430;2710;;1;0;1;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"616";"Szajkó, Győr";2820;2430;2645;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"617";"Szajkó, Győr";2820;2430;2790;;1;1;0;"RAL 7016";NP-T-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"617";"Szajkó, Győr";2820;2430;2815;;1;1;0;"RAL 7016";NP-TF-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"617";"Szajkó, Győr";2820;2430;2697;;1;1;0;"RAL 7016";NP-CZ-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"617";"Szajkó, Győr";2820;2430;2327;;1;1;0;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"617";"Szajkó, Győr";2820;2430;2710;;1;1;0;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-"617";"Szajkó, Győr";2820;2430;2645;;1;1;0;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.07;NP;CIP;meghajtas=motoros;FS;Gyartasi;UNKNOWN
-
-
-itt a "617" tételszám, azaz externalReference - egy NP;CIP - de ez rekord szinten bele is van mentve
-cuttingplan_20260407-205650.txt : NP-SL-7016 - ez egy olyan láb - bár egy-egy darab van kérve per tételszám,
-amiből csak sínes napháló építhető , így ezt el tudnánk eldönteni. bár adhatnánk virág mellé karónak is, de sanszosabb, hogy napháló lesz belőle,
- azaz a pontszámos módszerünk jó. bár most a virágkarós poénosnak tűnik, de nem az, hanem az a valódi módszer.
+Őszintén: a logok alapján ez az első olyan refaktor a Surface-rendszerben, ami nem csak a mostani SRMATT hibát oldja meg, hanem domain szinten is helyreteszi a modellt. Jelenleg ugyanis az FS, SM, CS és az MT, ST, GL nem azonos kategóriába tartoznak, csak véletlenül ugyanabba az enumba kerültek. Ez klasszikus "enum szaga van, de valójában két független tengely" eset.

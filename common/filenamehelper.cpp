@@ -279,6 +279,12 @@ QString FileNameHelper::getWorkSheetSummaryFilePath() const{
     return fn;
 }
 
+QString FileNameHelper::getAliasFilePath() const{
+    auto fn = QDir(_projectPath).filePath("alias.rbcsv");
+    return fn;
+}
+
+
 QStringList FileNameHelper::findAllCuttingPlans() const{
     const QString folder = getCuttingPlanFolder();
 

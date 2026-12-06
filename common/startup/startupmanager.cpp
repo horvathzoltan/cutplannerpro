@@ -1,4 +1,5 @@
 #include "startupmanager.h"
+#include "alias/registry/alias_registry.h"
 #include "materials/repository/material_repository.h"
 #include "materials/registry/material_registry.h"
 #include "materials/model/material_master.h"
@@ -53,6 +54,8 @@
 #include <worksheetsummary/worksheetsummary_builder.h>
 #include "metamodelbootstrap.h"
 
+#include <alias/repository/alias_repository.h>
+
 StartupStatus StartupManager::runStartupSequence() {
 
     initMetaModels();
@@ -61,6 +64,10 @@ StartupStatus StartupManager::runStartupSequence() {
     StartupStatus ralColorStatus = initRalColors();
     if (!ralColorStatus.isSuccess())
         return ralColorStatus;
+
+    StartupStatus aliasStatus = initAliasRegistry();
+    if (!aliasStatus.isSuccess())
+        return aliasStatus;
 
     StartupStatus materialStatus = initMaterialRegistry();
     if (!materialStatus.isSuccess())
@@ -162,6 +169,7 @@ StartupStatus StartupManager::runStartupSequence() {
 
     StartupStatus finalStatus = StartupStatus::success();
     finalStatus.addWarnings(ralColorStatus.warnings());
+    finalStatus.addWarnings(aliasStatus.warnings());
 
     finalStatus.addWarnings(materialStatus.warnings());
 
@@ -916,4 +924,52 @@ void StartupManager::initMetaModels()
     MetaModelBootstrap::Init();
     MetaModelBootstrap::Finalize();
     MetaModelBootstrap::Seal();
+}
+
+
+StartupStatus StartupManager::initAliasRegistry()
+{
+    bool loaded =
+        AliasRepository::loadFromFile(
+            AliasRegistry::instance(),
+            FileNameHelper::instance().getAliasFilePath());
+
+    if (!loaded)
+    {
+        EventLogger::instance().zEvent(
+            "❌ Nem sikerült betölteni az alias törzset");
+
+        return StartupStatus::failure(
+            "❌ Nem sikerült betölteni az alias törzset.");
+    }
+
+    const auto& all =
+        AliasRegistry::instance()
+            .readAll();
+
+    if (all.isEmpty())
+    {
+        EventLogger::instance().zEvent(
+            "❌ nincs adat az alias törzsben");
+
+        return StartupStatus::failure(
+            "⚠️ Az alias törzs üres.");
+    }
+
+    zInfo(
+        QString(
+            "✅ %1 alias betöltve")
+            .arg(all.size()));
+
+    if (_isDump4)
+    {
+        AliasRegistry::instance().debugDump();
+    }
+
+    EventLogger::instance().zEvent(
+        StatusHelper::getMessage(
+            true,
+            "alias törzs init"));
+
+    return StartupStatus::success();
 }

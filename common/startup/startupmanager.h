@@ -55,6 +55,7 @@ private:
     bool _isDump = false;
     bool _isDump2 = false;
     bool _isDump3 = false;
+    bool _isDump4 = true;
     bool verbose = false;
 
     bool hasMinimumMaterials(int minCount);
@@ -79,7 +80,7 @@ private:
     StartupStatus initBundleRegistry();
     StartupStatus initProductCalcModeRegistry();
     StartupStatus initMaterialPaintGroupRegistry();
-
+    StartupStatus initAliasRegistry();
 
     StartupStatus initWorkSheetSummaryRegistry();
     bool worksheetChanged(
