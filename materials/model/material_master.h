@@ -37,7 +37,7 @@ public:
 
     //QString coating;       // pl. fehér, szürke, szinterezhető
     NamedColor color; // 🎨 Anyag színe (RAL vagy HEX kód)
-    SurfaceType surface;
+    SurfaceSpecification surface;
     PaintingMode paintingMode = PaintingMode::Paintable; // jelzi, ha az anyag festhető
     CuttingMode cuttingMode = CuttingMode::Length; // 🔧 Alapértelmezés: szálhossz vágás
 

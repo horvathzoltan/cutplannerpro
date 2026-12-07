@@ -26,14 +26,14 @@ namespace PaintingRequirementHelper
 
 PaintingDecision evaluate(
     const NamedColor& requiredColor,
-    SurfaceType requiredSurface,
+    SurfaceSpecification requiredSurface,
     const MaterialMaster& material);
 
 PaintingDecision evaluate(
     const NamedColor& requiredColor,
-    SurfaceType requiredSurface,
+    SurfaceSpecification requiredSurface,
     const NamedColor& materialColor,
-    SurfaceType materialSurface,
+    SurfaceSpecification materialSurface,
     PaintingMode paintingMode);
 
 }

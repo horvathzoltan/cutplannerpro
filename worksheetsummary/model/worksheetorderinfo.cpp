@@ -61,7 +61,7 @@ void WorkSheetOrderInfo::MetaInit()
     AddMetaField(materials);
 
     _meta.Bind<SizeCalcMode_CsvBinding>("calcMode",BindContext::CsvExport);
-    _meta.Bind<SurfaceType_CsvBinding>("requiredSurface",BindContext::CsvExport);
+    _meta.Bind<SurfaceSpecification_CsvBinding>("requiredSurface",BindContext::CsvExport);
     _meta.Bind<NamedColor_CsvBinding>("requiredColor",BindContext::CsvExport);
     _meta.Bind<ProductType_CodeBinding>("productTypeId",BindContext::CsvExport);
     _meta.Bind<ProductSubType_CodeBinding>("productSubtypeId",BindContext::CsvExport);

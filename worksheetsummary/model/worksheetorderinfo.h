@@ -35,7 +35,7 @@ struct WorkSheetOrderInfo
     int undefinedCount = 0;
 
     NamedColor requiredColor;
-    SurfaceType requiredSurface = SurfaceType::Unknown;
+    SurfaceSpecification requiredSurface = {};
     QVector<WorkSheetMaterialInfo> materials;
 
     bool requiresAttention() const

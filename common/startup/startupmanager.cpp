@@ -943,11 +943,11 @@ StartupStatus StartupManager::initAliasRegistry()
             "❌ Nem sikerült betölteni az alias törzset.");
     }
 
-    const auto& all =
-        AliasRegistry::instance()
-            .readAll();
+    AliasRegistry& ar = AliasRegistry::instance();
 
-    if (all.isEmpty())
+    //const auto& all = AliasRegistry::instance().readAll();
+
+    if (ar.isEmpty())
     {
         EventLogger::instance().zEvent(
             "❌ nincs adat az alias törzsben");
@@ -959,7 +959,7 @@ StartupStatus StartupManager::initAliasRegistry()
     zInfo(
         QString(
             "✅ %1 alias betöltve")
-            .arg(all.size()));
+            .arg(ar.size()));
 
     if (_isDump4)
     {

@@ -4,9 +4,9 @@
 PaintingDecision
 PaintingRequirementHelper::evaluate(
     const NamedColor& requiredColor,
-    SurfaceType requiredSurface,
+    SurfaceSpecification requiredSurface,
     const NamedColor& materialColor,
-    SurfaceType materialSurface,
+    SurfaceSpecification materialSurface,
     PaintingMode paintingMode)
 {
     PaintingDecision result;
@@ -31,8 +31,9 @@ PaintingRequirementHelper::evaluate(
         requiredColor.code() ==
         materialColor.code();
 
-    result.surfaceSpecified =
-        requiredSurface != SurfaceType::Unknown;
+    // result.surfaceSpecified =
+    //     requiredSurface != SurfaceType::Unknown;
+    result.surfaceSpecified = !SurfaceSpecificationUtils::isEmpty(requiredSurface);
 
     result.sameSurface =
         requiredSurface == materialSurface;
@@ -82,7 +83,7 @@ PaintingRequirementHelper::evaluate(
 PaintingDecision
 PaintingRequirementHelper::evaluate(
     const NamedColor& requiredColor,
-    SurfaceType requiredSurface,
+    SurfaceSpecification requiredSurface,
     const MaterialMaster& material)
 {
     return evaluate(

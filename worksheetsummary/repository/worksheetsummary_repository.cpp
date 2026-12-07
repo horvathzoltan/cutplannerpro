@@ -248,9 +248,7 @@ std::optional<WorkSheetOrderInfo> WorkSheetSummaryRepository::buildWorkSheetOrde
         NamedColor(
             row.requiredColorCode);
 
-    info.requiredSurface =
-        SurfaceTypeUtils::fromCode(
-            row.requiredSurfaceCode);
+    info.requiredSurface =SurfaceSpecificationUtils::fromCode(row.requiredSurfaceCode);
 
     if (info.productTypeId.isNull())
     {

@@ -59,7 +59,7 @@ PaintPlan PaintCalculator::buildPlan()
             }
 
             NamedColor nc = req.requiredColor;
-            SurfaceType sf = req.surface;
+            SurfaceSpecification sf = req.surface;
 
             QString colorCode = nc.code();
             // NamedColor nc;
@@ -88,9 +88,11 @@ PaintPlan PaintCalculator::buildPlan()
             //     zInfo("Nincs felület megadva"); // ettől még lehet festeni!
             // }
 
-            QString groupCode = (sf != SurfaceType::Unknown)
-                ?colorCode +"_"+ SurfaceTypeUtils::toCode(sf):
-                colorCode;
+            QString groupCode =
+                SurfaceSpecificationUtils::isEmpty(sf)
+                    ? colorCode
+                    : colorCode + "_" +
+                          SurfaceSpecificationUtils::toCode(sf);
 
             auto& colorGroup = plan.byColor[groupCode];
             colorGroup.color = nc;

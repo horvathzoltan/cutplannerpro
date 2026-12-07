@@ -612,25 +612,27 @@ CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& ro
     {
         if (!row.surfaceStr.isEmpty())
         {
-            req.surface = SurfaceTypeUtils::fromCode(row.surfaceStr);
+            req.surface =
+                SurfaceSpecificationUtils::fromCode(
+                    row.surfaceStr);
         }
         else
         {
-            req.surface = SurfaceType::Unknown;
+            req.surface = {};
         }
 
-        // opcionális kompatibilitási fallback
-        if (req.surface == SurfaceType::Unknown)
+        // kompatibilitási fallback:
+        if (SurfaceSpecificationUtils::isEmpty(
+                req.surface))
         {
-            req.surface = parsedColor.surface;
+            req.surface =
+                parsedColor.surface;
         }
     }
     else
     {
-        // Legacy CSV:
-        // a felület még a színmezőben lehetett
-
-        req.surface = parsedColor.surface;
+        req.surface =
+            parsedColor.surface;
     }
 
     // 🔍 CalcMode konverzió (ha van)
@@ -786,7 +788,7 @@ bool CuttingRequestRepository::saveToFile(const CuttingPlanRequestRegistry& regi
             << typeCode << ";"
             << subtypeCode << ";"
             << attrStr << ";"
-            << SurfaceTypeUtils::toCode(req.surface)  << ";"  // <-- FS, SM, CS, MT, GL, ST
+            << SurfaceSpecificationUtils::toCode(req.surface)  << ";"  // <-- FS, SM, CS, MT, GL, ST
             << SizeCalcModeUtils::toString(req.calcMode) <<";"
             << Cutting::Plan::RequestStateUtils::toCsv(req.state)
             << "\n";

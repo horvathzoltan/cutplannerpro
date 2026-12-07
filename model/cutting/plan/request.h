@@ -57,7 +57,7 @@ struct Request {
 
     // 🎨 Anyag színe - ebben a színben kéri a megrendelő a terméket (RAL vagy HEX kód)
     NamedColor requiredColor;
-    SurfaceType surface = SurfaceType::Unknown; ///< Felület típusa (matt, fényes, stb.)
+    SurfaceSpecification surface = {}; ///< Felület típusa (matt, fényes, stb.)
 
     SizeCalcMode calcMode = SizeCalcMode::Unknown;   // <-- ÚJ MEZŐ    //QString color;
 

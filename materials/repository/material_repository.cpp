@@ -230,11 +230,19 @@ MaterialRepository::buildMaterialFromRow(const MaterialRow& row,
     }
 
     // ⭐ Felületminőség hozzárendelés (SM, FS, CS, MT, GL, ST)
-    if (!row.surfaceStr.isEmpty()) {
-        m.surface = SurfaceTypeUtils::fromCode(row.surfaceStr);
-    } else {
-        // ha üres → ipari default: Smooth
-        m.surface = SurfaceType::Smooth;
+    if (!row.surfaceStr.isEmpty())
+    {
+        m.surface =
+            SurfaceSpecificationUtils::fromCode(
+                row.surfaceStr);
+    }
+    else
+    {
+        m.surface.texture =
+            SurfaceTexture::Smooth;
+
+        m.surface.gloss =
+            SurfaceGloss::Unknown;
     }
 
     // új mezők parse + fallback
@@ -350,7 +358,7 @@ void MaterialRepository::exportCsv(const QString& path) {
             << m.defaultMachineId << ";"
             << m.type.toString() << ";"
             << m.color.code() << ";"
-            << SurfaceTypeUtils::toCode(m.surface) << ";"
+            << SurfaceSpecificationUtils::toCode(m.surface) << ";"
             << CuttingModeUtils::toString(m.cuttingMode) << ";"
             << PaintingModeUtils::toString(m.paintingMode) << ";"
             << m.trim_mm << ";"
