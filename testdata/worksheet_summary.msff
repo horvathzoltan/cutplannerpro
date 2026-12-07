@@ -10627,3 +10627,75 @@ END # materials
 END # orders
 
 /home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261205-191853.txt;cuttingplan_20261205-191853.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261204-121757.txt;cuttingplan_20261204-121757.txt;26bE+tDlB/T4hc2I8ix/iXZCo1vMyqUP2Tg6NWvbtuk=;Present;[orders]
+orders
+629;RedőnyTech_ET/601;1;1000;2360;2026-12-04;NP;CIP;Gyartasi;1;0;0;1;;SM;[materials]
+materials
+NP-CLB2;2257
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261204-135048.txt;cuttingplan_20261204-135048.txt;VVxVChGbznZVp17alj3NobWThQsgDSO31x5xDUKcFKE=;Present;[orders]
+orders
+10008;RolettaMűhely;1;880;1000;2026-12-04;SR;T;Gyartasi;1;0;0;1;;SM;[materials]
+materials
+SR-Z;853
+END # materials
+10009;RolettaMűhely;1;880;1000;2026-12-04;SR;T;Gyartasi;1;0;0;1;;SM;[materials]
+materials
+SR-P-3000;853
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261207-105232.txt;cuttingplan_20261207-105232.txt;slMHTk5+ITmrjX66yiZASJ4hA85nsx+Dpobb24yRO7I=;Present;[orders]
+orders
+632;KoalaAblak, Bp.;1;3931;2102;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9006;SM;[materials]
+materials
+NP-T;3901
+NP-TF;3926
+NP-CZ-9010;3808
+NP-CL2+CLT2+CLBR2-9010;1999
+NP-ROLL78-7000;3821
+NP-BAR20-6000;3756
+END # materials
+633;KoalaAblak, Bp.;1;1327;2255;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9006;SM;[materials]
+materials
+NP-T;1297
+NP-TF;1322
+NP-CZ-9010;1204
+NP-CL2+CLT2+CLBR2-9010;2152
+NP-ROLL70-7000;1217
+NP-BAR20-6000;1152
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261207-132122.txt;cuttingplan_20261207-132122.txt;Q0z2NlUWwc7xc1LLcRPjmoX6cpn94DYcYT6Tdi79BsA=;Present;[orders]
+orders
+1032;Ozsváth R.;1;1540;1350;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1534
+TE-H-32;1517
+SR-Z;1520
+SR-P-3000;1520
+END # materials
+1035;TátraMix;2;1560;1560;2026-12-11;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1554
+TE-H-32;1537
+SR-Z;1540
+SR-P-3000;1540
+END # materials
+1038;LizaText;2;865;1425;2026-12-11;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;849
+TE-H-32;832
+SR-Z;835
+SR-P-3000;835
+END # materials
+2907;Takács Ablak, Pécs;1;660;1750;2026-12-11;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-H-32;625
+ROL-GYZ;615
+END # materials
+END # orders

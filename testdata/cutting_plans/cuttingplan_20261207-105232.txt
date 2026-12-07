@@ -1,0 +1,13 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"632";"KoalaAblak, Bp.";3931;2102;3901;;1;1;0;"RAL 9006";NP-T;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"632";"KoalaAblak, Bp.";3931;2102;3926;;1;1;0;"RAL 9006";NP-TF;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"632";"KoalaAblak, Bp.";3931;2102;3808;;1;1;0;"RAL 9006";NP-CZ-9010;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"632";"KoalaAblak, Bp.";3931;2102;1999;;1;1;0;"RAL 9006";NP-CL2+CLT2+CLBR2-9010;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"632";"KoalaAblak, Bp.";3931;2102;3821;;1;1;0;"RAL 9006";NP-ROLL78-7000;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"632";"KoalaAblak, Bp.";3931;2102;3756;;1;1;0;"RAL 9006";NP-BAR20-6000;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"633";"KoalaAblak, Bp.";1327;2255;1297;;1;1;0;"RAL 9006";NP-T;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"633";"KoalaAblak, Bp.";1327;2255;1322;;1;1;0;"RAL 9006";NP-TF;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"633";"KoalaAblak, Bp.";1327;2255;1204;;1;1;0;"RAL 9006";NP-CZ-9010;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"633";"KoalaAblak, Bp.";1327;2255;2152;;1;1;0;"RAL 9006";NP-CL2+CLT2+CLBR2-9010;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"633";"KoalaAblak, Bp.";1327;2255;1217;;1;1;0;"RAL 9006";NP-ROLL70-7000;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"633";"KoalaAblak, Bp.";1327;2255;1152;;1;1;0;"RAL 9006";NP-BAR20-6000;Width;false;2026.12.15;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
