@@ -1,0 +1,15 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1032";"Ozsváth R.";1540;1350;1534;;1;1;0;"";SR-T;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1032";"Ozsváth R.";1540;1350;1517;;1;1;0;"";TE-H-32;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1032";"Ozsváth R.";1540;1350;1520;;1;1;0;"";SR-Z;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1032";"Ozsváth R.";1540;1350;1520;;1;1;0;"";SR-P-3000;Width;false;2026.12.10;SR;T;;SM;Gyartasi;UNKNOWN
+"1035";"TátraMix";1560;1560;1554;;2;0;2;"";SR-T;Width;false;2026.12.11;SR;T;;SM;Gyartasi;UNKNOWN
+"1035";"TátraMix";1560;1560;1537;;2;0;2;"";TE-H-32;Width;false;2026.12.11;SR;T;;SM;Gyartasi;UNKNOWN
+"1035";"TátraMix";1560;1560;1540;;2;0;2;"";SR-Z;Width;false;2026.12.11;SR;T;;SM;Gyartasi;UNKNOWN
+"1035";"TátraMix";1560;1560;1540;;2;0;2;"";SR-P-3000;Width;false;2026.12.11;SR;T;;SM;Gyartasi;UNKNOWN
+"1038";"LizaText";865;1425;849;;2;1;1;"";SR-FSN;Width;false;2026.12.11;SR;TN;;SM;Gyartasi;UNKNOWN
+"1038";"LizaText";865;1425;832;;2;1;1;"";TE-H-32;Width;false;2026.12.11;SR;TN;;SM;Gyartasi;UNKNOWN
+"1038";"LizaText";865;1425;835;;2;1;1;"";SR-Z;Width;false;2026.12.11;SR;TN;;SM;Gyartasi;UNKNOWN
+"1038";"LizaText";865;1425;835;;2;1;1;"";SR-P-3000;Width;false;2026.12.11;SR;TN;;SM;Gyartasi;UNKNOWN
+"2907";"Takács Ablak, Pécs";660;1750;625;;1;1;0;"";TE-H-32;Width;false;2026.12.11;ROL;UJGY;;SM;Gyartasi;UNKNOWN
+"2907";"Takács Ablak, Pécs";660;1750;615;;1;1;0;"";ROL-GYZ;Width;false;2026.12.11;ROL;UJGY;;SM;Gyartasi;UNKNOWN
