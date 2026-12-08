@@ -1,3 +1,6 @@
+inputdialog:
+motoros sávrolót nem lehet hozzáadni
+
 alias:
 SRMATT az mi? a surface egy tulajdonság, vagy lehet összetett tulajdonság is?
 struct SurfaceSpecification

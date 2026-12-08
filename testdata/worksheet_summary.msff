@@ -10670,14 +10670,14 @@ NP-BAR20-6000;1152
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261207-132122.txt;cuttingplan_20261207-132122.txt;Q0z2NlUWwc7xc1LLcRPjmoX6cpn94DYcYT6Tdi79BsA=;Present;[orders]
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261207-132122.txt;cuttingplan_20261207-132122.txt;sejFevVUDiZ6ZAvezrUxY0nLToymnHEW8nvs8xr4hbA=;Present;[orders]
 orders
-1032;Ozsváth R.;1;1540;1350;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+1032;Ozsváth R.;1;1540;1350;2026-12-10;SR;MOT;Gyartasi;4;0;0;4;;SM;[materials]
 materials
 SR-T;1534
-TE-H-32;1517
-SR-Z;1520
-SR-P-3000;1520
+TE-B-47;1510
+SR-Z;1513
+SR-P-3000;1513
 END # materials
 1035;TátraMix;2;1560;1560;2026-12-11;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -10697,5 +10697,77 @@ END # materials
 materials
 TE-H-32;625
 ROL-GYZ;615
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261208-091108.txt;cuttingplan_20261208-091108.txt;tkWIK+vS6j6ZV9j3nPCL0WqnVLxuqAPthfDdU6fpFVI=;Present;[orders]
+orders
+10010;RolettaMűhely;16;3000;1000;2026-12-09;SR;T;Gyartasi;1;0;0;1;RAL 9016;SM;[materials]
+materials
+SR-P-3000_NATUR;3000
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261208-113435.txt;cuttingplan_20261208-113435.txt;JQZzzf+wyO8/0Q36RZKx+Yo9E020BUXxHvIh/KLIP4Y=;Present;[orders]
+orders
+2910;Ozsváth R.;1;720;1450;2026-12-09;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;690
+ROL-P;693
+END # materials
+2917;Pletta-Ker/Nyh;1;975;1540;2026-12-16;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;985
+TE-H-18;980
+MT-Z;970
+MT-L2;1540
+END # materials
+2918;Pletta-Ker/Nyh;1;975;1540;2026-12-16;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;985
+TE-H-18;980
+MT-Z;970
+MT-L2;1540
+END # materials
+2919;Pletta-Ker/Nyh;1;975;1540;2026-12-16;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;985
+TE-H-18;980
+MT-Z;970
+MT-L2;1540
+END # materials
+2920;Pletta-Ker/Nyh;1;975;1540;2026-12-16;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;985
+TE-H-18;980
+MT-Z;970
+MT-L2;1540
+END # materials
+2921;Pletta-Ker/Nyh;1;975;1540;2026-12-16;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;985
+TE-H-18;980
+MT-Z;970
+MT-L2;1540
+END # materials
+2922;Pletta-Ker/Nyh;1;975;1540;2026-12-16;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;985
+TE-H-18;980
+MT-Z;970
+MT-L2;1540
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261208-123618.txt;cuttingplan_20261208-123618.txt;//4E3dtBFONRVke6eFoL98UgnJzwBhTMdw5zg5TLZGU=;Present;[orders]
+orders
+644;Baráth Sz. Nyh.;1;930;1950;2026-12-09;NP;CIP;Gyartasi;6;0;0;6;RAL 1015;SM;[materials]
+materials
+NP-T;900
+NP-TF;925
+NP-CZ-9010;807
+NP-CL2+CLT2+CLBR2-9010;1847
+NP-ROLL70-7000;820
+NP-BAR20-6000;755
 END # materials
 END # orders
