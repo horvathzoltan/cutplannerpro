@@ -2,19 +2,19 @@ externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;
 "1982";"Karlan Business";0;0;2545;;1;1;0;"RAL 8003";NP-T;Width;false;2026-07-20;NP;BOW
 "1982";"Karlan Business";0;0;2545;;1;1;0;"RAL 8003";NP-TF;Width;false;2026-07-20;NP;BOW
 "1982";"Karlan Business";0;0;2510;;1;1;0;"RAL 8003";NP-SZ;Width;false;2026-07-20;NP;BOW
-"1982";"Karlan Business";0;0;7000;;1;1;0;"RAL 8003";NP-B-50m;Width;false;2026-07-20;NP;BOW
+"1982";"Karlan Business";0;0;7000;;1;1;0;"RAL 8003";NP-B-50;Width;false;2026-07-20;NP;BOW
 "1982";"Karlan Business";0;0;2504;;1;1;0;"RAL 8003";NP-ROLL70-7000;Width;false;2026-07-20;NP;BOW
 "1982";"Karlan Business";0;0;2465;;1;1;0;"RAL 8003";NP-BAR12-4000;Width;false;2026-07-20;NP;BOW
 "1983";"Karlan Business";0;0;2805;;1;0;1;"RAL 8003";NP-T;Width;false;2026-07-20;NP;BOW
 "1983";"Karlan Business";0;0;2805;;1;0;1;"RAL 8003";NP-TF;Width;false;2026-07-20;NP;BOW
 "1983";"Karlan Business";0;0;2770;;1;0;1;"RAL 8003";NP-SZ;Width;false;2026-07-20;NP;BOW
-"1983";"Karlan Business";0;0;7000;;1;0;1;"RAL 8003";NP-B-50m;Width;false;2026-07-20;NP;BOW
+"1983";"Karlan Business";0;0;7000;;1;0;1;"RAL 8003";NP-B-50;Width;false;2026-07-20;NP;BOW
 "1983";"Karlan Business";0;0;2764;;1;0;1;"RAL 8003";NP-ROLL70-7000;Width;false;2026-07-20;NP;BOW
 "1983";"Karlan Business";0;0;2725;;1;0;1;"RAL 8003";NP-BAR12-4000;Width;false;2026-07-20;NP;BOW
 "1984";"Karlan Business";0;0;2845;;1;0;1;"RAL 8003";NP-T;Width;false;2026-07-16;NP;BOW
 "1984";"Karlan Business";0;0;2845;;1;0;1;"RAL 8003";NP-TF;Width;false;2026-07-16;NP;BOW
 "1984";"Karlan Business";0;0;2810;;1;0;1;"RAL 8003";NP-SZ;Width;false;2026-07-16;NP;BOW
-"1984";"Karlan Business";0;0;7000;;1;0;1;"RAL 8003";NP-B-50m;Width;false;2026-07-16;NP;BOW
+"1984";"Karlan Business";0;0;7000;;1;0;1;"RAL 8003";NP-B-50;Width;false;2026-07-16;NP;BOW
 "1984";"Karlan Business";0;0;2804;;1;0;1;"RAL 8003";NP-ROLL70-7000;Width;false;2026-07-16;NP;BOW
 "1984";"Karlan Business";0;0;2765;;1;0;1;"RAL 8003";NP-BAR12-4000;Width;false;2026-07-16;NP;BOW
 "1";"Molnár Ferenc, Győr";0;0;2140;;1;1;0;"RAL 8003";NP-T;Width;false;2026-07-20;NP;CIP

@@ -12,6 +12,8 @@
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
 
+bool WorkSheetSummaryBuilder::verbose = false;
+
 QByteArray
 WorkSheetSummaryBuilder::calculateFileHash(
     const QString& fileName)
@@ -137,13 +139,15 @@ WorkSheetSummaryBuilder::buildOrderInfos(
                     ? subtype->name
                     : "???";
 
-            zInfo(
-                QString(
+            if(verbose){
+                zInfo(
+                    QString(
                     "Worksheet inferred '%1' -> %2/%3 score=%4")
                     .arg(order.externalReference)
                     .arg(typeName)
                     .arg(subtypeName)
                     .arg(inferred.score));
+            }
 
         }
 

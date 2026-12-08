@@ -13,6 +13,8 @@
 #include <materials/registry/material_registry.h>
 #include "materialbundles/registry/bundle_registry.h"
 
+#include <materials/registry/material_group_registry.h>
+
 
 bool ProductVariantInferenceService::verbose = false;
 
@@ -200,6 +202,25 @@ ProductVariantInferenceResult
 ProductVariantInferenceService::infer(
     const QVector<QUuid>& materialIds)
 {
+
+
+    for (auto id : materialIds)
+    {
+        auto* mat =
+            MaterialRegistry::instance()
+                .findById(id);
+
+        auto* group =
+            MaterialGroupRegistry::instance()
+                .findByMaterialId(id);
+
+        zInfo(
+            QString(
+                "INFER material=%1 group=%2")
+                .arg(mat ? mat->barcode : "?")
+                .arg(group ? group->barcode : "<none>"));
+    }
+
     ProductVariantInferenceResult result;
 
     QHash<ProductVariantKey,int> scores;

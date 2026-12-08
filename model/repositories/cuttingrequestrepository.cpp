@@ -470,7 +470,7 @@ std::optional<Cutting::Plan::Request>
 CuttingRequestRepository::buildCuttingRequestFromRow(const CuttingRequestRow& row, CsvReader::FileContext& ctx, CSVVersion csv_version) {
     const auto* mat = MaterialRegistry::instance().findByBarcode(row.barcode);
     if (!mat) {
-        QString msg = L("⚠️ Ismeretlen barcode '%1'").arg(row.barcode);
+        QString msg = L("⚠️ Ismeretlen material barcode '%1'").arg(row.barcode);
         ctx.addError(ctx.currentLineNumber(), msg);
         return std::nullopt;
     }
