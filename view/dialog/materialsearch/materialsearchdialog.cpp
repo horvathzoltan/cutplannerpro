@@ -339,7 +339,7 @@ void MaterialSearchDialog::applyFilter(const QString& text)
             continue;
 
         const MaterialStorageGroup* sg =
-            MaterialStorageGroupRegistry::instance().findById(sgId);
+            MaterialTopologyRegistry::instance().storage().findById(sgId);
         if (!sg)
             continue;
 

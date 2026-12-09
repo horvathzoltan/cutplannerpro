@@ -1,302 +1,240 @@
-Szerintem igen, most már megvan minden fontos információ egy valódi migrációs tervhez.
+Szerintem holnap már ne a kódolással kezdjük, hanem előbb rögzítsük a ProductTopology pontos szemantikáját, mert ha azt most jól találjuk el, utána a kód viszonylag egyszerű lesz.
 
-Én nem egyszerre migrálnám át a teljes rendszert, hanem 4 jól izolálható lépésben.
+Én ezt a tervet követném:
 
-0. fázis - Stabilizálás (gyors workaround)
+1. lépés - Fogalmi modell véglegesítése
+
+Először kimondjuk pontosan:
+
+MaterialTopology_Product
+
+
+nem BOM.
+
+Nem gyártás.
+
+Nem StorageGroup.
+
+Hanem:
+
+A termék és az anyagok közötti elméleti kapcsolatokat tárolja.
+
+
+Két alap kérdésre válaszol:
+
+Ehhez a subtype-hoz milyen anyagok kapcsolódnak?
+
+Ehhez az anyaghoz milyen subtype-ok kapcsolódnak?
+
+2. lépés - Adatstruktúra
+
+Első verzióban csak ezt:
+
+struct MaterialTopology_Product
+{
+    QHash<
+        QUuid,
+        QSet<QUuid>
+    > subtypeToMaterials;
+
+    QHash<
+        QUuid,
+        QSet<QUuid>
+    > materialToSubtypes;
+
+    void clear()
+    {
+        subtypeToMaterials.clear();
+        materialToSubtypes.clear();
+    }
+};
+
+
+Semmi több.
+
+Még helper sem.
+
+3. lépés - Építési stratégia
+
+Megnézzük miből épüljön.
+
+Jelenlegi elképzelésem:
+
+Subtype
+    ->
+MaterialRole
+    ->
+RoleGroup
+    ->
+Materials
+
+
+ez lesz az alap.
+
+A jelenlegi rendszerből már biztosan kiolvasható.
+
+4. lépés - Első bootstrap
+
+Első körben még NEM:
+
+MaterialGroup
+Bundle
+StorageGroup
+
+
+alapon.
+
+Hanem kizárólag:
+
+MaterialRole
++
+MaterialRoleGroup
+
+
+alapon.
 
 Cél:
 
-RAL 8016SRMATT
+bizonyítottan működő map
+
+5. lépés - Debug dump
+
+Mielőtt bármi használná:
+
+írunk dumpot.
+
+Valami ilyesmi:
+
+NP/SIN
+
+    NP-SL
+    NP-SL2
+    NP-SZ
+    NP-T
 
 
-ne okozzon hibát.
+és fordítva:
 
-Most:
+NP-SL
 
-RAL 8016SRMATT
-    ↓
-RAL 8016SR
-    ↓
-NamedColor("RAL 8016SR")
-    ↓
-warning
+    NP/SIN
+
+6. lépés - MaterialGroup lezárás
+
+Ez lesz az első valódi intelligencia.
+
+Példa:
+
+GNP-CLC
+
+    NP-CL2+CLT2+CLB2
+
+    NP-CL2+CLT2+CLBR2
 
 
-Ideiglenesen:
+Ha a topology látja az elsőt:
 
-Surface;SRMATT;FS
+NP-CL2+CLT2+CLB2
+
+
+akkor automatikusan beemeli:
+
+NP-CL2+CLT2+CLBR2
+
+
+kapcsolatát is.
+
+7. lépés - Új dump
+
+Utána újra dump.
+
+Kézzel ellenőrizzük:
+
+CLB
+↔
+CLBR
+
+
+megjelenik-e.
+
+8. lépés - ProductVariantInference migráció
+
+Csak ezután.
+
+A mostani infer helyett:
+
+material
+    ->
+materialToSubtypes
+
+
+lekérdezés.
+
+Pontozás:
+
+scores[subtype]++
+
+
+alapon.
+
+9. lépés - MaterialSearch audit
+
+Megnézzük:
+
+MaterialSearchDialog
+
+
+jelenleg:
+
+StorageGroup
 
 
 vagy
 
-Surface;SRMATT;MT
+ProductTopology
 
 
-(alias)
+logikát kíván-e.
 
-Önmagában nem szép, de azonnal megszünteti a hibákat.
+10. lépés - ManufacturingTopology
 
-1. fázis - Surface fogalom szétbontása
+És csak ezután.
 
-Most:
+Mert szerintem ekkor már látni fogjuk, hogy
 
-enum class SurfaceType
-{
-    Unknown,
+MaterialRegistry::generateBom(...)
 
-    FS,
-    SM,
-    CS,
 
-    MT,
-    ST,
-    GL
-};
+melyik része költöztethető át ide.
 
+Valószínűleg:
 
-Ez kever két fogalmat.
+Subtype
+    ->
+gyártható materialok
 
-Új:
 
-enum class SurfaceTexture
-{
-    Unknown,
+cache lesz belőle.
 
-    Smooth,
-    FineStructure,
-    CoarseStructure
-};
+Ha holnap folytatjuk, én a 2. pontig biztosan elmennék egy körben:
 
-enum class SurfaceGloss
-{
-    Unknown,
+MaterialTopology_Product
 
-    Matt,
-    Satin,
-    Gloss
-};
 
+teljes header
 
-és:
+debugDump()
 
-struct SurfaceSpecification
-{
-    SurfaceTexture texture =
-        SurfaceTexture::Unknown;
 
-    SurfaceGloss gloss =
-        SurfaceGloss::Unknown;
-};
+a minimális builder, amely csak:
 
-
-Ez a teljes migráció alapja.
-
-2. fázis - Parser átállítása
-
-Most:
-
-ParseResult
-{
-    NamedColor color;
-    SurfaceType surface;
-};
-
-
-Új:
-
-ParseResult
-{
-    NamedColor color;
-    SurfaceSpecification surface;
-};
-
-
-A parser logikája:
-
-RAL 8016SRMATT
-
-
-↓
-
-tokenek:
-
-SR
-MATT
-
-
-ha:
-
-SR
-
-
-akkor:
-
-texture = FineStructure;
-
-
-ha:
-
-MATT
-
-
-akkor:
-
-gloss = Matt;
-
-
-eredmény:
-
-{
-    color   = RAL 8016,
-    texture = FineStructure,
-    gloss   = Matt
-}
-
-3. fázis - Adatmodell migráció
-
-Ahol jelenleg:
-
-SurfaceType
-
-
-van.
-
-Keresés:
-
-SurfaceType
-surface()
-setSurface()
-surfaceCode()
-
-
-Átállítás:
-
-SurfaceSpecification
-
-
-Például:
-
-Régi:
-
-request.surface()
-
-
-Új:
-
-request.surface().texture
-request.surface().gloss
-
-4. fázis - Worksheet kompatibilitás
-
-Ez lesz a fontos.
-
-Most:
-
-RAL 8016SR ; MT
-
-
-mentődik.
-
-Új formátum:
-
-RAL 8016 ; FS ; MT
-
-
-vagy:
-
-RAL 8016 ; FineStructure ; Matt
-
-
-Ehhez kell:
-
-WorkSheetSummary v2
-
-
-Betöltés:
-
-először:
-
-try V2
-
-
-ha nem sikerül:
-
-fallback V1
-
-
-V1:
-
-RAL 8016SR
-MT
-
-
-↓
-
-új parser
-
-↓
-
-texture = FS
-gloss = MT
-
-
-íráskor már csak:
-
-RAL 8016
-FS
-MT
-
-
-mehet ki.
-
-Amit NEM csinálnék
-
-Nem csinálnék:
-
-QVector<SurfaceProperty>
-
-
-vagy
-
-QSet<QString>
-
-
-megoldást.
-
-Mert a domain jelenlegi ismerete alapján pontosan két ortogonális dimenzió látszik:
-
-Texture
-Gloss
-
-A legkisebb kockázatú patch-sorrend
-Patch 1
-SurfaceSpecification
-SurfaceTexture
-SurfaceGloss
-
-
-bevezetése.
-
-Semmi használat még.
-
-Patch 2
-
-Parser tudja:
-
-SRMATT
+Subtype
 →
-FS + MT
+RoleGroup
+→
+Material
 
-Patch 3
 
-Request model átállítása.
+kapcsolatokat tölti fel.
 
-Patch 4
-
-Worksheet V2.
-
-Patch 5
-
-Legacy worksheet migráció.
-
-Őszintén: a logok alapján ez az első olyan refaktor a Surface-rendszerben, ami nem csak a mostani SRMATT hibát oldja meg, hanem domain szinten is helyreteszi a modellt. Jelenleg ugyanis az FS, SM, CS és az MT, ST, GL nem azonos kategóriába tartoznak, csak véletlenül ugyanabba az enumba kerültek. Ez klasszikus "enum szaga van, de valójában két független tengely" eset.
+Utána dumpot néznénk, és csak akkor nyúlnánk a MaterialGroup-okhoz. Ez sokkal auditálhatóbb út lesz.

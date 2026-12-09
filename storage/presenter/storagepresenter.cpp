@@ -464,7 +464,7 @@ StoragePresenter::buildGroupedList(const QList<StockListFormUtils::AggregatedMat
 
     // --- 1) materialId → storageGroup
     QMap<QUuid, const MaterialStorageGroup*> matToStorageGroup;
-    for (const auto& sg : MaterialStorageGroupRegistry::instance().readAll())
+    for (const auto& sg : MaterialTopologyRegistry::instance().storage().readAll())
         for (const QUuid& matId : sg.members)
             matToStorageGroup[matId] = &sg;
 
@@ -475,7 +475,7 @@ StoragePresenter::buildGroupedList(const QList<StockListFormUtils::AggregatedMat
     for (const auto& r : allRoles)
     {
         const MaterialStorageGroup* sg =
-            MaterialStorageGroupRegistry::instance().findById(r.storageGroupId);
+            MaterialTopologyRegistry::instance().storage().findById(r.storageGroupId);
 
         if (!sg)
             continue;

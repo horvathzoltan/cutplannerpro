@@ -126,9 +126,9 @@ StartupStatus StartupManager::runStartupSequence() {
     auto map = MaterialStorageGroupRepository::buildStorageGroups();
     MaterialRoleRegistry::instance().updateStorageGroupIds(map);
 
-    if(_isDump){
+    if(_isDump_MaterialStorageGroupRegistry){
     // 🔍 Dump a tárolási csoportokra — ellenőrzéshez
-        MaterialStorageGroupRegistry::instance().debugDump();
+        MaterialTopologyRegistry::instance().storage().debugDump();
     }
 
     //MaterialRegistry::instance().resolveBundleIds();

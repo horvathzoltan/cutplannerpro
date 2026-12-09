@@ -11,7 +11,7 @@
 
 QMap<QUuid, QUuid> MaterialStorageGroupRepository::buildStorageGroups()
 {
-    auto& reg = MaterialStorageGroupRegistry::instance();
+    auto& reg = MaterialTopologyRegistry::instance();
     reg.clearAll();
 
     QMap<QUuid, QUuid> sourceToStorage;   // 🔥 EZ A MAP
@@ -72,7 +72,7 @@ QMap<QUuid, QUuid> MaterialStorageGroupRepository::buildStorageGroups()
             members.values().toVector()
             );
 
-        reg.registerGroup(sg);
+        reg.storage().registerGroup(sg);
 
         // 🔥 A MAP FELTÖLTÉSE
         sourceToStorage[rg.id] = sg.id;

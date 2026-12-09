@@ -36,6 +36,7 @@ SOURCES += \
     materials/registry/material_paintgroup_registry.cpp \
     materials/registry/material_rolegroup_registry.cpp \
     materials/registry/material_storagegroupregistry.cpp \
+    materials/registry/material_topology_storagegroups.cpp \
     materials/repository/material_paintgroup_repository.cpp \
     materials/repository/material_rolegroup_repository.cpp \
     materials/repository/material_storagegrouprepository.cpp \
@@ -243,6 +244,7 @@ HEADERS += \
     materials/registry/material_paintgroup_registry.h \
     materials/registry/material_rolegroup_registry.h \
     materials/registry/material_storagegroupregistry.h \
+    materials/registry/material_topology_storagegroups.h \
     materials/repository/material_paintgroup_repository.h \
     materials/repository/material_rolegroup_repository.h \
     materials/repository/material_storagegrouprepository.h \

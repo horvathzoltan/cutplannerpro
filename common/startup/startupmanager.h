@@ -53,6 +53,7 @@ public:
 private:
 
     bool _isDump = false;
+    bool _isDump_MaterialStorageGroupRegistry = true;
     bool _isDump2 = false;
     bool _isDump3 = false;
     bool _isDump4 = true;
