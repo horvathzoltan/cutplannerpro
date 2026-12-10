@@ -5,7 +5,7 @@
 #include <product/registry/bom_registry.h>
 #include <product/registry/material_role_registry.h>
 #include <QHash>
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 
 #include <materials/model/material_family_utils.h>
 

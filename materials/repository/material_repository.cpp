@@ -17,7 +17,7 @@
 #include "common/csvimporter.h"
 #include "common/color/namedcolor.h"
 #include "materials/model/material_family_utils.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "materials/model/cutting_mode.h"
 #include "materials/model/painting_mode.h"
 #include "service/cutting/optimizer/optimizerconstants.h"

@@ -4,8 +4,8 @@
 #include <QVector>
 #include <optional>
 
-#include "materialbundles/model/bundle_definition.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/model/bundle_definition.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "common/csvimporter.h"
 #include "materials/registry/material_registry.h"
 

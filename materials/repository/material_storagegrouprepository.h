@@ -2,15 +2,16 @@
 
 #include <QObject>
 
-class MaterialStorageGroupRepository : public QObject
+class MaterialTopologyRepository : public QObject
 {
     Q_OBJECT
 
 public:
-    explicit MaterialStorageGroupRepository(QObject* parent = nullptr)
+    explicit MaterialTopologyRepository(QObject* parent = nullptr)
         : QObject(parent)
     {}
 
     // 🔥 Tárolási anyagcsoportok generálása gyártási csoportokból
     static QMap<QUuid, QUuid> buildStorageGroups();
+    static void buildProductTopology();
 };

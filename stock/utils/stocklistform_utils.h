@@ -5,7 +5,7 @@
 
 #include <stock/model/stockentry.h>
 #include <materials/registry/material_registry.h>
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 #include <storage/registry/storageregistry.h>
 
 namespace StockListFormUtils {

@@ -2,9 +2,9 @@
 
 #include <QString>
 #include <QSizeF>
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 #include "common/surface/surfacetype.h"
-#include "materialbundles/model/bundle_definition.h"
+#include "material_bundles/model/bundle_definition.h"
 #include "materials/model/material_family.h"
 #include "materials/model/material_kind.h"
 #include "model/identifiableentity.h"

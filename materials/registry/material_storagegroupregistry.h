@@ -1,4 +1,6 @@
 #pragma once
+#include "material_topology_manufacturing.h"
+#include "material_topology_product.h"
 #include "material_topology_storagegroups.h"
 
 #include <QMap>
@@ -11,19 +13,6 @@
 
 class MaterialTopologyRegistry
 {
-public:
-
-
-    struct MaterialTopology_Manufacturing
-    {
-        void clear(){};
-    };
-
-    struct MaterialTopology_Product
-    {
-        void clear(){};
-    };
-
 private:
     MaterialTopologyRegistry() = default;
 

@@ -6,7 +6,7 @@
 #include <QDateTime>
 
 #include "common/audit/agestate.h"
-#include "materialbundles/model/bundle_componentlength.h"
+#include "material_bundles/model/bundle_componentlength.h"
 #include "materials/model/material_master.h"
 #include "model/cutting/result/leftoversource.h"
 #include "leftover/leftoverstatus.h"

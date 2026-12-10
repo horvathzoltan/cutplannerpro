@@ -1,6 +1,6 @@
 #include "paint_calculator.h"
 #include "common/color/colorsurfaceparser.h"
-#include "materialbundles/model/bundle_definition.h"
+#include "material_bundles/model/bundle_definition.h"
 #include "paint/paintingrequirement_helper.h"
 
 #include <model/registries/cuttingplanrequestregistry.h>
@@ -9,7 +9,7 @@
 #include <paint/registry/powder_consumption_registry.h>
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 
 PaintPlan PaintCalculator::buildPlan()
 {

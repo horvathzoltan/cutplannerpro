@@ -1,8 +1,8 @@
 #pragma once
 
 #include "leftover/model/leftoverstockentry.h"
-#include "materialbundles/model/bundle_definition.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/model/bundle_definition.h"
+#include "material_bundles/registry/bundle_registry.h"
 
 struct BundleSplitResult {
     LeftoverStockEntry updatedOriginal;                 // hiányos bundle

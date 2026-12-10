@@ -6,7 +6,7 @@
 
 #include <product/registry/product_type_registry.h>
 
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 #include "common/logger.h"
 
 struct Candidate {

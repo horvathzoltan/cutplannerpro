@@ -4,7 +4,7 @@
 #include <QVector>
 #include <QUuid>
 #include "leftover/model/leftoverstockentry.h"
-#include "materialbundles/model/bundle_componentlength.h"
+#include "material_bundles/model/bundle_componentlength.h"
 
 namespace Ui {
 class BundleSplitDialog;

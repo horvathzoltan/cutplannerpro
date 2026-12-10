@@ -1,4 +1,4 @@
-#include "materialbundles/repository/bundle_repository.h"
+#include "material_bundles/repository/bundle_repository.h"
 #include "common/filenamehelper.h"
 #include <QMap>
 #include <QDebug>

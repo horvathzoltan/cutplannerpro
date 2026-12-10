@@ -30,12 +30,13 @@ SOURCES += \
     leftover/substitution/leftoversubstitutionengine.cpp \
     leftover/view/dialog/bundlesplitdialog.cpp \
     leftover/view/dialog/leftoverauditdialog.cpp \
-    materialbundles/model/bundle_definition.cpp \
-    materialbundles/registry/bundle_registry.cpp \
-    materialbundles/repository/bundle_repository.cpp \
+    material_bundles/model/bundle_definition.cpp \
+    material_bundles/registry/bundle_registry.cpp \
+    material_bundles/repository/bundle_repository.cpp \
     materials/registry/material_paintgroup_registry.cpp \
     materials/registry/material_rolegroup_registry.cpp \
     materials/registry/material_storagegroupregistry.cpp \
+    materials/registry/material_topology_product.cpp \
     materials/registry/material_topology_storagegroups.cpp \
     materials/repository/material_paintgroup_repository.cpp \
     materials/repository/material_rolegroup_repository.cpp \
@@ -232,10 +233,10 @@ HEADERS += \
     leftover/view/dialog/bundlesplitdialog.h \
     leftover/view/dialog/leftoverauditdialog.h \
     leftover/view/utils/leftovertooltiputils.h \
-    materialbundles/model/bundle_componentlength.h \
-    materialbundles/model/bundle_definition.h \
-    materialbundles/registry/bundle_registry.h \
-    materialbundles/repository/bundle_repository.h \
+    material_bundles/model/bundle_componentlength.h \
+    material_bundles/model/bundle_definition.h \
+    material_bundles/registry/bundle_registry.h \
+    material_bundles/repository/bundle_repository.h \
     materials/model/material_kind.h \
     materials/model/material_paintgeometry_type.h \
     materials/model/material_paintgroup.h \
@@ -244,6 +245,8 @@ HEADERS += \
     materials/registry/material_paintgroup_registry.h \
     materials/registry/material_rolegroup_registry.h \
     materials/registry/material_storagegroupregistry.h \
+    materials/registry/material_topology_manufacturing.h \
+    materials/registry/material_topology_product.h \
     materials/registry/material_topology_storagegroups.h \
     materials/repository/material_paintgroup_repository.h \
     materials/repository/material_rolegroup_repository.h \

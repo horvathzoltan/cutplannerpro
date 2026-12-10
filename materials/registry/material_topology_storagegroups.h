@@ -5,6 +5,16 @@
 
 #include "materials/model/material_storagegroup.h"
 
+
+/*
+mi tartozik ugyanabba a kezelési
+és készletezési világba
+
+azaz:
+
+Ha ezt a dolgot raktárosként kezelem,
+akkor milyen közeli rokonai vannak?
+*/
 struct MaterialTopology_StorageGroups
 {
     // groupId -> StorageGroup

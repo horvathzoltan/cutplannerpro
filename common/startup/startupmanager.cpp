@@ -38,7 +38,7 @@
 
 #include <settings/settingsmanager.h>
 
-#include <materialbundles/repository/bundle_repository.h>
+#include <material_bundles/repository/bundle_repository.h>
 
 #include <materials/repository/material_paintgroup_repository.h>
 #include <materials/repository/material_rolegroup_repository.h>
@@ -123,7 +123,7 @@ StartupStatus StartupManager::runStartupSequence() {
         return roleStatus;
 
     // 🔥 Tárolási anyagcsoportok generálása gyártási csoportokból
-    auto map = MaterialStorageGroupRepository::buildStorageGroups();
+    auto map = MaterialTopologyRepository::buildStorageGroups();
     MaterialRoleRegistry::instance().updateStorageGroupIds(map);
 
     if(_isDump_MaterialStorageGroupRegistry){
@@ -131,6 +131,12 @@ StartupStatus StartupManager::runStartupSequence() {
         MaterialTopologyRegistry::instance().storage().debugDump();
     }
 
+    MaterialTopologyRepository::buildProductTopology();
+
+    if (_isDump_ProductTopology)
+    {
+        MaterialTopologyRegistry::instance().product().debugDump();
+    }
     //MaterialRegistry::instance().resolveBundleIds();
 
     StartupStatus storageStatus = initStorageRegistry();

@@ -54,9 +54,10 @@ private:
 
     bool _isDump = false;
     bool _isDump_MaterialStorageGroupRegistry = true;
+    bool _isDump_ProductTopology = true;
     bool _isDump2 = false;
     bool _isDump3 = false;
-    bool _isDump4 = true;
+    bool _isDump4 = false;
     bool verbose = false;
 
     bool hasMinimumMaterials(int minCount);

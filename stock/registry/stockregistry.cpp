@@ -5,9 +5,9 @@
 #include "../../common/filenamehelper.h"
 
 #include "../../common/scopedperthreadlock.h" // a korábban beillesztett általános wrapper
-#include "materialbundles/model/bundle_definition.h"
+#include "material_bundles/model/bundle_definition.h"
 #include "stock/repository/stockrepository.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 
 StockRegistry& StockRegistry::instance() {
     static StockRegistry reg;

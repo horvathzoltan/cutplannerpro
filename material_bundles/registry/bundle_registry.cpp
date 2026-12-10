@@ -1,4 +1,4 @@
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "common/logger.h"
 
 BundleRegistry& BundleRegistry::instance() {

@@ -8,7 +8,7 @@
 #include "../../common/csvimporter.h"
 #include "leftover/leftoverstatusutils.h"
 #include "storage/registry/storageregistry.h"
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 
 bool LeftoverStockRepository::loadFromCSV(LeftoverStockRegistry& registry) {
     auto& helper = FileNameHelper::instance();

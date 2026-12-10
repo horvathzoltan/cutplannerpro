@@ -2,17 +2,19 @@
 #include "materials/registry/material_storagegroupregistry.h"
 #include "materials/registry/material_rolegroup_registry.h"
 #include "materials/registry/material_registry.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "common/logger.h"
 
 #include <QSet>
 
 #include <product/registry/material_role_registry.h>
 
-QMap<QUuid, QUuid> MaterialStorageGroupRepository::buildStorageGroups()
+#include <materials/registry/material_group_registry.h>
+
+QMap<QUuid, QUuid> MaterialTopologyRepository::buildStorageGroups()
 {
     auto& reg = MaterialTopologyRegistry::instance();
-    reg.clearAll();
+    reg.storage().clear();
 
     QMap<QUuid, QUuid> sourceToStorage;   // 🔥 EZ A MAP
 
@@ -83,3 +85,116 @@ QMap<QUuid, QUuid> MaterialStorageGroupRepository::buildStorageGroups()
     return sourceToStorage;
 }
 
+void MaterialTopologyRepository::buildProductTopology()
+{
+    auto& topology =
+        MaterialTopologyRegistry::instance().product();
+
+    auto& storage =
+        MaterialTopologyRegistry::instance().storage();
+
+    auto& materialGroups =
+        MaterialGroupRegistry::instance();
+
+    topology.clear();
+
+    for (const auto& role :
+         MaterialRoleRegistry::instance().readAll())
+    {
+        QSet<QUuid> materials;
+
+        //
+        // 1. Kiinduló StorageGroup
+        //
+        const auto* storageGroup =
+            storage.findById(
+                role.storageGroupId);
+
+        if (!storageGroup)
+            continue;
+
+        for (const QUuid& materialId :
+             storageGroup->members)
+        {
+            materials.insert(materialId);
+        }
+
+        //
+        // 2. Fixpontos closure
+        //
+        bool changed;
+
+        do
+        {
+            changed = false;
+
+            QVector<QUuid> snapshot =
+                materials.values().toVector();
+
+            for (const QUuid& materialId :
+                 snapshot)
+            {
+                //
+                // MaterialGroup → sibling anyagok
+                //
+                const auto* materialGroup =
+                    materialGroups.findByMaterialId(
+                        materialId);
+
+                if (!materialGroup)
+                    continue;
+
+                for (const QUuid& siblingId :
+                     materialGroup->members())
+                {
+                    if (!materials.contains(
+                            siblingId))
+                    {
+                        materials.insert(
+                            siblingId);
+                        changed = true;
+                    }
+                }
+
+                //
+                // Ha az új anyag valamely másik
+                // StorageGroup tagja, akkor annak
+                // teljes tartalmát is felvesszük.
+                //
+                for (const auto& sg :
+                     storage.readAll())
+                {
+                    if (!sg.members.contains(
+                            materialId))
+                    {
+                        continue;
+                    }
+
+                    for (const QUuid& sgMat :
+                         sg.members)
+                    {
+                        if (!materials.contains(
+                                sgMat))
+                        {
+                            materials.insert(
+                                sgMat);
+                            changed = true;
+                        }
+                    }
+                }
+            }
+
+        } while (changed);
+
+        //
+        // 3. Topology feltöltése
+        //
+        for (const QUuid& materialId :
+             materials)
+        {
+            topology.addRelation(
+                role.productSubtypeId,
+                materialId);
+        }
+    }
+}
