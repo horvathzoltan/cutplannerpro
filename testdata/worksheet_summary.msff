@@ -10771,3 +10771,186 @@ NP-ROLL70-7000;820
 NP-BAR20-6000;755
 END # materials
 END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261209-103529.txt;cuttingplan_20261209-103529.txt;7/ZvA332o45dFNJkJmFyD7nmQSPXeX7eIseaw8fuheo=;Present;[orders]
+orders
+1041;Jancsó István;1;510;2050;2026-12-15;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;504
+TE-H-32;487
+SR-Z;490
+SR-P-3000;490
+END # materials
+1044;Kovács Mihály;1;1580;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1574
+TE-H-32;1557
+SR-Z;1560
+SR-P-3000;1560
+END # materials
+1045;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1046;Kovács Mihály;1;1580;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1574
+TE-H-32;1557
+SR-Z;1560
+SR-P-3000;1560
+END # materials
+1047;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1048;Kovács Mihály;1;1260;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1254
+TE-H-32;1237
+SR-Z;1240
+SR-P-3000;1240
+END # materials
+1049;Kovács Mihály;1;1260;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1254
+TE-H-32;1237
+SR-Z;1240
+SR-P-3000;1240
+END # materials
+1050;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1051;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1052;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1053;Kovács Mihály;1;1580;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1574
+TE-H-32;1557
+SR-Z;1560
+SR-P-3000;1560
+END # materials
+1054;Kovács Mihály;1;1260;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1254
+TE-H-32;1237
+SR-Z;1240
+SR-P-3000;1240
+END # materials
+1055;Kovács Mihály;1;1260;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1254
+TE-H-32;1237
+SR-Z;1240
+SR-P-3000;1240
+END # materials
+1056;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1057;Kovács Mihály;1;1580;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1574
+TE-H-32;1557
+SR-Z;1560
+SR-P-3000;1560
+END # materials
+1058;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1059;Kovács Mihály;1;1550;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1544
+TE-H-32;1527
+SR-Z;1530
+SR-P-3000;1530
+END # materials
+1060;Kovács Mihály;1;1260;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1254
+TE-H-32;1237
+SR-Z;1240
+SR-P-3000;1240
+END # materials
+1061;Kovács Mihály;1;1260;2800;2026-12-18;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-T;1254
+TE-H-32;1237
+SR-Z;1240
+SR-P-3000;1240
+END # materials
+1064;LauraPlast;2;855;2030;2026-12-21;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;839
+TE-H-32;822
+SR-Z;825
+SR-P-3000;825
+END # materials
+1065;LauraPlast;1;1185;2020;2026-12-21;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;1169
+TE-H-32;1152
+SR-Z;1155
+SR-P-3000;1155
+END # materials
+1066;LauraPlast;1;1060;1940;2026-12-21;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;1044
+TE-H-32;1027
+SR-Z;1030
+SR-P-3000;1030
+END # materials
+1067;LauraPlast;1;710;1970;2026-12-21;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;694
+TE-H-32;677
+SR-Z;680
+SR-P-3000;680
+END # materials
+1068;LauraPlast;4;750;1970;2026-12-21;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
+materials
+SR-FSN;734
+TE-H-32;717
+SR-Z;720
+SR-P-3000;720
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261209-115305.txt;cuttingplan_20261209-115305.txt;d3H8KwdmCL8OjwxmWd927yjrdj2UJ1wKOEun3mW3TTY=;Present;[orders]
+orders
+2925;Kiss Árnyékolás, Pécs;1;907;1310;2026-12-11;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
+materials
+MT-T;917
+TE-H-18;912
+MT-Z;902
+MT-L2;1310
+END # materials
+END # orders
