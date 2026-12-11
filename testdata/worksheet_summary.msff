@@ -10954,3 +10954,32 @@ MT-Z;902
 MT-L2;1310
 END # materials
 END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261211-090330.txt;cuttingplan_20261211-090330.txt;q2uCymkqTJKHi86rKGCdQ2KFq1w+VFzPLjOCj4H4Cds=;Present;[orders]
+orders
+647;Nyírfa, Nyh;1;1115;2370;2026-12-23;NP;CIP;Gyartasi;6;0;0;6;RAL 9005;SM;[materials]
+materials
+NP-T;1085
+NP-TF;1110
+NP-CZ-7016;992
+NP-CL2+CLT2+CLBR2-7016;2267
+NP-ROLL70-7000;1005
+NP-BAR20-6000;940
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261211-124906.txt;cuttingplan_20261211-124906.txt;p5bXz0TdFBM/hpyG4r8Tn511FM9O9bFMdwMXHBt392g=;Present;[orders]
+orders
+1071;MolKomfort, Eger;10;710;750;2026-12-16;SR;MINIT;Uveg;3;0;0;3;;SM;[materials]
+materials
+MT-T;720
+TE-H-18;715
+MT-Z+P;703
+END # materials
+1072;MolKomfort, Eger;1;610;1450;2026-12-16;SR;MINIT;Uveg;3;0;0;3;;SM;[materials]
+materials
+MT-T;620
+TE-H-18;615
+MT-Z+P;603
+END # materials
+END # orders
