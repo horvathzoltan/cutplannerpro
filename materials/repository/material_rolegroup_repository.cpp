@@ -66,13 +66,17 @@ MaterialRoleGroupRepository::buildMaterialIdFromMemberRow(
     const RoleGroupMemberRow& row, CsvReader::FileContext& ctx)
 {
     if (row.materialBarCode.isEmpty()) {
-        ctx.addError(ctx.currentLineNumber(), "❌ MSFF: üres materialBarCode.");
+        QString errTxt = QString("❌ %1: üres materialBarCode.").arg(ctx.filepath());
+        ctx.addError(ctx.currentLineNumber(), errTxt);
+        zWarning(errTxt);
         return std::nullopt;
     }
 
     const auto* mat = MaterialRegistry::instance().findByBarcode(row.materialBarCode);
     if (!mat) {
-        zWarning("⚠️ MSFF: Ismeretlen anyag barcode:" +  row.materialBarCode);
+        QString errTxt = QString("❌ %1: Ismeretlen materialBarCode: %2").arg(ctx.filepath()).arg(row.materialBarCode);
+        ctx.addError(ctx.currentLineNumber(), errTxt);
+        zWarning(errTxt);
         return std::nullopt;
     }
 

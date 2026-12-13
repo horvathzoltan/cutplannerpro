@@ -1713,23 +1713,21 @@ void AddInputDialog::on_btn_MaterialSearch_clicked()
     QUuid typeId = selectedProductTypeId();
     QUuid subtypeId = selectedProductSubtypeId();
 
-    QString typeCode = "Mind";
-    QString subtypeCode = "Mind";
+    // QString typeCode = "Mind";
+    // QString subtypeCode = "Mind";
 
-    if (!typeId.isNull()) {
-        auto* t = ProductTypeRegistry::instance().findById(typeId);
-        if (t) typeCode = t->code;
-    }
+    // if (!typeId.isNull()) {
+    //     auto* t = ProductTypeRegistry::instance().findById(typeId);
+    //     if (t) typeCode = t->code;
+    // }
 
-    if (!subtypeId.isNull()) {
-        auto* st = ProductSubtypeRegistry::instance().findById(subtypeId);
-        if (st) subtypeCode = st->code;
-    }
+    // if (!subtypeId.isNull()) {
+    //     auto* st = ProductSubtypeRegistry::instance().findById(subtypeId);
+    //     if (st) subtypeCode = st->code;
+    // }
 
     QString currentColor = ui->edit_Color->text().trimmed();
-    if (currentColor.isEmpty()){
-        currentColor = "Nincs";
-    }else{
+    if (!currentColor.isEmpty()){
         currentColor = NamedColor::normalizeRalExtended(currentColor);
     }
 
@@ -1737,8 +1735,8 @@ void AddInputDialog::on_btn_MaterialSearch_clicked()
     MaterialSearchDialog dlg(
         this,
         currentColor,   // ⭐ SZÍN ÁTADÁSA,        // initialColor
-        typeCode,       // initialType
-        subtypeCode,    // initialSubtype
+        typeId,       // initialType
+        subtypeId,    // initialSubtype
         ""              // initialSearch
         );
 

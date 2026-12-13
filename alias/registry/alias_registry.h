@@ -31,7 +31,7 @@ public:
 
     //const Alias* findByAlias( AliasType type, const QString& alias) const;
 
-    //const Alias* findColorAlias( const QString& alias) const;
+    const Alias* findColorAlias( const QString& alias) const;
 
     //const Alias* findSurfaceAlias( const QString& alias) const;
 

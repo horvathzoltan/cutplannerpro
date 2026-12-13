@@ -16,7 +16,7 @@
 #include "view/MainWindow.h"
 
 #include <materials/registry/material_rolegroup_registry.h>
-#include <materials/registry/material_storagegroupregistry.h>
+#include <materials/registry/material_topology_registry.h>
 
 StoragePresenter::StoragePresenter(MainWindow* view, QObject* parent)
     : QObject(parent), _view(view)

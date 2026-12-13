@@ -105,6 +105,8 @@ inline QList<QVector<QString>> read(const QString& filepath, QChar separator = Q
     QTextStream in(&file);
     in.setEncoding(QStringConverter::Utf8);
 
+    zInfo(L("reading file: %1").arg(filepath));
+
     // 🔍 Automatikus szeparátor detektálás, ha nincs megadva
     if (separator.isNull()) {
 
@@ -113,20 +115,22 @@ inline QList<QVector<QString>> read(const QString& filepath, QChar separator = Q
         separator = result.separator;
 
         if (result.hasError || result.hasWarning) {
-            zInfo(L("filename: %1").arg(filepath));
             zWarning(result.toString());
         }
-        else
-        {
-            zInfo(L("filename: %1, separator: '%2'").arg(filepath).arg(separator));
-        }
+        // else
+        // {
+        //     zInfo(L("separator detected: '%1'").arg(separator));
+        // }
 
         file.seek(0); // 🔁 Vissza az elejére, újraolvasáshoz
         in.seek(0);
+
+        if(!result.hasError){
+            return  FileHelper::parseCSV(&in, separator);
+        }
     }
 
-    const auto rows = FileHelper::parseCSV(&in, separator);
-    return rows;
+    return {};
 }
 
 template<typename T>

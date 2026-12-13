@@ -62,17 +62,7 @@ inline TableRowViewModel generate(const Cutting::Plan::Request& request,
     vm.cells[InputTableColumns::Tolerance] =
         TableCellViewModel::fromText(tolStr,"",baseColor, fgColor, true);
 
-    QString sideTxt = "";
-
-    if(request.rightCount>0){
-        sideTxt = QString("J:%1")
-                      .arg(request.rightCount);
-    }
-    if(request.leftCount>0){
-        if(!sideTxt.isEmpty()) sideTxt += "-";
-        sideTxt += QString("B:%1")
-        .arg(request.leftCount);
-    }
+    QString sideTxt = request.toStringSide();
 
     vm.cells[InputTableColumns::HandlerSide] =
         TableCellViewModel::fromText(sideTxt, "", baseColor, fgColor, true);
@@ -100,15 +90,15 @@ inline TableRowViewModel generate(const Cutting::Plan::Request& request,
 
     // Measurement
 
-    int w = request.fullWidth_mm;
-    int h = request.fullHeight_mm;
+    // int w = request.fullWidth_mm;
+    // int h = request.fullHeight_mm;
 
-    SizeCalcMode mode = request.calcMode;
+    // SizeCalcMode mode = request.calcMode;
 
-
-    auto mes_txt = mode == SizeCalcMode::Unknown
-                       ?QString("%1×%2").arg(w).arg(h)
-                       :QString("%3(%1×%2)").arg(w).arg(h).arg(SizeCalcModeUtils::toString(mode));
+    // auto mes_txt = mode == SizeCalcMode::Unknown
+    //                    ?QString("%1×%2").arg(w).arg(h)
+    //                    :QString("%3(%1×%2)").arg(w).arg(h).arg(SizeCalcModeUtils::toString(mode));
+    QString mes_txt = request.toSizeCalcModeString();
 
     // if(request.externalReference == "6000"){
     //     mes_txt += " upsz!";

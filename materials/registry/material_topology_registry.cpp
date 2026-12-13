@@ -1,4 +1,4 @@
-#include "materials/registry/material_storagegroupregistry.h"
+#include "materials/registry/material_topology_registry.h"
 
 MaterialTopologyRegistry& MaterialTopologyRegistry::instance()
 {

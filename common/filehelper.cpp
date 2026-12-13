@@ -163,8 +163,15 @@ FileHelper::SeparatorResult FileHelper::detectSeparatorSmart(QTextStream* st) {
         lines.append(line);
     }
 
-    if (lines.size() < 2) {
-        result.globalWarnings << "Nincs elég sor";
+    if (lines.isEmpty()) {
+        result.globalWarnings << "Üres file";
+        result.hasError = true;
+        result.isSingleColumn = false;
+        return result; // ❌ ez a file üres
+    }
+
+    if (lines.size() == 1) {
+        result.globalWarnings << "A fájl nem tartalmaz adatokat";
         result.hasError = true;
         result.isSingleColumn = false;
         return result; // ❌ Nem elég sor

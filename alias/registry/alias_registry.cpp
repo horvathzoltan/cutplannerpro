@@ -50,6 +50,18 @@ void AliasRegistry::setData(
     }
 }
 
+const Alias *AliasRegistry::findColorAlias(const QString &alias) const
+{
+    QString key =
+        alias
+            .trimmed()
+            .toUpper();
+
+    return _aliasMaps[AliasType::Color].value(
+        key,
+        nullptr);
+}
+
 // const QVector<Alias>&
 // AliasRegistry::readAll() const
 // {

@@ -6,14 +6,9 @@
 
 #include <QLabel>
 
-#include <product/registry/material_role_registry.h>
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
-
-#include <materials/model/material_family_utils.h>
-
-#include <materials/registry/material_rolegroup_registry.h>
-#include <materials/registry/material_storagegroupregistry.h>
+#include <materials/registry/material_topology_registry.h>
 
 static void clearLayout(QLayout* layout)
 {
@@ -42,16 +37,16 @@ static void clearLayout(QLayout* layout)
 MaterialSearchDialog::MaterialSearchDialog(
     QWidget* parent,
     const QString& initialColor,
-    const QString& initialType,
-    const QString& initialSubtype,
+    const QUuid& initialTypeId,
+    const QUuid& initialSubtypeId,
     const QString& initialSearch)
     : QDialog(parent),
     model(new QStandardItemModel(this)),
     colorButtons(new QButtonGroup(this))
 {
     initColor = initialColor;
-    initType = initialType;
-    initSubtype = initialSubtype;
+    initTypeId = initialTypeId;
+    initSubtypeId = initialSubtypeId;
     initSearch = initialSearch;
 
 
@@ -91,7 +86,7 @@ MaterialSearchDialog::MaterialSearchDialog(
 
     // ⭐ ProductSubtype gombok
     subtypeButtons = new QButtonGroup(this);
-    buildSubtypeButtons();
+    //buildSubtypeButtons();
 
     connect(typeButtons, &QButtonGroup::idClicked, this, [this]() {
         QTimer::singleShot(0, this, [this]() {
@@ -105,31 +100,43 @@ MaterialSearchDialog::MaterialSearchDialog(
     });
 
 
-    // ⭐ előválasztás: szín
-    for (auto* btn : colorButtons->buttons()) {
-        if (btn->property("colorCode").toString() == initColor) {
-            btn->setChecked(true);
-            break;
+    if(!initColor.isEmpty())
+    {
+        // ⭐ előválasztás: szín
+        for (auto* btn : colorButtons->buttons()) {
+            if (btn->property(PROP_COLOR_CODE).toString() == initColor) {
+                btn->setChecked(true);
+                break;
+            }
         }
     }
 
-
+    if(!initTypeId.isNull()){
     // ⭐ előválasztás: type
-    for (auto* btn : typeButtons->buttons()) {
-        if (btn->property("typeCode").toString() == initType)
-            btn->setChecked(true);
+        for (auto* btn : typeButtons->buttons()) {
+            if (btn->property(PROP_TYPE_ID).toUuid() == initTypeId)
+            {
+                btn->setChecked(true);
+                break;
+            }
+        }
     }
 
     // ⭐ subtype gombsor újraépítése a type alapján
     buildSubtypeButtons();
 
-    // ⭐ előválasztás: subtype
-    for (auto* btn : subtypeButtons->buttons()) {
-        if (btn->property("subtypeCode").toString() == initSubtype)
-            btn->setChecked(true);
+    if(!initSubtypeId.isNull()){
+        // ⭐ előválasztás: subtype
+        for (auto* btn : subtypeButtons->buttons()) {
+            if (btn->property(PROP_SUBTYPE_ID).toUuid() == initSubtypeId)
+            {
+                btn->setChecked(true);
+                break;
+            }
+        }
     }
 
-    applyFilter(initSearch);
+    //applyFilter(initSearch);
 
 
     // 2) KERESŐMEZŐ
@@ -205,13 +212,13 @@ void MaterialSearchDialog::buildColorButtons()
     // 1) MIND (nincs szűrés)
     auto* allBtn = new QRadioButton("Mind");
     allBtn->setChecked(true);
-    allBtn->setProperty("colorCode", "ALL");
+    allBtn->setProperty(PROP_COLOR_CODE, "ALL");
     colorButtons->addButton(allBtn, -1);
     layout->addWidget(allBtn);
 
     // 2) NATÚR (szín nélküli anyagok)
     auto* rawBtn = new QRadioButton("Natúr");
-    rawBtn->setProperty("colorCode", "RAW");
+    rawBtn->setProperty(PROP_COLOR_CODE, "RAW");
     colorButtons->addButton(rawBtn, -2);
     layout->addWidget(rawBtn);
 
@@ -224,7 +231,7 @@ void MaterialSearchDialog::buildColorButtons()
                               .arg(codeToName.value(code));
 
         auto* btn = new QRadioButton(display);
-        btn->setProperty("colorCode", code);   // ⭐ RAL/HEX kód property-ben
+        btn->setProperty(PROP_COLOR_CODE, code);   // ⭐ RAL/HEX kód property-ben
 
         colorButtons->addButton(btn, id++);
         layout->addWidget(btn);
@@ -238,152 +245,28 @@ void MaterialSearchDialog::buildColorButtons()
 void MaterialSearchDialog::applyFilter(const QString& text)
 {
     model->clear();
-
-    QString t0 = text.trimmed().toLower();
-
-    auto normalize = [](QString s) {
-        // 1) lowercase
-        s = s.toLower();
-
-        // 2) Unicode canonical decomposition (NFD)
-        QString decomposed = s.normalized(QString::NormalizationForm_D);
-
-        // 3) combining diacritics eltávolítása
-        QString result;
-        for (QChar c : decomposed) {
-            if (c.category() != QChar::Mark_NonSpacing &&
-                c.category() != QChar::Mark_SpacingCombining &&
-                c.category() != QChar::Mark_Enclosing)
-            {
-                result.append(c);
-            }
-        }
-
-        return result;
-    };
-
-    QString t = normalize(t0);
-
-
+    QString t = text.trimmed().toLower();
+    const bool topologyEnabled = !selectedTypeId().isNull();
 
     QVector<MaterialMaster> exactMatches;
     QVector<MaterialMaster> prefixMatches;
     QVector<MaterialMaster> substringMatches;
     QVector<MaterialMaster> fuzzyMatches;
-
-
-
-
-
-
-    QString typeCode = selectedType();
-    QUuid typeId;
-
-    if (typeCode != "Mind") {
-        for (const auto& t : ProductTypeRegistry::instance().readAll()) {
-            if (t.code == typeCode) {
-                typeId = t.id;
-                break;
-            }
-        }
-    }
-
-    QString subtypeCode = selectedSubtype();
-    QUuid subtypeId;
-
-    if (subtypeCode != "Mind") {
-        for (const auto& st : ProductSubtypeRegistry::instance().readAll()) {
-            if (st.code == subtypeCode) {
-                subtypeId = st.id;
-                break;
-            }
-        }
-    }
-
-    // ⭐ Role‑lista a Mind logika szerint
-    QVector<MaterialRole> roles;
-    bool useRoleFilter = false;
-
-    if (typeCode == "Mind") {
-        // ⭐ Típus = Mind → nincs role‑szűrés, minden anyag jöhet
-        roles.clear();
-        useRoleFilter = false;
-    } else {
-        // ⭐ Van konkrét típus
-        if (subtypeCode == "Mind") {
-            // ⭐ Altípus = Mind → az adott típus ÖSSZES altípusának role‑jai
-            for (const auto& r : MaterialRoleRegistry::instance().readAll()) {
-                if (r.productTypeId == typeId) {
-                    roles.append(r);
-                }
-            }
-            useRoleFilter = true;
-        } else {
-            // ⭐ Konkrét típus + konkrét altípus
-            roles =
-                MaterialRoleRegistry::instance().findRoles(typeId, subtypeId);
-            useRoleFilter = true;
-        }
-    }
-
-    QSet<MaterialFamily> allowedFamilies;
-    QSet<QUuid> allowedMaterialIds;
-
-    // ⭐ Role‑okból tárolási csoport → anyag ID‑k
-    for (const auto& r : roles)
-    {
-        allowedFamilies.insert(r.family);
-
-        QUuid sgId = r.storageGroupId;
-        if (sgId.isNull())
-            continue;
-
-        const MaterialStorageGroup* sg =
-            MaterialTopologyRegistry::instance().storage().findById(sgId);
-        if (!sg)
-            continue;
-
-        for (const QUuid& matId : sg->members)
-            allowedMaterialIds.insert(matId);
-    }
-
-
+    QSet<QUuid> relevantIds;
+    QSet<QUuid> topologyMaterialIds = currentTopologyFilter();
 
     // Ha nincs keresőkifejezés → teljes lista (szín szerint)
     if (t.length() < 3) {
         for (const auto& m : allMaterials) {
 
             // SZÍN SZŰRÉS
-            QString selectedCode = selectedColorCode();
+            if (!passesColorFilter(m))
+                continue;
 
-            if (selectedCode == "ALL") {
-                // nincs szűrés
-            }
-            else if (selectedCode == "RAW") {
-                // csak natúr anyagok
-                if (m.color.isValid())
-                    continue;
-            }
-            else {
-                // konkrét szín
-                if (m.color.code() != selectedCode)
-                    continue;
-            }
+            if (!passesTopologyFilter(m,topologyEnabled, topologyMaterialIds))
+                continue;
 
-
-            if (useRoleFilter) {
-                if (!allowedFamilies.contains(m.family))
-                    continue;
-
-                if (!allowedMaterialIds.contains(m.id))
-                    continue;
-            }
-
-
-            auto* item = new QStandardItem();
-            item->setData(QVariant::fromValue(m), Qt::UserRole);
-            item->setData(m.name, Qt::DisplayRole);
-            model->appendRow(item);
+            appendMaterial(m);
         }
         return;
     }
@@ -392,164 +275,46 @@ void MaterialSearchDialog::applyFilter(const QString& text)
     // 4-szintű keresés
     for (const auto& m : allMaterials) {
 
-        QString selectedCode = selectedColorCode();
-
-        if (selectedCode == "ALL") {
-            // nincs szűrés
-        }
-        else if (selectedCode == "RAW") {
-            // natúr anyagok → nincs színkód
-            if (m.color.isValid())
-                continue;
-        }
-        else {
-            // konkrét színkód
-            if (m.color.code() != selectedCode)
-                continue;
-        }
+        if (!passesColorFilter(m))
+            continue;
 
         // ⭐ TÁROLÁSI SZŰRÉS
-        if (useRoleFilter) {
-            if (!allowedFamilies.contains(m.family))
-                continue;
+        if (!passesTopologyFilter(m,topologyEnabled, topologyMaterialIds))
+            continue;
 
-            if (!allowedMaterialIds.contains(m.id))
-                continue;
-        }
+        auto match = StringSimilarity::classify(searchableFields(m),t);
 
-        // QString name = m.name.toLower();
-        // QString bc   = m.barcode.toLower();
-        // QString ext  = m.externalCode.toLower();
-
-        // QStringList fields = { name, bc, ext };
-
-        // bool isExact      = StringSimilarity::anyExact(fields, t);
-        // bool isPrefix     = StringSimilarity::anyPrefix(fields, t);
-        // bool isSubstring  = StringSimilarity::anySubstring(fields, t);
-        // bool isFuzzy      = StringSimilarity::anyFuzzy(fields, t);
-
-        // if (isExact)
-        //     exactMatches.append(m);
-        // else if (isPrefix)
-        //     prefixMatches.append(m);
-        // else if (isSubstring)
-        //     substringMatches.append(m);
-        // else if (isFuzzy)
-        //     fuzzyMatches.append(m);
-
-        QString name = m.name.toLower();
-        QString bc   = m.barcode.toLower();
-        QString ext  = m.externalCode.toLower();
-
-        QStringList fields = { name, bc, ext };
-
-        bool isExact = false;
-        bool isPrefix = false;
-        bool isSubstring = false;
-
-        for (const auto& f0 : fields) {
-            QString f = normalize(f0);
-
-            if (f == t) {
-                isExact = true;
-                break;
-            }
-            if (f.startsWith(t)) {
-                isPrefix = true;
-            }
-            if (f.contains(t)) {
-                isSubstring = true;
-            }
-        }
-
-        // egyszerű fuzzy: engedjük el, vagy hagyd meg a régi helperrel, ha akarod
-        //bool isFuzzy = false;
-        // pl. ha akarod:
-        bool isFuzzy = StringSimilarity::anyFuzzy(fields, t);
-
-        if (isExact)
+        if (match.exact) {
             exactMatches.append(m);
-        else if (isPrefix)
+            relevantIds.insert(m.id);
+        }
+        else if (match.prefix) {
             prefixMatches.append(m);
-        else if (isSubstring)
+            relevantIds.insert(m.id);
+        }
+        else if (match.substring) {
             substringMatches.append(m);
-        else if (isFuzzy)
+            relevantIds.insert(m.id);
+        }
+        else if (match.fuzzy) {
             fuzzyMatches.append(m);
+            relevantIds.insert(m.id);
+        }
 
     }
 
-    // // 1) Exact match
-    // if (!exactMatches.isEmpty()) {
-    //     addSeparator("Pontos egyezés");
-    //     QMap<MaterialFamily, QVector<MaterialMaster>> grouped;
-
-    //     for (const auto& m : exactMatches)
-    //         grouped[m.family].append(m);
-
-    //     for (auto it = grouped.begin(); it != grouped.end(); ++it) {
-    //         addSeparator(QString("Család: %1").arg(MaterialFamilyUtils::toString(it.key())));
-
-    //         for (const auto& m : it.value()) {
-    //             auto* item = new QStandardItem();
-    //             item->setData(QVariant::fromValue(m), Qt::UserRole);
-    //             item->setData(m.name, Qt::DisplayRole);
-    //             model->appendRow(item);
-    //         }
-    //     }
-
-    // }
-
-    // // 2) Prefix match
-    // if (!prefixMatches.isEmpty()) {
-    //     addSeparator("Kezdődik ezzel");
-    //     for (const auto& m : prefixMatches) {
-    //         auto* item = new QStandardItem();
-    //         item->setData(QVariant::fromValue(m), Qt::UserRole);
-    //         item->setData(m.name, Qt::DisplayRole);
-    //         model->appendRow(item);
-    //     }
-    // }
-
-    // // 3) Substring match
-    // if (!substringMatches.isEmpty()) {
-    //     addSeparator("Tartalmazza");
-    //     for (const auto& m : substringMatches) {
-    //         auto* item = new QStandardItem();
-    //         item->setData(QVariant::fromValue(m), Qt::UserRole);
-    //         item->setData(m.name, Qt::DisplayRole);
-    //         model->appendRow(item);
-    //     }
-    // }
-
-    // // 4) Fuzzy match
-    // if (!fuzzyMatches.isEmpty()) {
-    //     addSeparator("Hasonló (elgépelés)");
-    //     for (const auto& m : fuzzyMatches) {
-    //         auto* item = new QStandardItem();
-    //         item->setData(QVariant::fromValue(m), Qt::UserRole);
-    //         item->setData(m.name, Qt::DisplayRole);
-    //         model->appendRow(item);
-    //     }
-    // }
 
     //
     // ⭐ RELEVÁNS TALÁLATOK BLOKKJA (felül)
     //
-    bool hasRelevant = false;
 
     auto addRelevantBlock = [&](const QString& title, const QVector<MaterialMaster>& list) {
         if (list.isEmpty())
             return;
 
-        hasRelevant = true;
-
         addSeparator(title);
-        for (const auto& m : list) {
-            auto* item = new QStandardItem();
-            item->setData(QVariant::fromValue(m), Qt::UserRole);
-            item->setData(m.name, Qt::DisplayRole);
-            model->appendRow(item);
-        }
+        for (const auto& m : list)
+            appendMaterial(m);
     };
 
     // releváns találatok
@@ -567,41 +332,16 @@ void MaterialSearchDialog::applyFilter(const QString& text)
     for (const auto& m : allMaterials) {
 
         // színszűrés
-        QString selectedCode = selectedColorCode();
-        if (selectedCode == "RAW") {
-            if (m.color.isValid())
-                continue;
-        } else if (selectedCode != "ALL") {
-            if (m.color.code() != selectedCode)
-                continue;
-        }
-
-        // tárolási szűrés
-        if (useRoleFilter) {
-            if (!allowedFamilies.contains(m.family))
-                continue;
-            if (!allowedMaterialIds.contains(m.id))
-                continue;
-        }
-
-        // releváns találatokat kihagyjuk
-        auto isRelevant = [&](const MaterialMaster& mm) {
-            auto hasId = [&](const QVector<MaterialMaster>& vec) {
-                for (const auto& x : vec)
-                    if (x.id == mm.id)
-                        return true;
-                return false;
-            };
-
-            return hasId(exactMatches)
-                   || hasId(prefixMatches)
-                   || hasId(substringMatches)
-                   || hasId(fuzzyMatches);
-        };
-
-        if (isRelevant(m))
+        if (!passesColorFilter(m))
             continue;
 
+        // tárolási szűrés
+        if (!passesTopologyFilter(m,topologyEnabled,topologyMaterialIds))
+            continue;
+
+        // releváns találatokat kihagyjuk
+        if (relevantIds.contains(m.id))
+            continue;
 
         nonRelevant.append(m);
     }
@@ -609,21 +349,14 @@ void MaterialSearchDialog::applyFilter(const QString& text)
     // ha vannak nem releváns találatok → külön blokk
     if (!nonRelevant.isEmpty()) {
         addSeparator("Egyéb anyagok");
-        for (const auto& m : nonRelevant) {
-            auto* item = new QStandardItem();
-            item->setData(QVariant::fromValue(m), Qt::UserRole);
-            item->setData(m.name, Qt::DisplayRole);
-            model->appendRow(item);
-        }
+        for (const auto& m : nonRelevant)
+            appendMaterial(m);
     }
 
     // Ha 1 találat → automatikus kijelölés
     if (model->rowCount() == 1)
         resultList->setCurrentIndex(model->index(0,0));
 }
-
-
-
 
 
 // ⭐ KIVÁLASZTÁS VISSZAADÁSA
@@ -688,33 +421,19 @@ void MaterialSearchDialog::buildTypeButtons()
     // "Mind" gomb
     auto* allBtn = new QRadioButton("Mind");
     allBtn->setChecked(true);
-    allBtn->setProperty("typeCode", "Mind");
+    //allBtn->setProperty(PROP_TYPE_CODE, CODE_MIND);
+    allBtn->setProperty(PROP_TYPE_ID, QUuid());
     typeButtons->addButton(allBtn);
     row->addWidget(allBtn);
 
     // típus gombok
     for (const auto& t : ProductTypeRegistry::instance().readAll()) {
         auto* btn = new QRadioButton(t.name);
-        btn->setProperty("typeCode", t.code);
+        //btn->setProperty(PROP_TYPE_CODE, t.code);
+        btn->setProperty(PROP_TYPE_ID,t.id);
         typeButtons->addButton(btn);
         row->addWidget(btn);
     }
-
-
-    // connect(typeButtons, &QButtonGroup::idClicked, this, [this]() {
-    //     // subtype reset
-    //     // ⭐ subtype reset minden esetben
-    //     for (auto* btn : subtypeButtons->buttons())
-    //         btn->setChecked(false);
-
-
-    //     // ⭐ subtype újraépítése garantáltan a következő event loop ciklusban
-    //     QTimer::singleShot(0, this, [this]() {
-    //         buildSubtypeButtons();
-    //         applyFilter(searchEdit->text());
-    //     });
-
-    // });
 
 }
 
@@ -742,37 +461,26 @@ void MaterialSearchDialog::buildSubtypeButtons()
     // "Mind" gomb
     auto* allBtn = new QRadioButton("Mind");
     allBtn->setChecked(true);
-    allBtn->setProperty("subtypeCode", "Mind");
+    //allBtn->setProperty(PROP_SUBTYPE_CODE, CODE_MIND);
+    allBtn->setProperty(PROP_SUBTYPE_ID, QUuid());
     subtypeButtons->addButton(allBtn);
     row->addWidget(allBtn);
 
     // typeId lekérése
-    QString typeCode = selectedType();
-    bool typeIsMind = (typeCode == "Mind");
+    const QUuid typeId =
+        selectedTypeId();
 
-    if (typeIsMind) {
-        // csak a Mind gomb maradjon
+    if (typeId.isNull())
         return;
-    }
-
-    QUuid typeId;
-
-    if (typeCode != "Mind") {
-        for (const auto& t : ProductTypeRegistry::instance().readAll()) {
-            if (t.code == typeCode) {
-                typeId = t.id;
-                break;
-            }
-        }
-    }
 
     // altípus gombok
     for (const auto& st : ProductSubtypeRegistry::instance().readAll()) {
-        if (typeCode != "Mind" && st.typeId != typeId)
+        if (st.typeId != typeId)
             continue;
 
         auto* btn = new QRadioButton(st.name);
-        btn->setProperty("subtypeCode", st.code);
+        //btn->setProperty(PROP_SUBTYPE_CODE, st.code);
+        btn->setProperty(PROP_SUBTYPE_ID, st.id);
         subtypeButtons->addButton(btn);
         row->addWidget(btn);
     }
@@ -791,31 +499,139 @@ void MaterialSearchDialog::buildSubtypeButtons()
 }
 
 
-QString MaterialSearchDialog::selectedSubtype() const
-{
-    QAbstractButton* btn = subtypeButtons->checkedButton();
-    if (!btn)
-        return "Mind";
-    return btn->property("subtypeCode").toString();
-}
-
-
-QString MaterialSearchDialog::selectedType() const
-{
-    QAbstractButton* btn = typeButtons->checkedButton();
-    if (!btn)
-        return "Mind";
-
-    return btn->property("typeCode").toString();
-}
-
-
 QString MaterialSearchDialog::selectedColorCode() const
 {
     QAbstractButton* btn = colorButtons->checkedButton();
     if (!btn)
         return "Nincs";
 
-    return btn->property("colorCode").toString();
+    return btn->property(PROP_COLOR_CODE).toString();
 }
 
+QSet<QUuid>
+MaterialSearchDialog::buildAllowedMaterialsFromTopology(
+    const QUuid& typeId,
+    const QUuid& subtypeId) const
+{
+    QSet<QUuid> result;
+
+    const auto& topology =
+        MaterialTopologyRegistry::instance()
+            .product();
+
+    // Konkrét subtype
+    if (!subtypeId.isNull()) {
+
+        auto it =
+            topology.subtypeToMaterials.find(
+                subtypeId);
+
+        if (it != topology.subtypeToMaterials.end())
+            result.unite(*it);
+
+        return result;
+    }
+
+    // Type + Mind subtype
+    for (const auto& st :
+         ProductSubtypeRegistry::instance().readAll()) {
+
+        if (st.typeId != typeId)
+            continue;
+
+        auto it =
+            topology.subtypeToMaterials.find(
+                st.id);
+
+        if (it == topology.subtypeToMaterials.end())
+            continue;
+
+        result.unite(*it);
+    }
+
+    return result;
+}
+
+QSet<QUuid>
+MaterialSearchDialog::currentTopologyFilter() const
+{
+    if (selectedTypeId().isNull())
+        return {};
+
+    return buildAllowedMaterialsFromTopology(
+        selectedTypeId(),
+        selectedSubtypeId());
+}
+
+
+bool MaterialSearchDialog::passesColorFilter(
+    const MaterialMaster& material) const
+{
+    QString selectedCode =
+        selectedColorCode();
+
+    if (selectedCode == "ALL")
+        return true;
+
+    if (selectedCode == "RAW")
+        return !material.color.isValid();
+
+    return material.color.code() == selectedCode;
+}
+
+bool MaterialSearchDialog::passesTopologyFilter(
+    const MaterialMaster& material,
+    bool topologyEnabled,
+    const QSet<QUuid>& allowedIds) const
+{
+    if (!topologyEnabled)
+        return true;
+
+    return allowedIds.contains(material.id);
+}
+
+void MaterialSearchDialog::appendMaterial(
+    const MaterialMaster& material)
+{
+    auto* item =
+        new QStandardItem();
+
+    item->setData(
+        QVariant::fromValue(material),
+        Qt::UserRole);
+
+    item->setData(
+        material.name,
+        Qt::DisplayRole);
+
+    model->appendRow(item);
+}
+
+QStringList MaterialSearchDialog::searchableFields(
+    const MaterialMaster& material) const
+{
+    return {
+        material.name.toLower(),
+        material.barcode.toLower(),
+        material.externalCode.toLower()
+    };
+}
+
+QUuid MaterialSearchDialog::selectedTypeId() const
+{
+    auto* btn = typeButtons->checkedButton();
+
+    if (!btn) return {};
+
+    return btn->property(PROP_TYPE_ID).toUuid();
+}
+
+QUuid MaterialSearchDialog::selectedSubtypeId() const
+{
+    auto* btn = subtypeButtons->checkedButton();
+
+    if (!btn)
+        return {};
+
+    return btn->property(PROP_SUBTYPE_ID).toUuid();
+}

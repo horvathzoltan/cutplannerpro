@@ -417,9 +417,16 @@ extractSurface(
     }
     while(changed);
 
-    NamedColor color =
-        NamedColor::fromUserInput(
-            remaining);
+    QString colorName;
+    const Alias* a = AliasRegistry::instance().findColorAlias(remaining);
+
+    if(a){
+        colorName = a->value;
+    } else{
+        colorName = remaining;
+    }
+
+    NamedColor color = NamedColor::fromUserInput(colorName);
 
     return {
         remaining,

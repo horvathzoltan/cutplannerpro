@@ -1,240 +1,248 @@
-Szerintem holnap már ne a kódolással kezdjük, hanem előbb rögzítsük a ProductTopology pontos szemantikáját, mert ha azt most jól találjuk el, utána a kód viszonylag egyszerű lesz.
+Szerintem ezt érdemes két lépcsőben csinálni, nem egy nagy átállással.
 
-Én ezt a tervet követném:
+A mostani kód kb. 700 sor, és az applyFilter() már most is sok felelősséget visz. Ha egyszerre kidobjuk a role-alapú logikát, nehéz lesz visszakövetni, hogy mi romlott el.
 
-1. lépés - Fogalmi modell véglegesítése
+Patch 1: ProductTopology helper bevezetése
+Cél
 
-Először kimondjuk pontosan:
+Még ne töröljünk semmit.
 
-MaterialTopology_Product
+Csak hozzunk létre egy új blokkot:
 
-
-nem BOM.
-
-Nem gyártás.
-
-Nem StorageGroup.
-
-Hanem:
-
-A termék és az anyagok közötti elméleti kapcsolatokat tárolja.
+QSet<QUuid> allowedMaterialIds;
+bool useProductFilter = false;
 
 
-Két alap kérdésre válaszol:
+amely a ProductTopology-ból épül fel.
 
-Ehhez a subtype-hoz milyen anyagok kapcsolódnak?
+Hely
 
-Ehhez az anyaghoz milyen subtype-ok kapcsolódnak?
+Az applyFilter()-ben.
 
-2. lépés - Adatstruktúra
+Közvetlenül ez UTÁN:
 
-Első verzióban csak ezt:
+QString subtypeCode = selectedSubtype();
+QUuid subtypeId;
 
-struct MaterialTopology_Product
+
+és még EZ ELŐTT:
+
+QVector<MaterialRole> roles;
+
+Új kód
+QSet<QUuid> topologyMaterialIds;
+bool useTopologyFilter = false;
+
+auto& topology =
+    MaterialTopologyRegistry::instance()
+        .product();
+
+Patch 2: Konkrét subtype kezelése
+Cél
+
+Kipróbálni, hogy ugyanazt adja-e vissza a ProductTopology.
+
+Az előző blokk után
+if (typeCode != "Mind"
+    && subtypeCode != "Mind")
 {
-    QHash<
-        QUuid,
-        QSet<QUuid>
-    > subtypeToMaterials;
+    auto it =
+        topology.subtypeToMaterials.find(
+            subtypeId);
 
-    QHash<
-        QUuid,
-        QSet<QUuid>
-    > materialToSubtypes;
-
-    void clear()
+    if (it != topology.subtypeToMaterials.end())
     {
-        subtypeToMaterials.clear();
-        materialToSubtypes.clear();
+        topologyMaterialIds = *it;
+        useTopologyFilter = true;
     }
-};
+}
+
+Debug dump
+
+Ideiglenesen:
+
+zInfo(
+    QString(
+        "ProductTopology materials: %1")
+        .arg(topologyMaterialIds.size()));
+
+Teszt
+
+Például:
+
+CIP
+SIN
+MINIT
 
 
-Semmi több.
+kiválasztásnál.
 
-Még helper sem.
+Ez csak ellenőrzés.
 
-3. lépés - Építési stratégia
+Még nem használjuk a szűréshez.
 
-Megnézzük miből épüljön.
+Patch 3: Párhuzamos audit
+Cél
 
-Jelenlegi elképzelésem:
+Összehasonlítani:
 
-Subtype
-    ->
-MaterialRole
-    ->
-RoleGroup
-    ->
-Materials
+Mostani:
+
+allowedMaterialIds
 
 
-ez lesz az alap.
+vs
 
-A jelenlegi rendszerből már biztosan kiolvasható.
+új:
 
-4. lépés - Első bootstrap
-
-Első körben még NEM:
-
-MaterialGroup
-Bundle
-StorageGroup
+topologyMaterialIds
 
 
-alapon.
+Ideiglenes log:
 
-Hanem kizárólag:
-
-MaterialRole
-+
-MaterialRoleGroup
-
-
-alapon.
-
-Cél:
-
-bizonyítottan működő map
-
-5. lépés - Debug dump
-
-Mielőtt bármi használná:
-
-írunk dumpot.
-
-Valami ilyesmi:
-
-NP/SIN
-
-    NP-SL
-    NP-SL2
-    NP-SZ
-    NP-T
+if (useRoleFilter
+    && useTopologyFilter)
+{
+    zInfo(
+        QString(
+            "Role=%1 Topology=%2")
+            .arg(allowedMaterialIds.size())
+            .arg(topologyMaterialIds.size()));
+}
 
 
-és fordítva:
+Ez nagyon gyorsan megmutatja, milyen eltérés van.
 
-NP-SL
+Az audit log alapján szerintem rengeteg subtype-nál:
 
-    NP/SIN
-
-6. lépés - MaterialGroup lezárás
-
-Ez lesz az első valódi intelligencia.
-
-Példa:
-
-GNP-CLC
-
-    NP-CL2+CLT2+CLB2
-
-    NP-CL2+CLT2+CLBR2
+Topology > Role
 
 
-Ha a topology látja az elsőt:
+lesz.
 
-NP-CL2+CLT2+CLB2
+Patch 4: Type = Mind kezelése
 
+Miután meggyőződtünk róla, hogy jó a ProductTopology.
 
-akkor automatikusan beemeli:
+A role-logika maradhat még.
 
-NP-CL2+CLT2+CLBR2
+Viszont építsük ki:
 
-
-kapcsolatát is.
-
-7. lépés - Új dump
-
-Utána újra dump.
-
-Kézzel ellenőrizzük:
-
-CLB
-↔
-CLBR
+Type = Mind
+Subtype = Mind
 
 
-megjelenik-e.
+esetet.
 
-8. lépés - ProductVariantInference migráció
+Ilyenkor:
 
-Csak ezután.
+useTopologyFilter = false;
 
-A mostani infer helyett:
 
-material
-    ->
+tehát minden anyag.
+
+Patch 5: Type + Mind subtype
+
+Jelenleg:
+
+rolemap
+→ subtype role-ok
+→ storage group
+
+
+útvonal.
+
+Ezt ProductTopology-val így lehet helyettesíteni:
+
+for (const auto& st :
+     ProductSubtypeRegistry::instance()
+         .readAll())
+{
+    if (st.typeId != typeId)
+        continue;
+
+    auto it =
+        topology.subtypeToMaterials.find(
+            st.id);
+
+    if (it == topology.subtypeToMaterials.end())
+        continue;
+
+    topologyMaterialIds.unite(*it);
+}
+
+
+Ekkor:
+
+Típus = Napháló
+Altípus = Mind
+
+
+az összes naphálós subtype anyagait fogja mutatni.
+
+Patch 6: Átkötés a szűrésre
+
+Amikor már látod a logból, hogy helyes.
+
+Akkor cseréld:
+
+if (useRoleFilter)
+{
+    if (!allowedFamilies.contains(m.family))
+        continue;
+
+    if (!allowedMaterialIds.contains(m.id))
+        continue;
+}
+
+
+blokkokat erre:
+
+if (useTopologyFilter)
+{
+    if (!topologyMaterialIds.contains(m.id))
+        continue;
+}
+
+Patch 7: Role-logika törlése
+
+Csak a legvégén.
+
+Törölhető:
+
+QVector<MaterialRole> roles;
+bool useRoleFilter;
+
+QSet<MaterialFamily> allowedFamilies;
+QSet<QUuid> allowedMaterialIds;
+
+MaterialRoleRegistry
+
+storage().findById()
+
+MaterialFamily
+
+
+az egész rész.
+
+Amit különösen javaslok
+
+A log alapján a ProductTopology már egy kész, auditált index:
+
+subtypeToMaterials
 materialToSubtypes
 
 
-lekérdezés.
+Ezért én az átállást nem a kereső ciklusoktól kezdeném, hanem először létrehoznék egy segédfüggvényt:
 
-Pontozás:
+MaterialSearchDialog.cpp
 
-scores[subtype]++
-
-
-alapon.
-
-9. lépés - MaterialSearch audit
-
-Megnézzük:
-
-MaterialSearchDialog
+QSet<QUuid>
+buildAllowedMaterialsFromTopology(
+    const QUuid& typeId,
+    const QUuid& subtypeId);
 
 
-jelenleg:
+és az összes ProductTopology-logikát ebbe tenném.
 
-StorageGroup
-
-
-vagy
-
-ProductTopology
-
-
-logikát kíván-e.
-
-10. lépés - ManufacturingTopology
-
-És csak ezután.
-
-Mert szerintem ekkor már látni fogjuk, hogy
-
-MaterialRegistry::generateBom(...)
-
-
-melyik része költöztethető át ide.
-
-Valószínűleg:
-
-Subtype
-    ->
-gyártható materialok
-
-
-cache lesz belőle.
-
-Ha holnap folytatjuk, én a 2. pontig biztosan elmennék egy körben:
-
-MaterialTopology_Product
-
-
-teljes header
-
-debugDump()
-
-
-a minimális builder, amely csak:
-
-Subtype
-→
-RoleGroup
-→
-Material
-
-
-kapcsolatokat tölti fel.
-
-Utána dumpot néznénk, és csak akkor nyúlnánk a MaterialGroup-okhoz. Ez sokkal auditálhatóbb út lesz.
+Így az applyFilter() nem lesz még nagyobb monstrum, hanem inkább kisebb. Jelenleg ez a függvény már bőven olyan méretű, hogy megér egy külön refaktort is az átállás után.

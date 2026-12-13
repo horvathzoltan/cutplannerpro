@@ -42,4 +42,17 @@ inline SizeCalcMode parseSizeCalcMode(const QString& s) {
     return SizeCalcMode::Unknown;
 }
 
+
+inline QString toString(SizeCalcMode mode, int w, int h) {
+
+    QString mes_txt = mode == SizeCalcMode::Unknown
+                          ? QString("%1×%2").arg(w).arg(h)
+                          : QString("%3(%1×%2)")
+                                .arg(w)
+                                .arg(h)
+                                .arg(toString(mode));
+
+    return mes_txt;
+}
 } // end namespace SizeCalcModeUtils
+

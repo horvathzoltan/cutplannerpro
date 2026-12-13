@@ -34,6 +34,7 @@ WorkSheetSummaryDetailWidget::
     grid->setColumnMinimumWidth(toColumnIndex(WorkSheetOrderColumn::Owner),160);
     grid->setColumnMinimumWidth(toColumnIndex(WorkSheetOrderColumn::Due),120);
     grid->setColumnMinimumWidth(toColumnIndex(WorkSheetOrderColumn::TypeSubtype),180);
+    grid->setColumnMinimumWidth(toColumnIndex(WorkSheetOrderColumn::Size),120);
     grid->setColumnStretch(toColumnIndex(WorkSheetOrderColumn::Color),1);
     grid->setColumnMinimumWidth(toColumnIndex(WorkSheetOrderColumn::Progress),40);
 

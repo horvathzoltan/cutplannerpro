@@ -2,7 +2,7 @@
 #include "common/logger.h"
 #include "material_registry.h"
 
-#include <materials/repository/material_storagegrouprepository.h>
+#include <materials/repository/material_topology_repository.h>
 
 MaterialRoleGroupRegistry& MaterialRoleGroupRegistry::instance() {
     static MaterialRoleGroupRegistry registry;

@@ -39,8 +39,8 @@ void WorkSheetOrderInfo::MetaInit()
 
     AddMetaField(quantity);
 
-    AddMetaField(fullWidthMm);
-    AddMetaField(fullHeightMm);
+    AddMetaField(fullWidth_mm);
+    AddMetaField(fullHeight_mm);
 
     AddMetaField(dueDate);
 

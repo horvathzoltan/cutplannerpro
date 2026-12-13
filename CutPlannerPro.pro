@@ -35,12 +35,12 @@ SOURCES += \
     material_bundles/repository/bundle_repository.cpp \
     materials/registry/material_paintgroup_registry.cpp \
     materials/registry/material_rolegroup_registry.cpp \
-    materials/registry/material_storagegroupregistry.cpp \
     materials/registry/material_topology_product.cpp \
+    materials/registry/material_topology_registry.cpp \
     materials/registry/material_topology_storagegroups.cpp \
     materials/repository/material_paintgroup_repository.cpp \
     materials/repository/material_rolegroup_repository.cpp \
-    materials/repository/material_storagegrouprepository.cpp \
+    materials/repository/material_topology_repository.cpp \
     meta/typehelper.cpp \
     model/cutting/optimizer/cutengine.cpp \
     model/cutting/optimizer/fitengine.cpp \
@@ -244,13 +244,13 @@ HEADERS += \
     materials/model/material_storagegroup.h \
     materials/registry/material_paintgroup_registry.h \
     materials/registry/material_rolegroup_registry.h \
-    materials/registry/material_storagegroupregistry.h \
     materials/registry/material_topology_manufacturing.h \
     materials/registry/material_topology_product.h \
+    materials/registry/material_topology_registry.h \
     materials/registry/material_topology_storagegroups.h \
     materials/repository/material_paintgroup_repository.h \
     materials/repository/material_rolegroup_repository.h \
-    materials/repository/material_storagegrouprepository.h \
+    materials/repository/material_topology_repository.h \
     meta/collectiontraits.h \
     meta/discoverynode.h \
     meta/discoverypath.h \

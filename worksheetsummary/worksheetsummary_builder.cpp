@@ -60,8 +60,8 @@ WorkSheetSummaryBuilder::buildOrderInfos(
             order.requiredColor =req.requiredColor;
             order.requiredSurface =req.surface;
             order.quantity =req.quantity;
-            order.fullWidthMm =req.fullWidth_mm;
-            order.fullHeightMm =req.fullHeight_mm;
+            order.fullWidth_mm =req.fullWidth_mm;
+            order.fullHeight_mm =req.fullHeight_mm;
             order.calcMode =req.calcMode;
         }
 
@@ -108,8 +108,7 @@ WorkSheetSummaryBuilder::buildOrderInfos(
         }
 
         auto inferred =
-            ProductVariantInferenceService::
-            infer(materialIds);
+            ProductVariantInferenceService::infer(materialIds);
 
         if (inferred.success)
         {
@@ -142,7 +141,7 @@ WorkSheetSummaryBuilder::buildOrderInfos(
             if(verbose){
                 zInfo(
                     QString(
-                    "Worksheet inferred '%1' -> %2/%3 score=%4")
+                    "Worksheet inferred: externalReference: '%1' -> %2/%3 score=%4")
                     .arg(order.externalReference)
                     .arg(typeName)
                     .arg(subtypeName)
@@ -155,7 +154,7 @@ WorkSheetSummaryBuilder::buildOrderInfos(
         {
             zInfo(
                 QString(
-                    "Worksheet inference failed '%1'")
+                    "Worksheet inference failed: externalReference: '%1'")
                     .arg(order.externalReference));
         }
 

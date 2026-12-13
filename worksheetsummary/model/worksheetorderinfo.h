@@ -2,6 +2,7 @@
 
 #include "calculation/sizecalcmode.h"
 #include "common/surface/surfacetype.h"
+#include "product/utils/subtype_utils.h"
 #include "worksheetmaterialinfo.h"
 #include <QDate>
 #include <QString>
@@ -19,14 +20,14 @@ struct WorkSheetOrderInfo
 
     int quantity = 0;
 
-    int fullWidthMm = 0;
-    int fullHeightMm = 0;
+    int fullWidth_mm = 0;
+    int fullHeight_mm = 0;
+    SizeCalcMode calcMode = SizeCalcMode::Unknown;
 
     QDate dueDate;
 
     QUuid productTypeId;
     QUuid productSubtypeId;
-    SizeCalcMode calcMode = SizeCalcMode::Unknown;
 
     int requestCount = 0;
 
@@ -38,6 +39,8 @@ struct WorkSheetOrderInfo
     SurfaceSpecification requiredSurface = {};
     QVector<WorkSheetMaterialInfo> materials;
 
+    QMap<QString, QString> attributes;
+
     bool requiresAttention() const
     {
         return
@@ -45,12 +48,23 @@ struct WorkSheetOrderInfo
             uncompletedCount > 0;
     }
 
+    QString toSizeCalcModeString() const
+    {
+        return SizeCalcModeUtils::toString(calcMode, fullWidth_mm, fullHeight_mm);
+    }
+
+    QString toProductVariantDisplayText() const
+    {
+        return SubtypeUtils::toProductVariantDisplayText(productTypeId,productSubtypeId,attributes);
+    }
 
 private:
     static MetaData<WorkSheetOrderInfo> _meta;
 public:
     static MetaData<WorkSheetOrderInfo>& Meta();
     static void MetaInit();
+
+
 };
 
 

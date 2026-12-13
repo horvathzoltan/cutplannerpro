@@ -75,7 +75,7 @@ StockRepository::convertRowToStockEntryRow(const QVector<QString>& parts, CsvRea
     }
 
     if (parts.size() > 6) {
-        QString msg = L("⚠️ Tűl sok oszlop");
+        QString msg = L("⚠️ Túl sok oszlop");
         ctx.addError(ctx.currentLineNumber(), msg);
         return std::nullopt;
     }
@@ -88,10 +88,16 @@ StockRepository::convertRowToStockEntryRow(const QVector<QString>& parts, CsvRea
     // 💬 opcionális 4. oszlop: comment
     row.comment = (parts.size() >= 4) ? parts[3].trimmed() : QString();
 
+    if (row.barcode.isEmpty()) {
+        QString msg = L("⚠️ hibás barcode: %1").arg(row.barcode);
+        ctx.addError(ctx.currentLineNumber(), msg);
+        return std::nullopt;
+    }
+
     bool okQty = false;
     row.quantity = qtyStr.toInt(&okQty);
-    if (row.barcode.isEmpty() || !okQty || row.quantity <= 0) {
-        QString msg = L("⚠️ Sor %1: hibás barcode vagy mennyiség");
+    if (!okQty || row.quantity <= 0) {
+        QString msg = L("⚠️ hibás mennyiség:%1").arg(qtyStr);
         ctx.addError(ctx.currentLineNumber(), msg);
         return std::nullopt;
     }

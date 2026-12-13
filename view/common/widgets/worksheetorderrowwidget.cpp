@@ -7,10 +7,13 @@
 #include "common/color/namedcolor.h"
 #include "common/emojihelper.h"
 #include "materials/view/material_cell_generator.h"
+#include "product/utils/subtype_utils.h"
 #include "view/columnindexes/worksheetorderrow_columns.h"
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
 #include <view/viewmodels/tablecellviewmodel.h>
+
+#include <materials/model/material_family_utils.h>
 
 namespace
 {
@@ -43,25 +46,29 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     int row,
     const WorkSheetOrderInfo& order)
 {
-    auto* type =
-        ProductTypeRegistry::instance()
-            .findById(
-                order.productTypeId);
+    // auto* type =
+    //     ProductTypeRegistry::instance()
+    //         .findById(
+    //             order.productTypeId);
 
-    auto* subtype =
-        ProductSubtypeRegistry::instance()
-            .findById(
-                order.productSubtypeId);
+    // auto* subtype =
+    //     ProductSubtypeRegistry::instance()
+    //         .findById(
+    //             order.productSubtypeId);
 
-    QString typeText =
-        type
-            ? type->name
-            : QString();
+    // QString typeText =
+    //     type
+    //         ? type->name
+    //         : QString();
 
-    QString subtypeText =
-        subtype
-            ? subtype->name
-            : QString();
+    // QString subtypeText =
+    //     subtype
+    //         ? subtype->name
+    //         : QString();
+    QString typeTxt = order.toProductVariantDisplayText();
+
+
+    QString sizeTxt = order.toSizeCalcModeString();
 
     QLabel* lblRef =
         createLabel(
@@ -77,13 +84,15 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
 
     QLabel* lblDue = createLabel( iconKey + " " + dueDateStr);
 
-    auto typeTxt = typeText;
-    if(!subtypeText.isEmpty()){
-        if(!typeTxt.isEmpty()) typeTxt += " / ";
-         typeTxt += subtypeText;
-    }
+    // auto typeTxt = typeText;
+    // if(!subtypeText.isEmpty()){
+    //     if(!typeTxt.isEmpty()) typeTxt += " / ";
+    //      typeTxt += subtypeText;
+    // }
 
     QLabel* lblType = createLabel(typeTxt);
+
+    QLabel* lblSize = createLabel(sizeTxt);
 
     QLabel* lblProgress =
         createLabel(
@@ -123,16 +132,29 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
             "A materialId nem található a MaterialRegistry-ben");
     }
 
-
+    QString typeTooltipTxt = "";
+    if(!order.materials.isEmpty()){
+        for(auto&a:order.materials){
+            if(!typeTooltipTxt.isEmpty())
+                typeTooltipTxt += "\n";
+            const MaterialMaster* mat = MaterialRegistry::instance().findById(a.materialId);
+            QString matName = mat? mat->toDisplay() : "Ismeretlen anyag";
+            QString familyName = mat? MaterialFamilyUtils::toString(mat->family) : "Ismeretlen család";
+            typeTooltipTxt += QString("%3: %1: %2 mm").arg(matName).arg(a.cutLengthMm).arg(familyName);
+        }
+    } else{
+        typeTooltipTxt = "Üres anyaglista";
+    }
+    lblType->setToolTip(typeTooltipTxt);
 
     grid->addWidget(lblRef, row, toColumnIndex(WorkSheetOrderColumn::Ref));
     grid->addWidget(lblOwner, row, toColumnIndex(WorkSheetOrderColumn::Owner));
     grid->addWidget(lblDue, row, toColumnIndex(WorkSheetOrderColumn::Due));
     grid->addWidget(lblType, row, toColumnIndex(WorkSheetOrderColumn::TypeSubtype));
+    grid->addWidget(lblSize, row, toColumnIndex(WorkSheetOrderColumn::Size));
 
     if (colorVm.hasWidget())
     {
-
         auto f = lblRef->font();
         auto styleTxt = QString("font-style: italic;font-size: %1pt;").arg(f.pointSize());
         colorVm.setStyleSheet(styleTxt);
@@ -150,6 +172,7 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Owner)]= lblOwner;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Due)] = lblDue;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::TypeSubtype)] = lblType;
+    ui.widgets[toColumnIndex(WorkSheetOrderColumn::Size)] = lblSize;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Color)] = colorVm.widget();
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Progress)] = lblProgress;
 
@@ -157,6 +180,7 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Owner)]= lblOwner->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Due)] = lblDue->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::TypeSubtype)] = lblType->styleSheet();
+    ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Size)] = lblSize->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Color)] = colorVm.hasWidget()? colorVm.widget()->styleSheet() : QString();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Progress)] = lblProgress->styleSheet();
 

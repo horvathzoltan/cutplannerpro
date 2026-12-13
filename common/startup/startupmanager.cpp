@@ -42,10 +42,10 @@
 
 #include <materials/repository/material_paintgroup_repository.h>
 #include <materials/repository/material_rolegroup_repository.h>
-#include <materials/repository/material_storagegrouprepository.h>
+#include <materials/repository/material_topology_repository.h>
 
 #include <materials/registry/material_paintgroup_registry.h>
-#include <materials/registry/material_storagegroupregistry.h>
+#include <materials/registry/material_topology_registry.h>
 
 #include <worksheetsummary/registry/worksheetsummary_registry.h>
 
@@ -136,6 +136,43 @@ StartupStatus StartupManager::runStartupSequence() {
     if (_isDump_ProductTopology)
     {
         MaterialTopologyRegistry::instance().product().debugDump();
+    }
+
+    if (_isDump_ProductTopology)
+    {
+        MaterialTopologyRegistry::instance()
+        .product()
+            .debugDump();
+    }
+
+    if (_isDump_MaterialToStorage)
+    {
+        MaterialTopologyRepository::
+            dumpMaterialStorageGroups();
+    }
+
+    if (_isDump_MaterialToProduct)
+    {
+        MaterialTopologyRepository::
+            dumpMaterialToProductIndex();
+    }
+
+    if (_isDump_ProductToMaterial)
+    {
+        MaterialTopologyRepository::
+            dumpProductToMaterialIndex();
+    }
+
+    if (_isDump_OrphanMaterials)
+    {
+        MaterialTopologyRepository::
+            dumpOrphanMaterials();
+    }
+
+    if (_isDump_OrphanStorageMaterials)
+    {
+        MaterialTopologyRepository::
+            dumpMaterialsWithoutStorageGroup();
     }
     //MaterialRegistry::instance().resolveBundleIds();
 
