@@ -19,6 +19,8 @@ struct MaterialSelection {
     MaterialMaster master;
 };
 
+
+
 class MaterialSearchDialog : public QDialog
 {
     Q_OBJECT
@@ -26,9 +28,9 @@ class MaterialSearchDialog : public QDialog
 public:
     explicit MaterialSearchDialog(
         QWidget* parent = nullptr,
-        const QString& initialColor = "Nincs",
-        const QString& initialType = "Mind",
-        const QString& initialSubtype = "Mind",
+        const QString& initialColor = "",
+        const QUuid& initialTypeId = QUuid(),
+        const QUuid& initialSubtypeId = QUuid(),
         const QString& initialSearch = ""
         );
 
@@ -37,6 +39,17 @@ public:
     MaterialSelection selection() const;
 
 private:
+
+    static constexpr auto PROP_COLOR_CODE = "colorCode";
+    static constexpr auto PROP_TYPE_ID    = "typeId";
+    static constexpr auto PROP_SUBTYPE_ID = "subtypeId";
+
+    //static constexpr auto PROP_TYPE_CODE    = "typeCode";
+    //static constexpr auto PROP_SUBTYPE_CODE = "subtypeCode";
+
+
+    //static constexpr auto CODE_MIND = "Mind";
+
     // UI elemek
     QWidget* colorFilterPanel;
     QButtonGroup* colorButtons;
@@ -56,12 +69,11 @@ private:
     QButtonGroup* typeButtons;
 
     QString initColor;
-    QString initType;
-    QString initSubtype;
+    QUuid initTypeId;
+    QUuid initSubtypeId;
     QString initSearch;
 
     void buildTypeButtons();
-    QString selectedType() const;
 
     // ⭐ ProductSubtype kategória
     QButtonGroup* subtypeButtons;
@@ -73,7 +85,6 @@ private:
     QVBoxLayout* subtypeLayout;// Altípusok layout
 
     void buildSubtypeButtons();
-    QString selectedSubtype() const;
 
 
     // Belső logika
@@ -82,4 +93,21 @@ private:
     //QString selectedColor() const;
     void addSeparator(const QString &title);
     QString selectedColorCode() const;
+
+    QSet<QUuid> buildAllowedMaterialsFromTopology(
+        const QUuid& typeId,
+        const QUuid& subtypeId) const;
+
+    QSet<QUuid> currentTopologyFilter() const;
+    bool passesColorFilter(const MaterialMaster& material) const;
+    bool passesTopologyFilter(
+        const MaterialMaster& material,
+        bool topologyEnabled,
+        const QSet<QUuid>& allowedIds) const;
+
+    void appendMaterial(const MaterialMaster& material);
+    QStringList searchableFields(const MaterialMaster& material) const;
+
+    QUuid selectedTypeId() const;
+    QUuid selectedSubtypeId() const;
 };

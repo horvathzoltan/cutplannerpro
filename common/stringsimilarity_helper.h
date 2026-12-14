@@ -188,4 +188,77 @@ inline bool fuzzyDifferent(const QString& a, const QString& b)
     return false;
 }
 
+inline QString normalize(
+    QString text)
+{
+    text = text.toLower();
+
+    QString decomposed =
+        text.normalized(
+            QString::NormalizationForm_D);
+
+    QString result;
+
+    for (QChar c : decomposed) {
+
+        if (c.category() !=
+                QChar::Mark_NonSpacing &&
+            c.category() !=
+                QChar::Mark_SpacingCombining &&
+            c.category() !=
+                QChar::Mark_Enclosing)
+        {
+            result.append(c);
+        }
+    }
+
+    return result;
+}
+
+struct MatchResult
+{
+    bool exact = false;
+    bool prefix = false;
+    bool substring = false;
+    bool fuzzy = false;
+};
+
+inline MatchResult classify(
+    const QStringList& fields,
+    const QString& searchText)
+{
+    QString normalizedSearch =
+        normalize(searchText);
+
+    QStringList normalizedFields;
+
+    for (const auto& field : fields)
+        normalizedFields.append(
+            normalize(field));
+
+    MatchResult result;
+
+    result.exact =
+        anyExact(
+            normalizedFields,
+            normalizedSearch);
+
+    result.prefix =
+        anyPrefix(
+            normalizedFields,
+            normalizedSearch);
+
+    result.substring =
+        anySubstring(
+            normalizedFields,
+            normalizedSearch);
+
+    result.fuzzy =
+        anyFuzzy(
+            normalizedFields,
+            normalizedSearch);
+
+    return result;
+}
+
 } // namespace StringSimilarity

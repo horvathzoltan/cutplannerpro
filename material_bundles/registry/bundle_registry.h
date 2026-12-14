@@ -1,6 +1,6 @@
 #pragma once
 
-#include "materialbundles/model/bundle_definition.h"
+#include "material_bundles/model/bundle_definition.h"
 #include <QMap>
 #include <QList>
 #include <QUuid>

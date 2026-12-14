@@ -4,7 +4,7 @@
 #include "leftover/registry/leftoverstockregistry.h"
 #include "stock/registry/stockregistry.h"
 #include "materials/registry/material_registry.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "common/logger.h"
 #include "requestsnapshotbuilder.h"
 

@@ -1,11 +1,10 @@
 #include "bundlesplitengine.h"
 #include "leftover/registry/leftoverstockregistry.h"
 #include "materials/registry/material_registry.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "common/logger.h"
 
 #include <settings/settingsmanager.h>
-
 #include <common/identifierutils.h>
 
 static LeftoverStockEntry createLeftover(

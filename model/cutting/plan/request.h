@@ -7,6 +7,7 @@
 #include "../../../common/color/namedcolor.h"
 #include "calculation/sizecalcmode.h"
 #include "common/surface/surfacetype.h"
+#include "product/utils/subtype_utils.h"
 #include "relevantdimension.h"
 #include "tolerance.h"
 #include "requeststate.h"
@@ -57,7 +58,7 @@ struct Request {
 
     // 🎨 Anyag színe - ebben a színben kéri a megrendelő a terméket (RAL vagy HEX kód)
     NamedColor requiredColor;
-    SurfaceType surface = SurfaceType::Unknown; ///< Felület típusa (matt, fényes, stb.)
+    SurfaceSpecification surface = {}; ///< Felület típusa (matt, fényes, stb.)
 
     SizeCalcMode calcMode = SizeCalcMode::Unknown;   // <-- ÚJ MEZŐ    //QString color;
 
@@ -118,6 +119,15 @@ struct Request {
     }
 
     QString toString2() const;
+
+    QString toSizeCalcModeString() const;
+
+    QString toProductVariantDisplayText() const
+    {
+        return SubtypeUtils::toProductVariantDisplayText(productTypeId, productSubtypeId, attributes);
+    }
+
+    QString toStringSide() const;
 };
 } //endof namespace Plan
 } //endof namespace Cutting

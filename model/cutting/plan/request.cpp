@@ -100,6 +100,26 @@ QString Request::displayText()
         .arg(requiredLength);
 }
 
+QString Request::toSizeCalcModeString() const
+{
+    return SizeCalcModeUtils::toString(calcMode, fullWidth_mm, fullHeight_mm);
+}
+
+QString Request::toStringSide() const {
+    QString sideTxt = "";
+
+    if(rightCount>0){
+        sideTxt = QString("J:%1")
+        .arg(rightCount);
+    }
+    if(leftCount>0){
+        if(!sideTxt.isEmpty()) sideTxt += "-";
+        sideTxt += QString("B:%1")
+                       .arg(leftCount);
+    }
+
+    return sideTxt;
+}
 
 } //endof namespace Plan
 } //endof namespace Cutting

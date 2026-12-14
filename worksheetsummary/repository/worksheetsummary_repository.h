@@ -26,6 +26,8 @@ public:
 
 private:
 
+    static constexpr bool verbose = false;
+
     struct WorkSheetSummaryRow
     {
         QString filePath;

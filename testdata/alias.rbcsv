@@ -20,31 +20,26 @@ Color;EPOSZKRÉM;RAL 1015
 Color;VILÁGOSBÉZS;RAL 1015
 Color;S.BEIGE;RAL 1015
 
-Surface;FSTR;FS
-Surface;FST;FS
-Surface;FSL;FS
-Surface;FSLR;FS
-Surface;FSLB;FS
-Surface;FSLW;FS
+SurfaceTexture;FSTR;FS
+SurfaceTexture;FST;FS
+SurfaceTexture;FSL;FS
+SurfaceTexture;FSLR;FS
+SurfaceTexture;FSLB;FS
+SurfaceTexture;FSLW;FS
 
-Surface;SZEMCSÉS;FS
-Surface;STRUKTÚR;FS
-Surface;SR;FS
+SurfaceTexture;SZEMCSÉS;FS
+SurfaceTexture;STRUKTÚR;FS
+SurfaceTexture;SR;FS
 
-Surface;SM;SM
-Surface;SMOOTH;SM
+SurfaceTexture;SMOOTH;SM
 
-Surface;CS;CS
-Surface;COARSE;CS
+SurfaceTexture;COARSE;CS
 
-Surface;MT;MT
-Surface;MAT;MT
-Surface;MATT;MT
-Surface;MATT;MT
+SurfaceGloss;MAT;MT
+SurfaceGloss;MATT;MT
+SurfaceGloss;MATT;MT
 
-Surface;GL;GL
-Surface;GLOSS;GL
-Surface;GLOSSY;GL
+SurfaceGloss;GLOSS;GL
+SurfaceGloss;GLOSSY;GL
 
-Surface;ST;ST
-Surface;SATIN;ST
+SurfaceGloss;SATIN;ST

@@ -10,7 +10,7 @@
 
 #include "model/cutting/optimizer/optimizermodel.h"
 #include "model/cutting/plan/request.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 #include "materials/registry/material_registry.h"
 
 /**

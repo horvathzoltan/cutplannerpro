@@ -22,7 +22,7 @@ struct PaintColorGroup {
     NamedColor color;
     QHash<QUuid, PaintMaterialSummary> materials; // key: materialId
 
-    SurfaceType surface;
+    SurfaceSpecification surface;
     // --- TÍPUSONKÉNTI POFA ---
     int cipzarosPofa = 0;
     int sinesPofa = 0;

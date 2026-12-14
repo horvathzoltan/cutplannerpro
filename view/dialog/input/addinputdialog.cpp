@@ -1322,16 +1322,24 @@ Cutting::Plan::Request AddInputDialog::getModel() const {
     QString surfaceCodeString =
         ui->comboBox_Surface->currentData().toString();
 
-    if (parsed.surface != SurfaceType::Unknown)
+    if (!SurfaceSpecificationUtils::isEmpty(
+            parsed.surface))
     {
         surfaceCodeString =
-            SurfaceTypeUtils::toCode(
+            SurfaceSpecificationUtils::toCode(
                 parsed.surface);
     }
 
-    req.surface =
-        SurfaceTypeUtils::fromCode(
+    req.surface.texture =
+        SurfaceTextureUtils::fromCode(
             surfaceCodeString);
+
+    if (!SurfaceSpecificationUtils::isEmpty(
+            parsed.surface))
+    {
+        req.surface =
+            parsed.surface;
+    }
 
     req.fullWidth_mm = ui->spinBox_width->value();
     req.fullHeight_mm = ui->spinBox_height->value();
@@ -1705,23 +1713,21 @@ void AddInputDialog::on_btn_MaterialSearch_clicked()
     QUuid typeId = selectedProductTypeId();
     QUuid subtypeId = selectedProductSubtypeId();
 
-    QString typeCode = "Mind";
-    QString subtypeCode = "Mind";
+    // QString typeCode = "Mind";
+    // QString subtypeCode = "Mind";
 
-    if (!typeId.isNull()) {
-        auto* t = ProductTypeRegistry::instance().findById(typeId);
-        if (t) typeCode = t->code;
-    }
+    // if (!typeId.isNull()) {
+    //     auto* t = ProductTypeRegistry::instance().findById(typeId);
+    //     if (t) typeCode = t->code;
+    // }
 
-    if (!subtypeId.isNull()) {
-        auto* st = ProductSubtypeRegistry::instance().findById(subtypeId);
-        if (st) subtypeCode = st->code;
-    }
+    // if (!subtypeId.isNull()) {
+    //     auto* st = ProductSubtypeRegistry::instance().findById(subtypeId);
+    //     if (st) subtypeCode = st->code;
+    // }
 
     QString currentColor = ui->edit_Color->text().trimmed();
-    if (currentColor.isEmpty()){
-        currentColor = "Nincs";
-    }else{
+    if (!currentColor.isEmpty()){
         currentColor = NamedColor::normalizeRalExtended(currentColor);
     }
 
@@ -1729,8 +1735,8 @@ void AddInputDialog::on_btn_MaterialSearch_clicked()
     MaterialSearchDialog dlg(
         this,
         currentColor,   // ⭐ SZÍN ÁTADÁSA,        // initialColor
-        typeCode,       // initialType
-        subtypeCode,    // initialSubtype
+        typeId,       // initialType
+        subtypeId,    // initialSubtype
         ""              // initialSearch
         );
 
@@ -2103,18 +2109,15 @@ void AddInputDialog::populateSurfaceCombo()
 {
     ui->comboBox_Surface->clear();
 
-    const QList<SurfaceType> all = {
-        SurfaceType::Smooth,
-        SurfaceType::FineStructure,
-        SurfaceType::CoarseStructure,
-        SurfaceType::Matt,
-        SurfaceType::Glossy,
-        SurfaceType::Satin
+    const QList<SurfaceTexture> all = {
+        SurfaceTexture::Smooth,
+        SurfaceTexture::FineStructure,
+        SurfaceTexture::CoarseStructure
     };
 
-    for (SurfaceType st : all) {
-        QString display = SurfaceTypeUtils::toDisplayText(st);
-        QString code    = SurfaceTypeUtils::toCode(st);
+    for (SurfaceTexture st : all) {
+        QString display = SurfaceTextureUtils::toDisplayText(st);
+        QString code    = SurfaceTextureUtils::toCode(st);
         ui->comboBox_Surface->addItem(display, code);
     }
 }
@@ -2122,7 +2125,7 @@ void AddInputDialog::populateSurfaceCombo()
 
 void AddInputDialog::applySurfaceFromRequest(const Cutting::Plan::Request& req)
 {
-    QString code = SurfaceTypeUtils::toCode(req.surface);
+    QString code = SurfaceTextureUtils::toCode(req.surface.texture);
     int idx = ui->comboBox_Surface->findData(code);
     if (idx >= 0)
         ui->comboBox_Surface->setCurrentIndex(idx);
@@ -2159,16 +2162,16 @@ void AddInputDialog::updatePaintPreview()
                 "RAW: %3 -> PARSED color=%1 surface=%2")
                 .arg(parsed.color.code())
                 .arg(
-                    SurfaceTypeUtils::toCode(
+                    SurfaceSpecificationUtils::toCode(
                         parsed.surface))
                 .arg(raw));
     }
     // --- Surface combo automatikus szinkronizálása a beírt színnel ---
-    if (parsed.surface != SurfaceType::Unknown)
+    if (parsed.surface.texture != SurfaceTexture::Unknown)
     {
         QString surfaceCode =
-            SurfaceTypeUtils::toCode(
-                parsed.surface);
+            SurfaceTextureUtils::toCode(
+                parsed.surface.texture);
 
         int idx =
             ui->comboBox_Surface
@@ -2755,7 +2758,7 @@ AddInputDialog::HeadFields AddInputDialog::headFromRegistry(const QString& ref) 
     h.owner = last->ownerName;
     h.due   = last->dueDate;
     h.color = last->requiredColor.code();
-    h.surfaceCode = SurfaceTypeUtils::toCode(last->surface);
+    h.surfaceCode = SurfaceSpecificationUtils::toCode(last->surface);
     h.typeId = last->productTypeId;
     h.subtypeId = last->productSubtypeId;
 
@@ -2837,15 +2840,15 @@ void AddInputDialog::updateHeadFieldsInRegistry(const QString& ref)
         QString surfaceCode =
             current.surfaceCode;
 
-        if (parsed.surface != SurfaceType::Unknown)
+        if (parsed.surface.texture != SurfaceTexture::Unknown)
         {
             surfaceCode =
-                SurfaceTypeUtils::toCode(
-                    parsed.surface);
+                SurfaceTextureUtils::toCode(
+                    parsed.surface.texture);
         }
 
-        r->surface =
-            SurfaceTypeUtils::fromCode(
+        r->surface.texture =
+            SurfaceTextureUtils::fromCode(
                 surfaceCode);
         r->productTypeId = current.typeId;
         r->productSubtypeId = current.subtypeId;
@@ -3216,10 +3219,11 @@ AddInputDialog::currentSeriesInput() const
     QString surfaceCode =
         ui->comboBox_Surface->currentData().toString();
 
-    if (parsed.surface != SurfaceType::Unknown)
+    if (!SurfaceSpecificationUtils::isEmpty(
+            parsed.surface))
     {
         surfaceCode =
-            SurfaceTypeUtils::toCode(
+            SurfaceSpecificationUtils::toCode(
                 parsed.surface);
     }
 

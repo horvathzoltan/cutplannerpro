@@ -8,6 +8,7 @@
 class WorkSheetSummaryBuilder
 {
 public:
+    static bool verbose;
 
     static std::optional<WorkSheetSummary>
     build(

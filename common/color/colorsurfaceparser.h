@@ -10,7 +10,7 @@ struct ColorSurface
     QString colorText;
     NamedColor color;
 
-    SurfaceType surface = SurfaceType::Unknown;
+    SurfaceSpecification surface =  {};
 
     bool hasColor() const
     {
@@ -19,24 +19,25 @@ struct ColorSurface
 
     bool hasSurface() const
     {
-        return surface != SurfaceType::Unknown;
+        return !SurfaceSpecificationUtils::isEmpty(surface);
     }
 };
 
+
+// TODO ez nem redundáns kód véletlenül?
 namespace ColorSurfaceParser
 {
-inline ColorSurface parse(const QString& raw)
+inline ColorSurface parse(
+    const QString& raw)
 {
     ColorSurface result;
+    result.rawInput =raw.trimmed();
 
-    result.rawInput = raw.trimmed();
+    const auto parsed = SurfaceTypeUtils::extractSurface(result.rawInput);
 
-    auto [colorPart, surfacePart] =
-        SurfaceTypeUtils::extractSurface(result.rawInput);
-
-    result.colorText = colorPart.trimmed();
-    result.color     = NamedColor::fromUserInput(result.colorText);
-    result.surface   = surfacePart;
+    result.colorText =parsed.rawColorText;
+    result.color =parsed.color;
+    result.surface =parsed.surface;
 
     return result;
 }

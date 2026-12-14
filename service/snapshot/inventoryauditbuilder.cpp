@@ -3,7 +3,7 @@
 #include "materials/registry/material_registry.h"
 #include "materials/registry/material_group_registry.h"
 #include "stock/registry/stockregistry.h"
-#include "materialbundles/registry/bundle_registry.h"
+#include "material_bundles/registry/bundle_registry.h"
 
 InventoryAuditModel InventoryAuditBuilder::build(
     const QVector<Cutting::Plan::Request>& requests,

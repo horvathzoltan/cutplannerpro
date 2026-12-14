@@ -1,302 +1,248 @@
-Szerintem igen, most már megvan minden fontos információ egy valódi migrációs tervhez.
+Szerintem ezt érdemes két lépcsőben csinálni, nem egy nagy átállással.
 
-Én nem egyszerre migrálnám át a teljes rendszert, hanem 4 jól izolálható lépésben.
+A mostani kód kb. 700 sor, és az applyFilter() már most is sok felelősséget visz. Ha egyszerre kidobjuk a role-alapú logikát, nehéz lesz visszakövetni, hogy mi romlott el.
 
-0. fázis - Stabilizálás (gyors workaround)
+Patch 1: ProductTopology helper bevezetése
+Cél
 
-Cél:
+Még ne töröljünk semmit.
 
-RAL 8016SRMATT
+Csak hozzunk létre egy új blokkot:
+
+QSet<QUuid> allowedMaterialIds;
+bool useProductFilter = false;
 
 
-ne okozzon hibát.
+amely a ProductTopology-ból épül fel.
 
-Most:
+Hely
 
-RAL 8016SRMATT
-    ↓
-RAL 8016SR
-    ↓
-NamedColor("RAL 8016SR")
-    ↓
-warning
+Az applyFilter()-ben.
 
+Közvetlenül ez UTÁN:
+
+QString subtypeCode = selectedSubtype();
+QUuid subtypeId;
+
+
+és még EZ ELŐTT:
+
+QVector<MaterialRole> roles;
+
+Új kód
+QSet<QUuid> topologyMaterialIds;
+bool useTopologyFilter = false;
+
+auto& topology =
+    MaterialTopologyRegistry::instance()
+        .product();
+
+Patch 2: Konkrét subtype kezelése
+Cél
+
+Kipróbálni, hogy ugyanazt adja-e vissza a ProductTopology.
+
+Az előző blokk után
+if (typeCode != "Mind"
+    && subtypeCode != "Mind")
+{
+    auto it =
+        topology.subtypeToMaterials.find(
+            subtypeId);
+
+    if (it != topology.subtypeToMaterials.end())
+    {
+        topologyMaterialIds = *it;
+        useTopologyFilter = true;
+    }
+}
+
+Debug dump
 
 Ideiglenesen:
 
-Surface;SRMATT;FS
+zInfo(
+    QString(
+        "ProductTopology materials: %1")
+        .arg(topologyMaterialIds.size()));
 
-
-vagy
-
-Surface;SRMATT;MT
-
-
-(alias)
-
-Önmagában nem szép, de azonnal megszünteti a hibákat.
-
-1. fázis - Surface fogalom szétbontása
-
-Most:
-
-enum class SurfaceType
-{
-    Unknown,
-
-    FS,
-    SM,
-    CS,
-
-    MT,
-    ST,
-    GL
-};
-
-
-Ez kever két fogalmat.
-
-Új:
-
-enum class SurfaceTexture
-{
-    Unknown,
-
-    Smooth,
-    FineStructure,
-    CoarseStructure
-};
-
-enum class SurfaceGloss
-{
-    Unknown,
-
-    Matt,
-    Satin,
-    Gloss
-};
-
-
-és:
-
-struct SurfaceSpecification
-{
-    SurfaceTexture texture =
-        SurfaceTexture::Unknown;
-
-    SurfaceGloss gloss =
-        SurfaceGloss::Unknown;
-};
-
-
-Ez a teljes migráció alapja.
-
-2. fázis - Parser átállítása
-
-Most:
-
-ParseResult
-{
-    NamedColor color;
-    SurfaceType surface;
-};
-
-
-Új:
-
-ParseResult
-{
-    NamedColor color;
-    SurfaceSpecification surface;
-};
-
-
-A parser logikája:
-
-RAL 8016SRMATT
-
-
-↓
-
-tokenek:
-
-SR
-MATT
-
-
-ha:
-
-SR
-
-
-akkor:
-
-texture = FineStructure;
-
-
-ha:
-
-MATT
-
-
-akkor:
-
-gloss = Matt;
-
-
-eredmény:
-
-{
-    color   = RAL 8016,
-    texture = FineStructure,
-    gloss   = Matt
-}
-
-3. fázis - Adatmodell migráció
-
-Ahol jelenleg:
-
-SurfaceType
-
-
-van.
-
-Keresés:
-
-SurfaceType
-surface()
-setSurface()
-surfaceCode()
-
-
-Átállítás:
-
-SurfaceSpecification
-
+Teszt
 
 Például:
 
-Régi:
-
-request.surface()
-
-
-Új:
-
-request.surface().texture
-request.surface().gloss
-
-4. fázis - Worksheet kompatibilitás
-
-Ez lesz a fontos.
-
-Most:
-
-RAL 8016SR ; MT
+CIP
+SIN
+MINIT
 
 
-mentődik.
+kiválasztásnál.
 
-Új formátum:
+Ez csak ellenőrzés.
 
-RAL 8016 ; FS ; MT
+Még nem használjuk a szűréshez.
 
+Patch 3: Párhuzamos audit
+Cél
 
-vagy:
+Összehasonlítani:
 
-RAL 8016 ; FineStructure ; Matt
+Mostani:
 
-
-Ehhez kell:
-
-WorkSheetSummary v2
-
-
-Betöltés:
-
-először:
-
-try V2
+allowedMaterialIds
 
 
-ha nem sikerül:
+vs
 
-fallback V1
+új:
 
-
-V1:
-
-RAL 8016SR
-MT
+topologyMaterialIds
 
 
-↓
+Ideiglenes log:
 
-új parser
-
-↓
-
-texture = FS
-gloss = MT
-
-
-íráskor már csak:
-
-RAL 8016
-FS
-MT
+if (useRoleFilter
+    && useTopologyFilter)
+{
+    zInfo(
+        QString(
+            "Role=%1 Topology=%2")
+            .arg(allowedMaterialIds.size())
+            .arg(topologyMaterialIds.size()));
+}
 
 
-mehet ki.
+Ez nagyon gyorsan megmutatja, milyen eltérés van.
 
-Amit NEM csinálnék
+Az audit log alapján szerintem rengeteg subtype-nál:
 
-Nem csinálnék:
-
-QVector<SurfaceProperty>
+Topology > Role
 
 
-vagy
+lesz.
 
-QSet<QString>
+Patch 4: Type = Mind kezelése
 
+Miután meggyőződtünk róla, hogy jó a ProductTopology.
 
-megoldást.
+A role-logika maradhat még.
 
-Mert a domain jelenlegi ismerete alapján pontosan két ortogonális dimenzió látszik:
+Viszont építsük ki:
 
-Texture
-Gloss
-
-A legkisebb kockázatú patch-sorrend
-Patch 1
-SurfaceSpecification
-SurfaceTexture
-SurfaceGloss
+Type = Mind
+Subtype = Mind
 
 
-bevezetése.
+esetet.
 
-Semmi használat még.
+Ilyenkor:
 
-Patch 2
+useTopologyFilter = false;
 
-Parser tudja:
 
-SRMATT
-→
-FS + MT
+tehát minden anyag.
 
-Patch 3
+Patch 5: Type + Mind subtype
 
-Request model átállítása.
+Jelenleg:
 
-Patch 4
+rolemap
+→ subtype role-ok
+→ storage group
 
-Worksheet V2.
 
-Patch 5
+útvonal.
 
-Legacy worksheet migráció.
+Ezt ProductTopology-val így lehet helyettesíteni:
 
-Őszintén: a logok alapján ez az első olyan refaktor a Surface-rendszerben, ami nem csak a mostani SRMATT hibát oldja meg, hanem domain szinten is helyreteszi a modellt. Jelenleg ugyanis az FS, SM, CS és az MT, ST, GL nem azonos kategóriába tartoznak, csak véletlenül ugyanabba az enumba kerültek. Ez klasszikus "enum szaga van, de valójában két független tengely" eset.
+for (const auto& st :
+     ProductSubtypeRegistry::instance()
+         .readAll())
+{
+    if (st.typeId != typeId)
+        continue;
+
+    auto it =
+        topology.subtypeToMaterials.find(
+            st.id);
+
+    if (it == topology.subtypeToMaterials.end())
+        continue;
+
+    topologyMaterialIds.unite(*it);
+}
+
+
+Ekkor:
+
+Típus = Napháló
+Altípus = Mind
+
+
+az összes naphálós subtype anyagait fogja mutatni.
+
+Patch 6: Átkötés a szűrésre
+
+Amikor már látod a logból, hogy helyes.
+
+Akkor cseréld:
+
+if (useRoleFilter)
+{
+    if (!allowedFamilies.contains(m.family))
+        continue;
+
+    if (!allowedMaterialIds.contains(m.id))
+        continue;
+}
+
+
+blokkokat erre:
+
+if (useTopologyFilter)
+{
+    if (!topologyMaterialIds.contains(m.id))
+        continue;
+}
+
+Patch 7: Role-logika törlése
+
+Csak a legvégén.
+
+Törölhető:
+
+QVector<MaterialRole> roles;
+bool useRoleFilter;
+
+QSet<MaterialFamily> allowedFamilies;
+QSet<QUuid> allowedMaterialIds;
+
+MaterialRoleRegistry
+
+storage().findById()
+
+MaterialFamily
+
+
+az egész rész.
+
+Amit különösen javaslok
+
+A log alapján a ProductTopology már egy kész, auditált index:
+
+subtypeToMaterials
+materialToSubtypes
+
+
+Ezért én az átállást nem a kereső ciklusoktól kezdeném, hanem először létrehoznék egy segédfüggvényt:
+
+MaterialSearchDialog.cpp
+
+QSet<QUuid>
+buildAllowedMaterialsFromTopology(
+    const QUuid& typeId,
+    const QUuid& subtypeId);
+
+
+és az összes ProductTopology-logikát ebbe tenném.
+
+Így az applyFilter() nem lesz még nagyobb monstrum, hanem inkább kisebb. Jelenleg ez a függvény már bőven olyan méretű, hogy megér egy külön refaktort is az átállás után.

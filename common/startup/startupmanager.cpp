@@ -38,14 +38,14 @@
 
 #include <settings/settingsmanager.h>
 
-#include <materialbundles/repository/bundle_repository.h>
+#include <material_bundles/repository/bundle_repository.h>
 
 #include <materials/repository/material_paintgroup_repository.h>
 #include <materials/repository/material_rolegroup_repository.h>
-#include <materials/repository/material_storagegrouprepository.h>
+#include <materials/repository/material_topology_repository.h>
 
 #include <materials/registry/material_paintgroup_registry.h>
-#include <materials/registry/material_storagegroupregistry.h>
+#include <materials/registry/material_topology_registry.h>
 
 #include <worksheetsummary/registry/worksheetsummary_registry.h>
 
@@ -123,14 +123,57 @@ StartupStatus StartupManager::runStartupSequence() {
         return roleStatus;
 
     // 🔥 Tárolási anyagcsoportok generálása gyártási csoportokból
-    auto map = MaterialStorageGroupRepository::buildStorageGroups();
+    auto map = MaterialTopologyRepository::buildStorageGroups();
     MaterialRoleRegistry::instance().updateStorageGroupIds(map);
 
-    if(_isDump){
+    if(_isDump_MaterialStorageGroupRegistry){
     // 🔍 Dump a tárolási csoportokra — ellenőrzéshez
-        MaterialStorageGroupRegistry::instance().debugDump();
+        MaterialTopologyRegistry::instance().storage().debugDump();
     }
 
+    MaterialTopologyRepository::buildProductTopology();
+
+    if (_isDump_ProductTopology)
+    {
+        MaterialTopologyRegistry::instance().product().debugDump();
+    }
+
+    if (_isDump_ProductTopology)
+    {
+        MaterialTopologyRegistry::instance()
+        .product()
+            .debugDump();
+    }
+
+    if (_isDump_MaterialToStorage)
+    {
+        MaterialTopologyRepository::
+            dumpMaterialStorageGroups();
+    }
+
+    if (_isDump_MaterialToProduct)
+    {
+        MaterialTopologyRepository::
+            dumpMaterialToProductIndex();
+    }
+
+    if (_isDump_ProductToMaterial)
+    {
+        MaterialTopologyRepository::
+            dumpProductToMaterialIndex();
+    }
+
+    if (_isDump_OrphanMaterials)
+    {
+        MaterialTopologyRepository::
+            dumpOrphanMaterials();
+    }
+
+    if (_isDump_OrphanStorageMaterials)
+    {
+        MaterialTopologyRepository::
+            dumpMaterialsWithoutStorageGroup();
+    }
     //MaterialRegistry::instance().resolveBundleIds();
 
     StartupStatus storageStatus = initStorageRegistry();
@@ -943,11 +986,11 @@ StartupStatus StartupManager::initAliasRegistry()
             "❌ Nem sikerült betölteni az alias törzset.");
     }
 
-    const auto& all =
-        AliasRegistry::instance()
-            .readAll();
+    AliasRegistry& ar = AliasRegistry::instance();
 
-    if (all.isEmpty())
+    //const auto& all = AliasRegistry::instance().readAll();
+
+    if (ar.isEmpty())
     {
         EventLogger::instance().zEvent(
             "❌ nincs adat az alias törzsben");
@@ -959,7 +1002,7 @@ StartupStatus StartupManager::initAliasRegistry()
     zInfo(
         QString(
             "✅ %1 alias betöltve")
-            .arg(all.size()));
+            .arg(ar.size()));
 
     if (_isDump4)
     {

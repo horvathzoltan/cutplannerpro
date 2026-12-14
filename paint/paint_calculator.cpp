@@ -1,6 +1,6 @@
 #include "paint_calculator.h"
 #include "common/color/colorsurfaceparser.h"
-#include "materialbundles/model/bundle_definition.h"
+#include "material_bundles/model/bundle_definition.h"
 #include "paint/paintingrequirement_helper.h"
 
 #include <model/registries/cuttingplanrequestregistry.h>
@@ -9,7 +9,7 @@
 #include <paint/registry/powder_consumption_registry.h>
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
-#include <materialbundles/registry/bundle_registry.h>
+#include <material_bundles/registry/bundle_registry.h>
 
 PaintPlan PaintCalculator::buildPlan()
 {
@@ -59,7 +59,7 @@ PaintPlan PaintCalculator::buildPlan()
             }
 
             NamedColor nc = req.requiredColor;
-            SurfaceType sf = req.surface;
+            SurfaceSpecification sf = req.surface;
 
             QString colorCode = nc.code();
             // NamedColor nc;
@@ -88,9 +88,11 @@ PaintPlan PaintCalculator::buildPlan()
             //     zInfo("Nincs felület megadva"); // ettől még lehet festeni!
             // }
 
-            QString groupCode = (sf != SurfaceType::Unknown)
-                ?colorCode +"_"+ SurfaceTypeUtils::toCode(sf):
-                colorCode;
+            QString groupCode =
+                SurfaceSpecificationUtils::isEmpty(sf)
+                    ? colorCode
+                    : colorCode + "_" +
+                          SurfaceSpecificationUtils::toCode(sf);
 
             auto& colorGroup = plan.byColor[groupCode];
             colorGroup.color = nc;

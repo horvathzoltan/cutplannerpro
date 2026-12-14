@@ -93,9 +93,9 @@ inline TableCellViewModel materialCell(const MaterialMaster& mat, const QString&
 // }
 
 inline TableCellViewModel requestColorCell(const NamedColor& requiredColor,
-                                           SurfaceType requiredSurface,
+                                           SurfaceSpecification requiredSurface,
                                            const NamedColor& matColor,
-                                           SurfaceType matSurface,
+                                           SurfaceSpecification matSurface,
                                            PaintingMode matPaintingMode)
 {
     auto decision =
@@ -114,7 +114,7 @@ inline TableCellViewModel requestColorCell(const NamedColor& requiredColor,
         colorText = QString("%1: %2")
         .arg(requiredColor.code())
             .arg(requiredColor.name());
-        if (requiredSurface != SurfaceType::Unknown)
+        if (!SurfaceSpecificationUtils::isEmpty(requiredSurface))
         {
             colorText += ": " + surfaceDisplay;
         }

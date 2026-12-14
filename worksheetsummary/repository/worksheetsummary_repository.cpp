@@ -248,9 +248,7 @@ std::optional<WorkSheetOrderInfo> WorkSheetSummaryRepository::buildWorkSheetOrde
         NamedColor(
             row.requiredColorCode);
 
-    info.requiredSurface =
-        SurfaceTypeUtils::fromCode(
-            row.requiredSurfaceCode);
+    info.requiredSurface =SurfaceSpecificationUtils::fromCode(row.requiredSurfaceCode);
 
     if (info.productTypeId.isNull())
     {
@@ -440,8 +438,8 @@ bool WorkSheetSummaryRepository::saveToFile(
     const WorkSheetSummaryRegistry& registry,
     const QString& filePath)
 {
-
-    zInfo("WorkSheetSummaryRepository::saveToFile begin");
+    if(verbose)
+        zInfo("WorkSheetSummaryRepository::saveToFile begin");
 
     QFile file(filePath);
 
@@ -484,7 +482,8 @@ bool WorkSheetSummaryRepository::saveToFile(
         out << RbCsvSerializer::SerializeData(builder.plan(),&ws);
     }
 
-    zInfo("WorkSheetSummaryRepository::saveToFile end");
+    if(verbose)
+        zInfo("WorkSheetSummaryRepository::saveToFile end");
 
     return true;
 }

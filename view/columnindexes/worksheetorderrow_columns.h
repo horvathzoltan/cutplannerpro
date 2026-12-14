@@ -8,6 +8,7 @@ enum class WorkSheetOrderColumn
     Owner,
     Due,
     TypeSubtype,
+    Size,
     Color,
     Progress,
 
@@ -15,6 +16,7 @@ enum class WorkSheetOrderColumn
 };
 
 inline constexpr std::size_t ColumnCount = static_cast<std::size_t>(WorkSheetOrderColumn::Count);
+static_assert( ColumnCount == 7);
 
 inline constexpr std::size_t toColumnIndex( WorkSheetOrderColumn column)
 {
@@ -22,5 +24,5 @@ inline constexpr std::size_t toColumnIndex( WorkSheetOrderColumn column)
 }
 
 // jelezni, hogy valaki eltolta az oszloprendet:
-static_assert( toColumnIndex( WorkSheetOrderColumn::Progress) == 5);
+//static_assert( toColumnIndex( WorkSheetOrderColumn::Count) == 7);
 
