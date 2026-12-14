@@ -1,0 +1,9 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1071";"MolKomfort, Eger";710;750;720;;10;0;10;"";MT-T;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+"1071";"MolKomfort, Eger";710;750;715;;10;0;10;"";TE-H-18;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+"1071";"MolKomfort, Eger";710;750;703;;10;0;10;"";MT-Z+P;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+#"1071";"MolKomfort, Eger";710;750;750;;10;0;10;"";MT-L2;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+"1072";"MolKomfort, Eger";610;1450;620;;1;0;0;"";MT-T;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+"1072";"MolKomfort, Eger";610;1450;615;;1;0;0;"";TE-H-18;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+"1072";"MolKomfort, Eger";610;1450;603;;1;0;0;"";MT-Z+P;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN
+#"1072";"MolKomfort, Eger";610;1450;1450;;1;0;0;"";MT-L2;Width;false;2026.12.16;SR;MINIT;;SM;Uveg;UNKNOWN

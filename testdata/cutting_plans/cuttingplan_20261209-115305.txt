@@ -1,0 +1,5 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"2925";"Kiss Árnyékolás, Pécs";907;1310;917;;1;1;0;"";MT-T;Width;false;2026.12.11;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2925";"Kiss Árnyékolás, Pécs";907;1310;912;;1;1;0;"";TE-H-18;Width;false;2026.12.11;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2925";"Kiss Árnyékolás, Pécs";907;1310;902;;1;1;0;"";MT-Z;Width;false;2026.12.11;ROL;TSIN;;SM;Uveg;UNKNOWN
+"2925";"Kiss Árnyékolás, Pécs";907;1310;1310;;1;1;0;"";MT-L2;Width;false;2026.12.11;ROL;TSIN;;SM;Uveg;UNKNOWN

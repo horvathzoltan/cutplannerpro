@@ -1,0 +1,97 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1041";"Jancsó István";510;2050;504;;1;1;0;"";SR-T;Width;false;2026.12.15;SR;T;;SM;Gyartasi;UNKNOWN
+"1041";"Jancsó István";510;2050;487;;1;1;0;"";TE-H-32;Width;false;2026.12.15;SR;T;;SM;Gyartasi;UNKNOWN
+"1041";"Jancsó István";510;2050;490;;1;1;0;"";SR-Z;Width;false;2026.12.15;SR;T;;SM;Gyartasi;UNKNOWN
+"1041";"Jancsó István";510;2050;490;;1;1;0;"";SR-P-3000;Width;false;2026.12.15;SR;T;;SM;Gyartasi;UNKNOWN
+"1044";"Kovács Mihály";1580;2800;1574;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1044";"Kovács Mihály";1580;2800;1557;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1044";"Kovács Mihály";1580;2800;1560;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1044";"Kovács Mihály";1580;2800;1560;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1045";"Kovács Mihály";1550;2800;1544;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1045";"Kovács Mihály";1550;2800;1527;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1045";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1045";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1046";"Kovács Mihály";1580;2800;1574;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1046";"Kovács Mihály";1580;2800;1557;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1046";"Kovács Mihály";1580;2800;1560;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1046";"Kovács Mihály";1580;2800;1560;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1047";"Kovács Mihály";1550;2800;1544;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1047";"Kovács Mihály";1550;2800;1527;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1047";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1047";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1048";"Kovács Mihály";1260;2800;1254;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1048";"Kovács Mihály";1260;2800;1237;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1048";"Kovács Mihály";1260;2800;1240;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1048";"Kovács Mihály";1260;2800;1240;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1049";"Kovács Mihály";1260;2800;1254;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1049";"Kovács Mihály";1260;2800;1237;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1049";"Kovács Mihály";1260;2800;1240;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1049";"Kovács Mihály";1260;2800;1240;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1050";"Kovács Mihály";1550;2800;1544;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1050";"Kovács Mihály";1550;2800;1527;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1050";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1050";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1051";"Kovács Mihály";1550;2800;1544;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1051";"Kovács Mihály";1550;2800;1527;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1051";"Kovács Mihály";1550;2800;1530;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1051";"Kovács Mihály";1550;2800;1530;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1052";"Kovács Mihály";1550;2800;1544;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1052";"Kovács Mihály";1550;2800;1527;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1052";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1052";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1053";"Kovács Mihály";1580;2800;1574;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1053";"Kovács Mihály";1580;2800;1557;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1053";"Kovács Mihály";1580;2800;1560;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1053";"Kovács Mihály";1580;2800;1560;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1054";"Kovács Mihály";1260;2800;1254;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1054";"Kovács Mihály";1260;2800;1237;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1054";"Kovács Mihály";1260;2800;1240;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1054";"Kovács Mihály";1260;2800;1240;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1055";"Kovács Mihály";1260;2800;1254;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1055";"Kovács Mihály";1260;2800;1237;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1055";"Kovács Mihály";1260;2800;1240;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1055";"Kovács Mihály";1260;2800;1240;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1056";"Kovács Mihály";1550;2800;1544;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1056";"Kovács Mihály";1550;2800;1527;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1056";"Kovács Mihály";1550;2800;1530;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1056";"Kovács Mihály";1550;2800;1530;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1057";"Kovács Mihály";1580;2800;1574;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1057";"Kovács Mihály";1580;2800;1557;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1057";"Kovács Mihály";1580;2800;1560;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1057";"Kovács Mihály";1580;2800;1560;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1058";"Kovács Mihály";1550;2800;1544;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1058";"Kovács Mihály";1550;2800;1527;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1058";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1058";"Kovács Mihály";1550;2800;1530;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1059";"Kovács Mihály";1550;2800;1544;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1059";"Kovács Mihály";1550;2800;1527;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1059";"Kovács Mihály";1550;2800;1530;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1059";"Kovács Mihály";1550;2800;1530;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1060";"Kovács Mihály";1260;2800;1254;;1;0;1;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1060";"Kovács Mihály";1260;2800;1237;;1;0;1;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1060";"Kovács Mihály";1260;2800;1240;;1;0;1;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1060";"Kovács Mihály";1260;2800;1240;;1;0;1;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1061";"Kovács Mihály";1260;2800;1254;;1;1;0;"";SR-T;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1061";"Kovács Mihály";1260;2800;1237;;1;1;0;"";TE-H-32;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1061";"Kovács Mihály";1260;2800;1240;;1;1;0;"";SR-Z;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1061";"Kovács Mihály";1260;2800;1240;;1;1;0;"";SR-P-3000;Width;false;2026.12.18;SR;T;;SM;Gyartasi;UNKNOWN
+"1064";"LauraPlast";855;2030;839;;2;0;2;"";SR-FSN;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1064";"LauraPlast";855;2030;822;;2;0;2;"";TE-H-32;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1064";"LauraPlast";855;2030;825;;2;0;2;"";SR-Z;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1064";"LauraPlast";855;2030;825;;2;0;2;"";SR-P-3000;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1065";"LauraPlast";1185;2020;1169;;1;1;0;"";SR-FSN;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1065";"LauraPlast";1185;2020;1152;;1;1;0;"";TE-H-32;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1065";"LauraPlast";1185;2020;1155;;1;1;0;"";SR-Z;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1065";"LauraPlast";1185;2020;1155;;1;1;0;"";SR-P-3000;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1066";"LauraPlast";1060;1940;1044;;1;1;0;"";SR-FSN;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1066";"LauraPlast";1060;1940;1027;;1;1;0;"";TE-H-32;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1066";"LauraPlast";1060;1940;1030;;1;1;0;"";SR-Z;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1066";"LauraPlast";1060;1940;1030;;1;1;0;"";SR-P-3000;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1067";"LauraPlast";710;1970;694;;1;1;0;"";SR-FSN;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1067";"LauraPlast";710;1970;677;;1;1;0;"";TE-H-32;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1067";"LauraPlast";710;1970;680;;1;1;0;"";SR-Z;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1067";"LauraPlast";710;1970;680;;1;1;0;"";SR-P-3000;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1068";"LauraPlast";750;1970;734;;4;4;0;"";SR-FSN;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1068";"LauraPlast";750;1970;717;;4;4;0;"";TE-H-32;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1068";"LauraPlast";750;1970;720;;4;4;0;"";SR-Z;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN
+"1068";"LauraPlast";750;1970;720;;4;4;0;"";SR-P-3000;Width;false;2026.12.21;SR;TN;;SM;Gyartasi;UNKNOWN

@@ -1,0 +1,7 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"647";"Nyírfa, Nyh";1115;2370;1085;;1;0;1;"RAL 9005";NP-T;Width;false;2026.12.23;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"647";"Nyírfa, Nyh";1115;2370;1110;;1;0;1;"RAL 9005";NP-TF;Width;false;2026.12.23;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"647";"Nyírfa, Nyh";1115;2370;992;;1;0;1;"RAL 9005";NP-CZ-7016;Width;false;2026.12.23;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"647";"Nyírfa, Nyh";1115;2370;2267;;1;0;1;"RAL 9005";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.23;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"647";"Nyírfa, Nyh";1115;2370;1005;;1;0;1;"RAL 9005";NP-ROLL70-7000;Width;false;2026.12.23;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"647";"Nyírfa, Nyh";1115;2370;940;;1;0;1;"RAL 9005";NP-BAR20-6000;Width;false;2026.12.23;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN

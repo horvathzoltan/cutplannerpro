@@ -1,0 +1,5 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"1075";"MolKomfort, Eger";700;1200;684;;1;0;1;"";SR-FSN;Width;false;2026.12.16;SR;TN;;SM;Gyartasi;UNKNOWN
+"1075";"MolKomfort, Eger";700;1200;667;;1;0;1;"";TE-H-32;Width;false;2026.12.16;SR;TN;;SM;Gyartasi;UNKNOWN
+"1075";"MolKomfort, Eger";700;1200;670;;1;0;1;"";SR-Z;Width;false;2026.12.16;SR;TN;;SM;Gyartasi;UNKNOWN
+"1075";"MolKomfort, Eger";700;1200;670;;1;0;1;"";SR-P-3000;Width;false;2026.12.16;SR;TN;;SM;Gyartasi;UNKNOWN
