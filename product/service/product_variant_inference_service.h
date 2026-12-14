@@ -4,6 +4,24 @@
 #include <QVector>
 #include <QString>
 
+enum class ProductVariantResolution
+{
+    NoMatch,
+    TypeOnly,
+    Exact,
+    Ambiguous
+};
+
+struct ProductVariantCandidate
+{
+    QUuid productTypeId;
+    QUuid productSubtypeId;
+
+    int score = 0;
+
+    int matchedMaterialCount = 0;
+};
+
 struct ProductVariantInferenceResult
 {
     QUuid productTypeId;
@@ -17,6 +35,9 @@ struct ProductVariantInferenceResult
     bool subtypeResolved = false;
 
     QString explanation;
+
+    ProductVariantResolution resolution = ProductVariantResolution::NoMatch;
+    QVector<ProductVariantCandidate> candidates;
 };
 
 class ProductVariantInferenceService

@@ -2,6 +2,7 @@
 
 #include "calculation/sizecalcmode.h"
 #include "common/surface/surfacetype.h"
+#include "product/service/product_variant_inference_service.h"
 #include "product/utils/subtype_utils.h"
 #include "worksheetmaterialinfo.h"
 #include <QDate>
@@ -40,6 +41,10 @@ struct WorkSheetOrderInfo
     QVector<WorkSheetMaterialInfo> materials;
 
     QMap<QString, QString> attributes;
+
+    ProductVariantResolution
+        inferredResolution =
+        ProductVariantResolution::NoMatch;
 
     bool requiresAttention() const
     {

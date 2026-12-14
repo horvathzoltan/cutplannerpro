@@ -1,248 +1,370 @@
-Szerintem ezt érdemes két lépcsőben csinálni, nem egy nagy átállással.
+Szerintem most már elég jól látszik a teljes út. Nem csak egy BOM oszlopot készítünk, hanem kialakul egy új szolgáltatás, amit később több helyről is használni tudunk.
 
-A mostani kód kb. 700 sor, és az applyFilter() már most is sok felelősséget visz. Ha egyszerre kidobjuk a role-alapú logikát, nehéz lesz visszakövetni, hogy mi romlott el.
+Én holnap így mennék végig rajta.
 
-Patch 1: ProductTopology helper bevezetése
-Cél
+CÉL
 
-Még ne töröljünk semmit.
+A végén legyen:
 
-Csak hozzunk létre egy új blokkot:
-
-QSet<QUuid> allowedMaterialIds;
-bool useProductFilter = false;
+✅ NP / Sínes        🟢
+⚠️ NP               🟡
+❌ Ismeretlen       🔵
 
 
-amely a ProductTopology-ból épül fel.
+ahol:
 
-Hely
-
-Az applyFilter()-ben.
-
-Közvetlenül ez UTÁN:
-
-QString subtypeCode = selectedSubtype();
-QUuid subtypeId;
+bal oldal:
+ProductVariantInference
 
 
-és még EZ ELŐTT:
+és
 
-QVector<MaterialRole> roles;
+jobb oldal:
+BOM Coverage
 
-Új kód
-QSet<QUuid> topologyMaterialIds;
-bool useTopologyFilter = false;
 
-auto& topology =
-    MaterialTopologyRegistry::instance()
-        .product();
+független fogalmak.
 
-Patch 2: Konkrét subtype kezelése
-Cél
+PATCH 1
+Új ProductBomCoverageService
+Új fájl
+product/service/product_bom_coverage_service.h
 
-Kipróbálni, hogy ugyanazt adja-e vissza a ProductTopology.
+Új fájl
+product/service/product_bom_coverage_service.cpp
 
-Az előző blokk után
-if (typeCode != "Mind"
-    && subtypeCode != "Mind")
+.pro
+
+SOURCES:
+
+product/service/product_bom_coverage_service.cpp
+
+
+HEADERS:
+
+product/service/product_bom_coverage_service.h
+
+PATCH 2
+Coverage modell
+product_bom_coverage_service.h
+#pragma once
+
+#include <QStringList>
+#include <QUuid>
+#include <QVector>
+
+enum class ProductBomCoverageState
 {
-    auto it =
-        topology.subtypeToMaterials.find(
-            subtypeId);
+    Unknown,
+    Full,
+    Partial,
+    MaterialList
+};
 
-    if (it != topology.subtypeToMaterials.end())
+struct ProductBomCoverageResult
+{
+    ProductBomCoverageState state =
+        ProductBomCoverageState::Unknown;
+
+    QStringList presentFamilies;
+
+    QStringList missingFamilies;
+};
+
+class ProductBomCoverageService
+{
+public:
+
+    static ProductBomCoverageResult analyze(
+        QUuid productTypeId,
+        QUuid productSubtypeId,
+        const QVector<QUuid>& materialIds);
+};
+
+PATCH 3
+Első implementáció
+product_bom_coverage_service.cpp
+
+MVP verzió.
+
+ha nincs subtype
+if (productSubtypeId.isNull())
+{
+    result.state =
+        ProductBomCoverageState::MaterialList;
+
+    ...
+}
+
+ha van subtype
+auto bom =
+    MaterialRegistry::instance()
+        .generateBom(
+            productTypeId,
+            productSubtypeId);
+
+
+pontosan ugyanúgy mint:
+
+AddInputDialog::refreshBom()
+
+PATCH 4
+Family alapú összehasonlítás
+
+Nem material-id.
+
+Nem barcode.
+
+Expected:
+
+QSet<QString> expectedFamilies;
+
+
+Present:
+
+QSet<QString> presentFamilies;
+
+
+Forrás:
+
+MaterialFamilyUtils::toString(...)
+
+
+Innen:
+
+Full
+
+
+ha:
+
+missingFamilies.empty()
+
+Partial
+
+
+ha:
+
+van hiányzó family
+
+MaterialList
+
+
+ha:
+
+subtype nincs
+
+PATCH 5
+WorkSheetOrderInfo bővítés
+worksheetorderinfo.h
+
+include:
+
+#include "product/service/product_bom_coverage_service.h"
+
+
+mező:
+
+ProductBomCoverageResult
+    coverage;
+
+PATCH 6
+WorksheetSummaryBuilder
+buildOrderInfos()
+
+Közvetlenül az infer után.
+
+Most:
+
+auto inferred =
+    ProductVariantInferenceService::infer(
+        materialIds);
+
+
+utána:
+
+order.coverage =
+    ProductBomCoverageService::analyze(
+        inferred.productTypeId,
+        inferred.productSubtypeId,
+        materialIds);
+
+
+Később finomítható.
+
+Első körben jó.
+
+PATCH 7
+Új BOM oszlop
+worksheetorderrow_columns.h
+
+Beilleszteni:
+
+BomCoverage
+
+
+például:
+
+Ref
+Owner
+Due
+TypeSubtype
+BomCoverage
+Size
+Color
+Progress
+
+PATCH 8
+Detail Widget oszlopszélesség
+worksheetsummarydetailwidget.cpp
+
+Ide:
+
+grid->setColumnMinimumWidth(
+    toColumnIndex(
+        WorkSheetOrderColumn::BomCoverage),
+    40);
+
+PATCH 9
+BomCoverage ikon helper
+worksheetorderrowwidget.cpp
+
+namespace részbe:
+
+QString coverageIcon(
+    ProductBomCoverageState state)
+{
+    switch (state)
     {
-        topologyMaterialIds = *it;
-        useTopologyFilter = true;
+    case ProductBomCoverageState::Full:
+        return "🟢";
+
+    case ProductBomCoverageState::Partial:
+        return "🟡";
+
+    case ProductBomCoverageState::MaterialList:
+        return "🔵";
+
+    default:
+        return "⚪";
     }
 }
 
-Debug dump
+PATCH 10
+Coverage tooltip helper
 
-Ideiglenesen:
+Ugyanoda.
 
-zInfo(
-    QString(
-        "ProductTopology materials: %1")
-        .arg(topologyMaterialIds.size()));
+QString coverageTooltip(
+    const ProductBomCoverageResult& coverage)
 
-Teszt
+Full
+Teljes BOM
 
-Például:
+Partial
+Meglévő:
+...
+Hiányzó:
+...
 
-CIP
-SIN
-MINIT
+MaterialList
+Anyaglista
 
+family lista
 
-kiválasztásnál.
+PATCH 11
+BOM label kirajzolása
+worksheetorderrowwidget.cpp
 
-Ez csak ellenőrzés.
+Új:
 
-Még nem használjuk a szűréshez.
+QLabel* lblCoverage
 
-Patch 3: Párhuzamos audit
-Cél
 
-Összehasonlítani:
+szöveg:
 
-Mostani:
+coverageIcon(
+    order.coverage.state);
 
-allowedMaterialIds
 
+tooltip:
 
-vs
+coverageTooltip(
+    order.coverage);
 
-új:
 
-topologyMaterialIds
+beszúrni:
 
+grid->addWidget(
+    lblCoverage,
+    row,
+    toColumnIndex(
+        WorkSheetOrderColumn::BomCoverage));
 
-Ideiglenes log:
+PATCH 12
+UI finomítás
 
-if (useRoleFilter
-    && useTopologyFilter)
-{
-    zInfo(
-        QString(
-            "Role=%1 Topology=%2")
-            .arg(allowedMaterialIds.size())
-            .arg(topologyMaterialIds.size()));
-}
+Amit én MÁSODIK körben tennék csak meg.
 
+A coverage tooltipben ne csak family legyen.
 
-Ez nagyon gyorsan megmutatja, milyen eltérés van.
+Hanem:
 
-Az audit log alapján szerintem rengeteg subtype-nál:
+✓ Tok
 
-Topology > Role
+✓ Láb
 
+✗ Ellensúly
 
-lesz.
+PATCH 13
+AddInputDialog refaktor előkészítés
 
-Patch 4: Type = Mind kezelése
+Ez már a második nap.
 
-Miután meggyőződtünk róla, hogy jó a ProductTopology.
+A coverage service-ben kialakul:
 
-A role-logika maradhat még.
+generateExpectedFamilies(...)
 
-Viszont építsük ki:
 
-Type = Mind
-Subtype = Mind
+ezt át lehet majd vezetni:
 
+refreshBom()
 
-esetet.
 
-Ilyenkor:
+alá.
 
-useTopologyFilter = false;
+A hosszú távú cél:
 
+ProductBomCoverageService
 
-tehát minden anyag.
 
-Patch 5: Type + Mind subtype
+legyen az egyetlen hely, amely tudja:
 
-Jelenleg:
+Mi a BOM?
 
-rolemap
-→ subtype role-ok
-→ storage group
+Mi hiányzik?
 
+Mi van meg?
 
-útvonal.
 
-Ezt ProductTopology-val így lehet helyettesíteni:
+és:
 
-for (const auto& st :
-     ProductSubtypeRegistry::instance()
-         .readAll())
-{
-    if (st.typeId != typeId)
-        continue;
+Worksheet
+AddInputDialog
+Audit
 
-    auto it =
-        topology.subtypeToMaterials.find(
-            st.id);
 
-    if (it == topology.subtypeToMaterials.end())
-        continue;
+mind ugyanazt használja.
 
-    topologyMaterialIds.unite(*it);
-}
+Ha holnap csináljuk, én a sorrendet szigorúan így venném:
 
+1  Service + model
+2  Family alapú analízis
+3  WorkSheetOrderInfo
+4  Builder
+5  Új oszlop
+6  Ikon
+7  Tooltip
+8  AddInputDialog refaktor később
 
-Ekkor:
 
-Típus = Napháló
-Altípus = Mind
-
-
-az összes naphálós subtype anyagait fogja mutatni.
-
-Patch 6: Átkötés a szűrésre
-
-Amikor már látod a logból, hogy helyes.
-
-Akkor cseréld:
-
-if (useRoleFilter)
-{
-    if (!allowedFamilies.contains(m.family))
-        continue;
-
-    if (!allowedMaterialIds.contains(m.id))
-        continue;
-}
-
-
-blokkokat erre:
-
-if (useTopologyFilter)
-{
-    if (!topologyMaterialIds.contains(m.id))
-        continue;
-}
-
-Patch 7: Role-logika törlése
-
-Csak a legvégén.
-
-Törölhető:
-
-QVector<MaterialRole> roles;
-bool useRoleFilter;
-
-QSet<MaterialFamily> allowedFamilies;
-QSet<QUuid> allowedMaterialIds;
-
-MaterialRoleRegistry
-
-storage().findById()
-
-MaterialFamily
-
-
-az egész rész.
-
-Amit különösen javaslok
-
-A log alapján a ProductTopology már egy kész, auditált index:
-
-subtypeToMaterials
-materialToSubtypes
-
-
-Ezért én az átállást nem a kereső ciklusoktól kezdeném, hanem először létrehoznék egy segédfüggvényt:
-
-MaterialSearchDialog.cpp
-
-QSet<QUuid>
-buildAllowedMaterialsFromTopology(
-    const QUuid& typeId,
-    const QUuid& subtypeId);
-
-
-és az összes ProductTopology-logikát ebbe tenném.
-
-Így az applyFilter() nem lesz még nagyobb monstrum, hanem inkább kisebb. Jelenleg ez a függvény már bőven olyan méretű, hogy megér egy külön refaktort is az átállás után.
+Így minden patch után fordítható marad a projekt. 🚀

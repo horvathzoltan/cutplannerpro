@@ -43,7 +43,9 @@ static void accumulateScores(
 {
     const auto& topology = MaterialTopologyRegistry::instance().product();
 
-    for (const auto& materialId : materialIds)
+    QSet<QUuid> uniqueMaterials(materialIds.begin(),materialIds.end());
+
+    for (const auto& materialId : uniqueMaterials)
     {
         auto it =
             topology.materialToSubtypes.find(
@@ -124,8 +126,34 @@ ProductVariantInferenceService::infer(
         }
     }
 
+    for (const auto& c : bestCandidates)
+    {
+        const int matchCount =
+            scores.value(c);
+
+        ProductVariantCandidate candidate;
+
+        candidate.productTypeId =
+            c.productTypeId;
+
+        candidate.productSubtypeId =
+            c.productSubtypeId;
+
+        candidate.score =
+            matchCount;
+
+        candidate.matchedMaterialCount =
+            matchCount;
+
+        result.candidates.push_back(
+            candidate);
+    }
+
     if (bestCandidates.isEmpty())
     {
+        result.resolution =
+            ProductVariantResolution::NoMatch;
+
         return result;
     }
 
@@ -139,11 +167,21 @@ ProductVariantInferenceService::infer(
 
     if (typeIds.size() > 1)
     {
+        result.success = true;
+        result.score = bestScore;
+
+        result.resolution =
+            ProductVariantResolution::Ambiguous;
+
         return result;
     }
 
+    Q_ASSERT(!typeIds.isEmpty());
+
+
     result.productTypeId =
         *typeIds.begin();
+
 
     result.typeResolved = true;
 
@@ -160,6 +198,9 @@ ProductVariantInferenceService::infer(
 
         result.score =
             bestScore;
+
+        result.resolution =
+            ProductVariantResolution::Exact;
     }
     else
     {
@@ -167,7 +208,11 @@ ProductVariantInferenceService::infer(
 
         result.subtypeResolved = false;
 
-        result.score = bestScore;
+        result.score =
+            bestScore;
+
+        result.resolution =
+            ProductVariantResolution::TypeOnly;
     }
     return result;
 }

@@ -110,52 +110,87 @@ WorkSheetSummaryBuilder::buildOrderInfos(
         auto inferred =
             ProductVariantInferenceService::infer(materialIds);
 
-        if (inferred.success)
+        order.inferredResolution =
+            inferred.resolution;
+
+        switch (inferred.resolution)
         {
+        case ProductVariantResolution::NoMatch:
+
+            zInfo(
+                QString(
+                    "Worksheet inference failed: externalReference: '%1'")
+                    .arg(order.externalReference));
+            break;
+
+        case ProductVariantResolution::Exact:
+
             order.productTypeId =
                 inferred.productTypeId;
 
             order.productSubtypeId =
                 inferred.productSubtypeId;
 
-            auto* type =
-                ProductTypeRegistry::instance()
-                    .findById(
-                        inferred.productTypeId);
+            if (verbose)
+            {
+                auto* type =
+                    ProductTypeRegistry::instance()
+                        .findById(
+                            inferred.productTypeId);
 
-            auto* subtype =
-                ProductSubtypeRegistry::instance()
-                    .findById(
-                        inferred.productSubtypeId);
+                auto* subtype =
+                    ProductSubtypeRegistry::instance()
+                        .findById(
+                            inferred.productSubtypeId);
 
-            QString typeName =
-                type
-                    ? type->name
-                    : "???";
-
-            QString subtypeName =
-                subtype
-                    ? subtype->name
-                    : "???";
-
-            if(verbose){
                 zInfo(
                     QString(
-                    "Worksheet inferred: externalReference: '%1' -> %2/%3 score=%4")
-                    .arg(order.externalReference)
-                    .arg(typeName)
-                    .arg(subtypeName)
-                    .arg(inferred.score));
+                        "Worksheet inferred EXACT: '%1' -> %2/%3 score=%4")
+                        .arg(order.externalReference)
+                        .arg(type ? type->name : "???")
+                        .arg(subtype ? subtype->name : "???")
+                        .arg(inferred.score));
             }
+            break;
 
-        }
+        case ProductVariantResolution::TypeOnly:
 
-        else
-        {
+            order.productTypeId =
+                inferred.productTypeId;
+
+            if (verbose)
+            {
+                auto* type =
+                    ProductTypeRegistry::instance()
+                        .findById(
+                            inferred.productTypeId);
+
+                zInfo(
+                    QString(
+                        "Worksheet inferred TYPE ONLY: '%1' -> %2 score=%3")
+                        .arg(order.externalReference)
+                        .arg(type ? type->name : "???")
+                        .arg(inferred.score));
+            }
+            break;
+
+        case ProductVariantResolution::Ambiguous:
+
             zInfo(
                 QString(
-                    "Worksheet inference failed: externalReference: '%1'")
-                    .arg(order.externalReference));
+                    "Worksheet inference ambiguous: '%1' score=%2")
+                    .arg(order.externalReference)
+                    .arg(inferred.score));
+
+            for (const auto& c : inferred.candidates)
+            {
+                zInfo(
+                    SubtypeUtils::toProductVariantDisplayText(
+                        c.productTypeId,
+                        c.productSubtypeId,
+                        {}));
+            }
+            break;
         }
 
 

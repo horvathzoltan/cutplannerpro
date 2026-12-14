@@ -3,11 +3,8 @@
 
 #include "worksheetorderrowwidget.h"
 
-
-#include "common/color/namedcolor.h"
 #include "common/emojihelper.h"
 #include "materials/view/material_cell_generator.h"
-#include "product/utils/subtype_utils.h"
 #include "view/columnindexes/worksheetorderrow_columns.h"
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
@@ -39,6 +36,53 @@ QLabel* createLabel(
     return lbl;
 }
 
+QString inferencePrefix(
+    ProductVariantResolution resolution)
+{
+    switch (resolution)
+    {
+    case ProductVariantResolution::Exact:
+        return "✅ ";
+
+    case ProductVariantResolution::TypeOnly:
+        return "⚠️ ";
+
+    case ProductVariantResolution::Ambiguous:
+        return "⚠️ ";
+
+    case ProductVariantResolution::NoMatch:
+        return "❌ ";
+    }
+
+    return "";
+}
+
+QString inferenceTooltip(
+    ProductVariantResolution resolution)
+{
+    switch (resolution)
+    {
+    case ProductVariantResolution::Exact:
+        return
+            "A termék pontosan meghatározható.";
+
+    case ProductVariantResolution::TypeOnly:
+        return
+            "A típus meghatározható, "
+            "az altípus nem.";
+
+    case ProductVariantResolution::Ambiguous:
+        return
+            "Több lehetséges termékváltozat.";
+
+    case ProductVariantResolution::NoMatch:
+        return
+            "Az anyaglista alapján nem "
+            "azonosítható a termék.";
+    }
+
+    return {};
+}
 }
 
 OrderRowUi WorkSheetOrderRowWidget::insertRow(
@@ -65,7 +109,9 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     //     subtype
     //         ? subtype->name
     //         : QString();
-    QString typeTxt = order.toProductVariantDisplayText();
+    QString typeTxt = inferencePrefix(order.inferredResolution)
+                      +
+                      order.toProductVariantDisplayText();
 
 
     QString sizeTxt = order.toSizeCalcModeString();
@@ -133,19 +179,31 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     }
 
     QString typeTooltipTxt = "";
-    if(!order.materials.isEmpty()){
-        for(auto&a:order.materials){
-            if(!typeTooltipTxt.isEmpty())
-                typeTooltipTxt += "\n";
-            const MaterialMaster* mat = MaterialRegistry::instance().findById(a.materialId);
-            QString matName = mat? mat->toDisplay() : "Ismeretlen anyag";
-            QString familyName = mat? MaterialFamilyUtils::toString(mat->family) : "Ismeretlen család";
-            typeTooltipTxt += QString("%3: %1: %2 mm").arg(matName).arg(a.cutLengthMm).arg(familyName);
-        }
-    } else{
-        typeTooltipTxt = "Üres anyaglista";
+    // if(!order.materials.isEmpty()){
+    //     for(auto&a:order.materials){
+    //         if(!typeTooltipTxt.isEmpty())
+    //             typeTooltipTxt += "\n";
+    //         const MaterialMaster* mat = MaterialRegistry::instance().findById(a.materialId);
+    //         QString matName = mat? mat->toDisplay() : "Ismeretlen anyag";
+    //         QString familyName = mat? MaterialFamilyUtils::toString(mat->family) : "Ismeretlen család";
+    //         typeTooltipTxt += QString("%3: %1: %2 mm").arg(matName).arg(a.cutLengthMm).arg(familyName);
+    //     }
+    // } else{
+    //     typeTooltipTxt = "Üres anyaglista";
+    // }
+    // lblType->setToolTip(typeTooltipTxt);
+
+    QString tooltip =
+        inferenceTooltip(
+            order.inferredResolution);
+
+    if (!typeTooltipTxt.isEmpty())
+    {
+        tooltip += "\n\n";
+        tooltip += typeTooltipTxt;
     }
-    lblType->setToolTip(typeTooltipTxt);
+
+    lblType->setToolTip(tooltip);
 
     grid->addWidget(lblRef, row, toColumnIndex(WorkSheetOrderColumn::Ref));
     grid->addWidget(lblOwner, row, toColumnIndex(WorkSheetOrderColumn::Owner));
