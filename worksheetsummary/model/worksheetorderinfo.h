@@ -3,6 +3,7 @@
 #include "calculation/sizecalcmode.h"
 #include "common/surface/surfacetype.h"
 #include "product/service/product_variant_inference_service.h"
+#include "product/service/product_bom_coverage_service.h"
 #include "product/utils/subtype_utils.h"
 #include "worksheetmaterialinfo.h"
 #include <QDate>
@@ -45,6 +46,8 @@ struct WorkSheetOrderInfo
     ProductVariantResolution
         inferredResolution =
         ProductVariantResolution::NoMatch;
+
+    ProductBomCoverageResult coverage;
 
     bool requiresAttention() const
     {

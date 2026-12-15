@@ -8,6 +8,7 @@
 #include <model/repositories/cuttingrequestrepository.h>
 
 #include <product/service/product_variant_inference_service.h>
+#include <product/service/product_bom_coverage_service.h>
 
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
@@ -112,6 +113,12 @@ WorkSheetSummaryBuilder::buildOrderInfos(
 
         order.inferredResolution =
             inferred.resolution;
+
+        order.coverage =
+            ProductBomCoverageService::analyze(
+                inferred.productTypeId,
+                inferred.productSubtypeId,
+                materialIds);
 
         switch (inferred.resolution)
         {
