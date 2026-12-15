@@ -1,0 +1,4 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"10020";"RolettaMűhely";3820;2381;3790;;1;0;1;"";NP-T;Width;false;2026.12.16;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"10020";"RolettaMűhely";3820;2381;3697;;1;0;1;"";NP-CZ-7016;Width;false;2026.12.16;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"10020";"RolettaMűhely";3820;2381;2278;;1;0;1;"";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.16;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
