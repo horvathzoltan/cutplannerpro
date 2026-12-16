@@ -1,370 +1,337 @@
-Szerintem most már elég jól látszik a teljes út. Nem csak egy BOM oszlopot készítünk, hanem kialakul egy új szolgáltatás, amit később több helyről is használni tudunk.
+Szuper. Most már szerintem megvan annyi kontextus, hogy ne "mikropatchekben", hanem egy valódi migrációs tervben gondolkodjunk.
 
-Én holnap így mennék végig rajta.
+És a jó hír:
 
-CÉL
+én jelenleg nem kérnék több kódot.
 
-A végén legyen:
+A BOM, RoleMap, Audit, Bundle és Matrix oldalból már elég sokat láttunk ahhoz, hogy kirajzolódjon az irány.
 
-✅ NP / Sínes        🟢
-⚠️ NP               🟡
-❌ Ismeretlen       🔵
+CÉLARCHITEKTÚRA
+
+A végén ne ez legyen:
+
+Audit
+    saját logika
+
+Worksheet Summary
+    saját logika
+
+Teljességi mátrix
+    saját logika
+
+Coverage Service
+    saját logika
 
 
-ahol:
+hanem:
 
-bal oldal:
-ProductVariantInference
+ProductAssemblyService
+        │
+        ▼
+ProductAssemblyResult
+        │
+ ┌──────┼─────────┐
+ ▼      ▼         ▼
+
+Audit  Mátrix  WorksheetSummary
+
+ALAPELV
+
+A központi kérdés:
+
+A termék összerakható-e?
 
 
-és
+Ehhez:
 
-jobb oldal:
-BOM Coverage
+BOM
++
+RoleMap
++
+MaterialRoleGroup
++
+Request-ek
 
 
-független fogalmak.
+szükségesek.
 
 PATCH 1
-Új ProductBomCoverageService
+Új domain modell
 Új fájl
-product/service/product_bom_coverage_service.h
+product/model/product_assembly_result.h
 
-Új fájl
-product/service/product_bom_coverage_service.cpp
+Tartalom
+struct ProductAssemblyRow
+{
+    MaterialFamily family;
 
-.pro
+    int requiredQuantity = 0;
 
-SOURCES:
+    QString roleKey;
 
-product/service/product_bom_coverage_service.cpp
+    bool satisfied = false;
 
+    QVector<QUuid> requestMaterialIds;
+};
 
-HEADERS:
+struct ProductAssemblyResult
+{
+    bool complete = false;
 
-product/service/product_bom_coverage_service.h
+    QVector<ProductAssemblyRow> rows;
+};
 
 PATCH 2
-Coverage modell
-product_bom_coverage_service.h
-#pragma once
+Új szolgáltatás
+Új fájl
+product/service/product_assembly_service.h
+product/service/product_assembly_service.cpp
 
-#include <QStringList>
-#include <QUuid>
-#include <QVector>
+Publikus API
 
-enum class ProductBomCoverageState
-{
-    Unknown,
-    Full,
-    Partial,
-    MaterialList
-};
+Első körben:
 
-struct ProductBomCoverageResult
-{
-    ProductBomCoverageState state =
-        ProductBomCoverageState::Unknown;
-
-    QStringList presentFamilies;
-
-    QStringList missingFamilies;
-};
-
-class ProductBomCoverageService
-{
-public:
-
-    static ProductBomCoverageResult analyze(
-        QUuid productTypeId,
-        QUuid productSubtypeId,
-        const QVector<QUuid>& materialIds);
-};
+static ProductAssemblyResult analyze(
+    const QVector<Cutting::Plan::Request>& requests);
 
 PATCH 3
-Első implementáció
-product_bom_coverage_service.cpp
+Az audit BOM-magjának kiemelése
 
-MVP verzió.
+Jelenlegi auditból:
 
-ha nincs subtype
-if (productSubtypeId.isNull())
-{
-    result.state =
-        ProductBomCoverageState::MaterialList;
+bomMap(...)
+bomRoleMap(...)
+actual(...)
+expected(...)
 
-    ...
-}
 
-ha van subtype
-auto bom =
-    MaterialRegistry::instance()
-        .generateBom(
-            productTypeId,
-            productSubtypeId);
-
-
-pontosan ugyanúgy mint:
-
-AddInputDialog::refreshBom()
-
-PATCH 4
-Family alapú összehasonlítás
-
-Nem material-id.
-
-Nem barcode.
-
-Expected:
-
-QSet<QString> expectedFamilies;
-
-
-Present:
-
-QSet<QString> presentFamilies;
-
-
-Forrás:
-
-MaterialFamilyUtils::toString(...)
-
-
-Innen:
-
-Full
-
-
-ha:
-
-missingFamilies.empty()
-
-Partial
-
-
-ha:
-
-van hiányzó family
-
-MaterialList
-
-
-ha:
-
-subtype nincs
-
-PATCH 5
-WorkSheetOrderInfo bővítés
-worksheetorderinfo.h
-
-include:
-
-#include "product/service/product_bom_coverage_service.h"
-
-
-mező:
-
-ProductBomCoverageResult
-    coverage;
-
-PATCH 6
-WorksheetSummaryBuilder
-buildOrderInfos()
-
-Közvetlenül az infer után.
-
-Most:
-
-auto inferred =
-    ProductVariantInferenceService::infer(
-        materialIds);
-
-
-utána:
-
-order.coverage =
-    ProductBomCoverageService::analyze(
-        inferred.productTypeId,
-        inferred.productSubtypeId,
-        materialIds);
-
-
-Később finomítható.
-
-Első körben jó.
-
-PATCH 7
-Új BOM oszlop
-worksheetorderrow_columns.h
-
-Beilleszteni:
-
-BomCoverage
-
-
-például:
-
-Ref
-Owner
-Due
-TypeSubtype
-BomCoverage
-Size
-Color
-Progress
-
-PATCH 8
-Detail Widget oszlopszélesség
-worksheetsummarydetailwidget.cpp
-
-Ide:
-
-grid->setColumnMinimumWidth(
-    toColumnIndex(
-        WorkSheetOrderColumn::BomCoverage),
-    40);
-
-PATCH 9
-BomCoverage ikon helper
-worksheetorderrowwidget.cpp
-
-namespace részbe:
-
-QString coverageIcon(
-    ProductBomCoverageState state)
-{
-    switch (state)
-    {
-    case ProductBomCoverageState::Full:
-        return "🟢";
-
-    case ProductBomCoverageState::Partial:
-        return "🟡";
-
-    case ProductBomCoverageState::MaterialList:
-        return "🔵";
-
-    default:
-        return "⚪";
-    }
-}
-
-PATCH 10
-Coverage tooltip helper
-
-Ugyanoda.
-
-QString coverageTooltip(
-    const ProductBomCoverageResult& coverage)
-
-Full
-Teljes BOM
-
-Partial
-Meglévő:
-...
-Hiányzó:
-...
-
-MaterialList
-Anyaglista
-
-family lista
-
-PATCH 11
-BOM label kirajzolása
-worksheetorderrowwidget.cpp
-
-Új:
-
-QLabel* lblCoverage
-
-
-szöveg:
-
-coverageIcon(
-    order.coverage.state);
-
-
-tooltip:
-
-coverageTooltip(
-    order.coverage);
-
-
-beszúrni:
-
-grid->addWidget(
-    lblCoverage,
-    row,
-    toColumnIndex(
-        WorkSheetOrderColumn::BomCoverage));
-
-PATCH 12
-UI finomítás
-
-Amit én MÁSODIK körben tennék csak meg.
-
-A coverage tooltipben ne csak family legyen.
+Nem riportként.
 
 Hanem:
 
-✓ Tok
-
-✓ Láb
-
-✗ Ellensúly
-
-PATCH 13
-AddInputDialog refaktor előkészítés
-
-Ez már a második nap.
-
-A coverage service-ben kialakul:
-
-generateExpectedFamilies(...)
+ProductAssemblyResult
 
 
-ezt át lehet majd vezetni:
+formában.
 
-refreshBom()
+A cél:
+
+az auditból eltűnik a BOM-logika.
+
+PATCH 4
+ProductAssemblyRow felépítése
+
+Minden BOM sorból:
+
+NP;CIP;Tok;1
 
 
-alá.
+legyen:
 
-A hosszú távú cél:
+family = Tok
 
-ProductBomCoverageService
+requiredQuantity = 1
+
+roleKey = RNP-T
 
 
-legyen az egyetlen hely, amely tudja:
+ugyanez:
 
-Mi a BOM?
+Lab;2
 
-Mi hiányzik?
 
-Mi van meg?
+↓
+
+family = Lab
+
+requiredQuantity = 2
+
+roleKey = RNP-CL2+CLT2+CLBR2
+
+PATCH 5
+Request-ek hozzárendelése
+
+A service végigmegy a requesteken.
+
+Minta:
+
+NP-CL2+CLT2+CLBR2
+
+
+↓
+
+MaterialRole
+
+
+↓
+
+MaterialRoleGroup
+
+
+↓
+
+roleKey
 
 
 és:
 
-Worksheet
-AddInputDialog
+row.requestMaterialIds += ...
+
+PATCH 6
+Satisfied logika
+
+Első verzió:
+
+row.satisfied =
+    !row.requestMaterialIds.isEmpty();
+
+
+Később finomítható.
+
+De indulásnak tökéletes.
+
+PATCH 7
+Complete kiszámítás
+result.complete = true;
+
+for (auto& row : rows)
+{
+    if (!row.satisfied)
+    {
+        result.complete = false;
+        break;
+    }
+}
+
+PATCH 8
+Audit átállítása
+
+Jelenleg:
+
+ProductBomAuditService
+
+
+számol.
+
+Új:
+
+auto assembly =
+    ProductAssemblyService::analyze(
+        list);
+
+
+Audit már csak:
+
+assembly.rows
+
+
+eredményből riportot ír.
+
+PATCH 9
+WorksheetSummary átalakítása
+
+A mostani:
+
+ProductBomCoverageService
+
+
+helyett:
+
+ProductAssemblyService
+
+
+A modell:
+
+ProductAssemblyResult
+
+
+kerül a WorkSheetOrderInfo-ba.
+
+PATCH 10
+A pötty végleges jelentése
+
+Definíció:
+
+🟢
+
+A termék rolemap szerinti minden kötelező szerepköre teljesül.
+
+
+🟡
+
+Legalább egy szerepkör hiányzik.
+
+
+Nem worksheet.
+
+Nem family.
+
+Nem coverage.
+
+Hanem:
+
+gyártható termék
+
+PATCH 11
+Mátrix átállítása
+
+A jelenlegi:
+
+generateBomMaterials(...)
+
+
+nem tűnik el.
+
+De:
+
+ProductAssemblyResult
+
+
+lesz az elsődleges adatforrás.
+
+A mátrix csak megjeleníti.
+
+PATCH 12
+Második iteráció
+
+Amikor az alap működik.
+
+ProductAssemblyRow bővítése:
+
+QStringList materialBarcodes;
+
+QVector<int> cutLengths;
+
+
+Innen már lehet:
+
+Tok
+ NP-T-7016
+ 1250 mm
+
+Láb
+ NP-CL2+CLT2+CLBR2
+ 1820 mm
+
+Mi a legnagyobb nyereség?
+
+A végén:
+
 Audit
+Worksheet Summary
+Teljességi Mátrix
 
 
-mind ugyanazt használja.
+ugyanabból a modellből dolgozik.
 
-Ha holnap csináljuk, én a sorrendet szigorúan így venném:
+Nem három helyen kell karbantartani a:
 
-1  Service + model
-2  Family alapú analízis
-3  WorkSheetOrderInfo
-4  Builder
-5  Új oszlop
-6  Ikon
-7  Tooltip
-8  AddInputDialog refaktor később
+BOM
+RoleMap
+Bundle
+MaterialRoleGroup
 
 
-Így minden patch után fordítható marad a projekt. 🚀
+logikát.
+
+És szerintem hosszú távon ez lesz a legnagyobb nyereség a projektben. 🚀
