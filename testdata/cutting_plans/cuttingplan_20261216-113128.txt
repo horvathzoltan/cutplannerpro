@@ -1,0 +1,12 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"10025";"RolettaMűhely";700;900;670;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2026.12.16;NP;CIP;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10025";"RolettaMűhely";700;900;695;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2026.12.16;NP;CIP;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10025";"RolettaMűhely";700;900;577;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2026.12.16;NP;CIP;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10025";"RolettaMűhely";700;900;797;;1;0;1;"RAL 7016";NP-CL2+CLT2+CLBR2-7016;Width;false;2026.12.16;NP;CIP;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10025";"RolettaMűhely";700;900;585;;1;0;1;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.16;NP;CIP;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10025";"RolettaMűhely";700;900;525;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2026.12.16;NP;CIP;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10026";"RolettaMűhely";700;900;695;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2026.12.16;NP;BOW;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10026";"RolettaMűhely";700;900;695;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2026.12.16;NP;BOW;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10026";"RolettaMűhely";700;900;660;;1;0;1;"RAL 7016";NP-SZ-7016;Width;false;2026.12.16;NP;BOW;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10026";"RolettaMűhely";700;900;648;;1;0;1;"RAL 7016";NP-ROLL70-7000;Width;false;2026.12.16;NP;BOW;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"10026";"RolettaMűhely";700;900;615;;1;0;1;"RAL 7016";NP-BAR12-4000;Width;false;2026.12.16;NP;BOW;meghajtas=kurblis;SM;Gyartasi;UNKNOWN

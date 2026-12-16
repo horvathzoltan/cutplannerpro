@@ -11794,3 +11794,102 @@ NP-CZ-7016;3697
 NP-CL2+CLT2+CLBR2-7016;2278
 END # materials
 END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261216-075154.txt;cuttingplan_20261216-075154.txt;0M9q7EmooqoMwKh6obQCKT6TqB5cu1w5thyUopBPSfA=;Present;[orders]
+orders
+650;Karikas;1;2800;1500;2026-12-22;NP;SIN;Gyartasi;6;0;0;6;RAL 8014;SM;[materials]
+materials
+NP-T;2795
+NP-TF;2795
+NP-SZ;2725
+NP-SL2;1398
+NP-ROLL70-7000;2748
+NP-BAR12-4000;2680
+END # materials
+651;Karikas;1;1690;1500;2026-12-22;NP;SIN;Gyartasi;6;0;0;6;RAL 8014;SM;[materials]
+materials
+NP-T;1685
+NP-TF;1685
+NP-SZ;1615
+NP-SL2;1398
+NP-ROLL70-7000;1638
+NP-BAR12-4000;1570
+END # materials
+652;Karikas;1;1680;2550;2026-12-22;NP;SIN;Gyartasi;6;0;0;6;RAL 8014;SM;[materials]
+materials
+NP-T;1675
+NP-TF;1675
+NP-SZ;1605
+NP-SL2;2448
+NP-ROLL70-7000;1628
+NP-BAR12-4000;1560
+END # materials
+653;Karikas;1;1690;1500;2026-12-22;NP;SIN;Gyartasi;6;0;0;6;RAL 8014;SM;[materials]
+materials
+NP-T;1685
+NP-TF;1685
+NP-SZ;1615
+NP-SL2;1398
+NP-ROLL70-7000;1638
+NP-BAR12-4000;1570
+END # materials
+654;Karikas;1;2910;1500;2026-12-22;NP;SIN;Gyartasi;6;0;0;6;RAL 8014;SM;[materials]
+materials
+NP-T;2905
+NP-TF;2905
+NP-SZ;2835
+NP-SL2;1398
+NP-ROLL70-7000;2858
+NP-BAR12-4000;2790
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261216-113128.txt;cuttingplan_20261216-113128.txt;2DNXKmp0pkIbhVlHjMJKWq52bXK47L428Xxy7rqTlxc=;Present;[orders]
+orders
+10025;RolettaMűhely;1;700;900;2026-12-16;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
+materials
+NP-T-7016;670
+NP-TF-7016;695
+NP-CZ-7016;577
+NP-CL2+CLT2+CLBR2-7016;797
+NP-ROLL70-7000;585
+NP-BAR20-6000;525
+END # materials
+10026;RolettaMűhely;1;700;900;2026-12-16;NP;BOW;Gyartasi;5;0;0;5;RAL 7016;SM;[materials]
+materials
+NP-T-7016;695
+NP-TF-7016;695
+NP-SZ-7016;660
+NP-ROLL70-7000;648
+NP-BAR12-4000;615
+END # materials
+END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261216-123740.txt;cuttingplan_20261216-123740.txt;dz51fBZQhBSMoz0sq2pKzg4awOsAuxKOFugE5o5HcuA=;Present;[orders]
+orders
+2942;Redőny Shop, Bp.;1;1010;1250;2027-01-12;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;980
+ROL-P;1030
+END # materials
+2943;Redőny Shop, Bp.;1;1010;1250;2027-01-12;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;980
+ROL-P;1030
+END # materials
+2944;Redőny Shop, Bp.;1;1010;1250;2027-01-12;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;980
+ROL-P;1030
+END # materials
+2945;Redőny Shop, Bp.;1;1010;1250;2027-01-12;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;980
+ROL-P;1030
+END # materials
+2946;Redőny Shop, Bp.;1;1010;1250;2027-01-12;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
+materials
+TE-R-23;980
+ROL-P;1030
+END # materials
+END # orders

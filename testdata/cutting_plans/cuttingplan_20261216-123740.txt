@@ -1,0 +1,11 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"2942";"Redőny Shop, Bp.";1010;1250;980;;1;0;0;"";TE-R-23;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2942";"Redőny Shop, Bp.";1010;1250;1030;;1;0;0;"";ROL-P;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2943";"Redőny Shop, Bp.";1010;1250;980;;1;0;0;"";TE-R-23;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2943";"Redőny Shop, Bp.";1010;1250;1030;;1;0;0;"";ROL-P;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2944";"Redőny Shop, Bp.";1010;1250;980;;1;0;0;"";TE-R-23;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2944";"Redőny Shop, Bp.";1010;1250;1030;;1;0;0;"";ROL-P;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2945";"Redőny Shop, Bp.";1010;1250;980;;1;0;0;"";TE-R-23;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2945";"Redőny Shop, Bp.";1010;1250;1030;;1;0;0;"";ROL-P;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2946";"Redőny Shop, Bp.";1010;1250;980;;1;0;0;"";TE-R-23;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
+"2946";"Redőny Shop, Bp.";1010;1250;1030;;1;0;0;"";ROL-P;Width;false;2027.01.12;ROL;RUG;;SM;Gyartasi;UNKNOWN
