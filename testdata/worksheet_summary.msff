@@ -10,23 +10,23 @@ END # orders
 
 #DATA
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250727-180645.txt;cuttingplan_20250727-180645.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250727-180645.txt;cuttingplan_20250727-180645.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250729-205159.txt;cuttingplan_20250729-205159.txt;o30zrSLrIf5u/UsknRYC+9AKEMZQqzPyYbCmol4J1c4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250729-205159.txt;cuttingplan_20250729-205159.txt;o30zrSLrIf5u/UsknRYC+9AKEMZQqzPyYbCmol4J1c4=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250803-161335.txt;cuttingplan_20250803-161335.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250803-161335.txt;cuttingplan_20250803-161335.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250803-161337.txt;cuttingplan_20250803-161337.txt;ESDbO7gIoD4bNDiwceHlgFq2bSPL7XFMxqzYIyjtQzY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250803-161337.txt;cuttingplan_20250803-161337.txt;ESDbO7gIoD4bNDiwceHlgFq2bSPL7XFMxqzYIyjtQzY=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250831-202202.txt;cuttingplan_20250831-202202.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250831-202202.txt;cuttingplan_20250831-202202.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250902-180900.txt;cuttingplan_20250902-180900.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250902-180900.txt;cuttingplan_20250902-180900.txt;1iLqeUyPGI6FzrcMCz08PuhncxaKbo4fdoIwU5GoKhI=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20250925-210026.txt;cuttingplan_20250925-210026.txt;TD4yjEyBTJD9BaLnJIzFLS3SvQsIP/24OSH0VAVg48o=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20250925-210026.txt;cuttingplan_20250925-210026.txt;TD4yjEyBTJD9BaLnJIzFLS3SvQsIP/24OSH0VAVg48o=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20251019-141830.txt;cuttingplan_20251019-141830.txt;r03Wxk6R3uErXF4eBbwgwDAONEYGZFL4RD0NFfpBJcU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20251019-141830.txt;cuttingplan_20251019-141830.txt;r03Wxk6R3uErXF4eBbwgwDAONEYGZFL4RD0NFfpBJcU=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260407-190651.txt;cuttingplan_20260407-190651.txt;y/tqhhfDsJOXeRzeJBNb3z2lSWb8wrK3XUTmt5ff4EQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260407-190651.txt;cuttingplan_20260407-190651.txt;y/tqhhfDsJOXeRzeJBNb3z2lSWb8wrK3XUTmt5ff4EQ=;Present;[orders]
 orders
 1173;frama;5;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -102,7 +102,7 @@ NP-T-7016;1960
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260407-205650.txt;cuttingplan_20260407-205650.txt;iHOkp5yEL0ekt/CpChKEpniBd5taPjiSzaTYNnSTb4k=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260407-205650.txt;cuttingplan_20260407-205650.txt;iHOkp5yEL0ekt/CpChKEpniBd5taPjiSzaTYNnSTb4k=;Present;[orders]
 orders
 1273;frama;5;0;0;2026-12-15;NP;SIN;Unknown;1;0;0;1;;;[materials]
 materials
@@ -178,7 +178,7 @@ NP-SL-7016;1430
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260506-173255.txt;cuttingplan_20260506-173255.txt;eVCSV6zD43oUoSC0kT7Dq1qw/Y9WC8lW90+/8GuDizc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260506-173255.txt;cuttingplan_20260506-173255.txt;eVCSV6zD43oUoSC0kT7Dq1qw/Y9WC8lW90+/8GuDizc=;Present;[orders]
 orders
 1413;PrémiumHoliday;5;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -306,9 +306,9 @@ NP-T-7016;2280
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260506-202915.txt;cuttingplan_20260506-202915.txt;QVdbitr7gKeDckOasbZSqvbcagNR95z/Hw2aZtdAkw0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260506-202915.txt;cuttingplan_20260506-202915.txt;QVdbitr7gKeDckOasbZSqvbcagNR95z/Hw2aZtdAkw0=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260506-203455.txt;cuttingplan_20260506-203455.txt;8XEqTYDj1B1Ahyafzp9yCxI9z5ujvyLofMCLzb8UbMQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260506-203455.txt;cuttingplan_20260506-203455.txt;8XEqTYDj1B1Ahyafzp9yCxI9z5ujvyLofMCLzb8UbMQ=;Present;[orders]
 orders
 1413;PrémiumHoliday;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -436,9 +436,9 @@ NP-CZ-7016;2232
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260506-210620.txt;cuttingplan_20260506-210620.txt;QVdbitr7gKeDckOasbZSqvbcagNR95z/Hw2aZtdAkw0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260506-210620.txt;cuttingplan_20260506-210620.txt;QVdbitr7gKeDckOasbZSqvbcagNR95z/Hw2aZtdAkw0=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260506-210828.txt;cuttingplan_20260506-210828.txt;t6Vp+dQWMn/1lz1TTQfeuHfU5UZUanNML4AbeaicyNo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260506-210828.txt;cuttingplan_20260506-210828.txt;t6Vp+dQWMn/1lz1TTQfeuHfU5UZUanNML4AbeaicyNo=;Present;[orders]
 orders
 1413;PrémiumHoliday;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -566,7 +566,7 @@ NP-CL-7016;2237
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260506-211808.txt;cuttingplan_20260506-211808.txt;MPxuiIzentQYzr3QEa1NIHzCDZUUXm6Sa0j6murUYT4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260506-211808.txt;cuttingplan_20260506-211808.txt;MPxuiIzentQYzr3QEa1NIHzCDZUUXm6Sa0j6murUYT4=;Present;[orders]
 orders
 1413;PrémiumHoliday;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -694,7 +694,7 @@ NP-CLB;2132
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260511-082828.txt;cuttingplan_20260511-082828.txt;ds8tSb0Fsf6l45fy6hI6NivWIRNgNdF6Y/BbYMzU9RI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260511-082828.txt;cuttingplan_20260511-082828.txt;ds8tSb0Fsf6l45fy6hI6NivWIRNgNdF6Y/BbYMzU9RI=;Present;[orders]
 orders
 1477;HajduAlu_Porta;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -766,7 +766,7 @@ NP-T-7016;955
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260511-092413.txt;cuttingplan_20260511-092413.txt;dosN1Io8irjMBNTT7ce7ypakXpULRHdKXm5YVWlDsrs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260511-092413.txt;cuttingplan_20260511-092413.txt;dosN1Io8irjMBNTT7ce7ypakXpULRHdKXm5YVWlDsrs=;Present;[orders]
 orders
 1477;HajduAlu_Porta;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -838,7 +838,7 @@ NP-SZ-7016;920
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260512-072220.txt;cuttingplan_20260512-072220.txt;s6NySTlc6UmYLq8OxispmRAGgYj6LOLDAqAqtp1KNyQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260512-072220.txt;cuttingplan_20260512-072220.txt;s6NySTlc6UmYLq8OxispmRAGgYj6LOLDAqAqtp1KNyQ=;Present;[orders]
 orders
 1880;LosoncziR;9;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -870,7 +870,7 @@ MT-T;949
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260512-072220_lab.txt;cuttingplan_20260512-072220_lab.txt;E3n/kK2jHdOJGU9ZmptizSa07efaG/zBwq/bwo2r8Dc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260512-072220_lab.txt;cuttingplan_20260512-072220_lab.txt;E3n/kK2jHdOJGU9ZmptizSa07efaG/zBwq/bwo2r8Dc=;Present;[orders]
 orders
 1880;LosoncziR;9;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -902,7 +902,7 @@ MT-L;1231
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260515-134322.txt;cuttingplan_20260515-134322.txt;YYqNm3cFJMTL9pgv6y8AicAXVHqJjznNef/ZyBaEE5A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260515-134322.txt;cuttingplan_20260515-134322.txt;YYqNm3cFJMTL9pgv6y8AicAXVHqJjznNef/ZyBaEE5A=;Present;[orders]
 orders
 1198;AxialLogistic;2;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -918,7 +918,7 @@ TE-H-32;1252
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260516-071805.txt;cuttingplan_20260516-071805.txt;b66gNGlVdD9jid9FVS0oTGPfncUm9Q+Cky0C2auag6U=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260516-071805.txt;cuttingplan_20260516-071805.txt;b66gNGlVdD9jid9FVS0oTGPfncUm9Q+Cky0C2auag6U=;Present;[orders]
 orders
 1276;Sebi;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -978,7 +978,7 @@ TE-H-32;1147
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260516-081717.txt;cuttingplan_20260516-081717.txt;s5Z9h5m+R5/KMxN6/5gP81PaLLvmExU4UbXgfMXUk/s=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260516-081717.txt;cuttingplan_20260516-081717.txt;s5Z9h5m+R5/KMxN6/5gP81PaLLvmExU4UbXgfMXUk/s=;Present;[orders]
 orders
 1930;BenkeT;2;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1006,7 +1006,7 @@ SR-Z;1150
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260516-095129.txt;cuttingplan_20260516-095129.txt;iLQO5uQ1k9BDD4e5dmLTtaZKMGPugV5T123jqvG6JU8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260516-095129.txt;cuttingplan_20260516-095129.txt;iLQO5uQ1k9BDD4e5dmLTtaZKMGPugV5T123jqvG6JU8=;Present;[orders]
 orders
 1276;Sebi;1;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1042,7 +1042,7 @@ ROL-EZ;1690
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260516-104949.txt;cuttingplan_20260516-104949.txt;1HBReioXfl1ynug13wyxpcs+lVK7ie8PDoqUYtbvYdc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260516-104949.txt;cuttingplan_20260516-104949.txt;1HBReioXfl1ynug13wyxpcs+lVK7ie8PDoqUYtbvYdc=;Present;[orders]
 orders
 1264;Hovafa;1;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1130,7 +1130,7 @@ TE-R-23;1010
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260516-112845.txt;cuttingplan_20260516-112845.txt;09WQJDNJR8VXPuTrYRwMWE9I0LWTHv81oJl/ZBCHbj4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260516-112845.txt;cuttingplan_20260516-112845.txt;09WQJDNJR8VXPuTrYRwMWE9I0LWTHv81oJl/ZBCHbj4=;Present;[orders]
 orders
 1264;Hovafa;1;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1214,7 +1214,7 @@ ROL-P;1013
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260520-085143.txt;cuttingplan_20260520-085143.txt;B5662UNbmbRkhQUNZ2StBmf68dCpcS4XGMIYJGVDmoo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260520-085143.txt;cuttingplan_20260520-085143.txt;B5662UNbmbRkhQUNZ2StBmf68dCpcS4XGMIYJGVDmoo=;Present;[orders]
 orders
 1496;teszt1;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1230,7 +1230,7 @@ NP-T-7016;3368
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260527-075244.txt;cuttingplan_20260527-075244.txt;Cg+p33J2Uh6xoLV/DSQGZuxuphicArZNYxN4D7PetZU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260527-075244.txt;cuttingplan_20260527-075244.txt;Cg+p33J2Uh6xoLV/DSQGZuxuphicArZNYxN4D7PetZU=;Present;[orders]
 orders
 1951;Czine Árpád;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1254,7 +1254,7 @@ TE-H-32;2577
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260527-083523.txt;cuttingplan_20260527-083523.txt;TRoqrKTG3LFWkaZMonIsxaLkCgIFIdUllnBMMDoqz7w=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260527-083523.txt;cuttingplan_20260527-083523.txt;TRoqrKTG3LFWkaZMonIsxaLkCgIFIdUllnBMMDoqz7w=;Present;[orders]
 orders
 1951;Czine Árpád;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1278,7 +1278,7 @@ SR-Z;2580
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260527-132401.txt;cuttingplan_20260527-132401.txt;2O30nGEp3VvCx/qFeUf3x7L3qwgK2BGYCbD9QLrKJpA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260527-132401.txt;cuttingplan_20260527-132401.txt;2O30nGEp3VvCx/qFeUf3x7L3qwgK2BGYCbD9QLrKJpA=;Present;[orders]
 orders
 1395;Rellux;2;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1302,7 +1302,7 @@ TE-R-23;1590
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260527-133556.txt;cuttingplan_20260527-133556.txt;WCFi5jalHqhBSJB9vDdT7reYYZMMNaIRfCAdILXsW1M=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260527-133556.txt;cuttingplan_20260527-133556.txt;WCFi5jalHqhBSJB9vDdT7reYYZMMNaIRfCAdILXsW1M=;Present;[orders]
 orders
 1395;Rellux;2;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1326,7 +1326,7 @@ ROL-P;1580
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260528-111318.txt;cuttingplan_20260528-111318.txt;xQng0GSmGRPq5ooSr4rEJs8amHg+D2iR+GOpUBfdlKU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260528-111318.txt;cuttingplan_20260528-111318.txt;xQng0GSmGRPq5ooSr4rEJs8amHg+D2iR+GOpUBfdlKU=;Present;[orders]
 orders
 1962;IdealAblak;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1346,7 +1346,7 @@ MT-T;61
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-072103.txt;cuttingplan_20260603-072103.txt;b6IOXa44SMMRSlYcLVgoZcvo+cG7tm/27Kp2pDPOSCU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-072103.txt;cuttingplan_20260603-072103.txt;b6IOXa44SMMRSlYcLVgoZcvo+cG7tm/27Kp2pDPOSCU=;Present;[orders]
 orders
 1402;BányaiLajos;1;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1522,7 +1522,7 @@ TE-R-23;645
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-072103_ap.txt;cuttingplan_20260603-072103_ap.txt;dIgClb01pBcauVr0XXOjPc4LERSBd6SA30GKCFyVHnA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-072103_ap.txt;cuttingplan_20260603-072103_ap.txt;dIgClb01pBcauVr0XXOjPc4LERSBd6SA30GKCFyVHnA=;Present;[orders]
 orders
 1402;BányaiLajos;1;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1698,7 +1698,7 @@ ROL-P;643
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-103500.txt;cuttingplan_20260603-103500.txt;dWGW/7G0XgMcRO3OfvgNmWQcLX51DkZofGHzcI2Xe0I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-103500.txt;cuttingplan_20260603-103500.txt;dWGW/7G0XgMcRO3OfvgNmWQcLX51DkZofGHzcI2Xe0I=;Present;[orders]
 orders
 1454;Perei;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1782,7 +1782,7 @@ TE-H-32;1537
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-103500_2.txt;cuttingplan_20260603-103500_2.txt;5aTLt75nd9ztZuXPaTiRcIwMtJNbLULqmx1YiNDGc94=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-103500_2.txt;cuttingplan_20260603-103500_2.txt;5aTLt75nd9ztZuXPaTiRcIwMtJNbLULqmx1YiNDGc94=;Present;[orders]
 orders
 15;Nistor Egon;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1838,7 +1838,7 @@ SR-Z;1540
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-103500_3.txt;cuttingplan_20260603-103500_3.txt;a9dN2JE+Uz7pGYc6+x+4WBwY6Ro7jra3zNUp7FNtZmE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-103500_3.txt;cuttingplan_20260603-103500_3.txt;a9dN2JE+Uz7pGYc6+x+4WBwY6Ro7jra3zNUp7FNtZmE=;Present;[orders]
 orders
 1454;Perei;1;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1870,7 +1870,7 @@ ROL-EZ;1155
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-103500_5.txt;cuttingplan_20260603-103500_5.txt;Ysmn9h1fjq/m1bzYuFYj5QY2EAdvXu5LHIikFZHiv/8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-103500_5.txt;cuttingplan_20260603-103500_5.txt;Ysmn9h1fjq/m1bzYuFYj5QY2EAdvXu5LHIikFZHiv/8=;Present;[orders]
 orders
 15;Nistor Egon;1;0;0;2026-12-15;SR;TN;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1926,7 +1926,7 @@ SR-T;1554
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-103500_rol_z.txt;cuttingplan_20260603-103500_rol_z.txt;1VA74398Bwe2JixcZ20FyRrpFL8tKHLIN33lzSEd+Xs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-103500_rol_z.txt;cuttingplan_20260603-103500_rol_z.txt;1VA74398Bwe2JixcZ20FyRrpFL8tKHLIN33lzSEd+Xs=;Present;[orders]
 orders
 1454;Perei;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -1958,7 +1958,7 @@ TE-H-32;1165
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-103500_savr_z.txt;cuttingplan_20260603-103500_savr_z.txt;FL5H8AWiHDwXy279VATZBo6Bo5UoV7kh+P6ZhVPnR3I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-103500_savr_z.txt;cuttingplan_20260603-103500_savr_z.txt;FL5H8AWiHDwXy279VATZBo6Bo5UoV7kh+P6ZhVPnR3I=;Present;[orders]
 orders
 15;Nistor Egon;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2014,7 +2014,7 @@ TE-H-32;1537
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-141820.txt;cuttingplan_20260603-141820.txt;zHiq9ypNkA8lSJHrr6huzU3fcOQAu5i1V7wwHrVB3Vk=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-141820.txt;cuttingplan_20260603-141820.txt;zHiq9ypNkA8lSJHrr6huzU3fcOQAu5i1V7wwHrVB3Vk=;Present;[orders]
 orders
 1;SzabóG.;1;0;0;2026-12-15;;;Unknown;4;0;0;4;;;[materials]
 materials
@@ -2036,9 +2036,9 @@ MT-L;1820
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260603-185855.txt;cuttingplan_20260603-185855.txt;E7i3O6fu8NHeAX9543Cn86yvckbcThzqGkrryXDmrYQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260603-185855.txt;cuttingplan_20260603-185855.txt;E7i3O6fu8NHeAX9543Cn86yvckbcThzqGkrryXDmrYQ=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260612-094100.txt;cuttingplan_20260612-094100.txt;aR00MicTrOxoizNf5+2lE7T9tbR7D1lth8x3clEOV+A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260612-094100.txt;cuttingplan_20260612-094100.txt;aR00MicTrOxoizNf5+2lE7T9tbR7D1lth8x3clEOV+A=;Present;[orders]
 orders
 1560;Tyukodi I.;1;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2066,7 +2066,7 @@ TE-H-32;1615
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260612-094100_tok.txt;cuttingplan_20260612-094100_tok.txt;p2md99ZXtYIEyJ7qNekDk1pI+1ZX4l/31HyHk8Kk89s=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260612-094100_tok.txt;cuttingplan_20260612-094100_tok.txt;p2md99ZXtYIEyJ7qNekDk1pI+1ZX4l/31HyHk8Kk89s=;Present;[orders]
 orders
 1574;TátraMix;17;0;0;2026-12-15;;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2078,7 +2078,7 @@ SR-T;1994
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260612-094100_zaro.txt;cuttingplan_20260612-094100_zaro.txt;2JnDSIW1OOcV2I55cuDWon+qcb0rJYnMoJpT6XG4lqY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260612-094100_zaro.txt;cuttingplan_20260612-094100_zaro.txt;2JnDSIW1OOcV2I55cuDWon+qcb0rJYnMoJpT6XG4lqY=;Present;[orders]
 orders
 1574;TátraMix;17;0;0;2026-12-15;ROL;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2098,7 +2098,7 @@ ROL-GYZ;1605
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-064423.txt;cuttingplan_20260616-064423.txt;zt7LSHUoeY3/PQiYYJl1qdJc1b91W+GV+aPcPLETWQE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-064423.txt;cuttingplan_20260616-064423.txt;zt7LSHUoeY3/PQiYYJl1qdJc1b91W+GV+aPcPLETWQE=;Present;[orders]
 orders
 1728;Molkomfort;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2126,7 +2126,7 @@ NP-TF-7016;1985
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-064423_láb.txt;cuttingplan_20260616-064423_láb.txt;9T+cdD8tsQiw96ySS2fwut394QiE86eMHPWqHPfSP9g=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-064423_láb.txt;cuttingplan_20260616-064423_láb.txt;9T+cdD8tsQiw96ySS2fwut394QiE86eMHPWqHPfSP9g=;Present;[orders]
 orders
 1728;Molkomfort;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2134,7 +2134,7 @@ NP-CL-7016;1537
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-064423_tok.txt;cuttingplan_20260616-064423_tok.txt;Ggxdci9RM5AFZGnQhpcYsZUoBE1+cRhzKhAHKPYJsyE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-064423_tok.txt;cuttingplan_20260616-064423_tok.txt;Ggxdci9RM5AFZGnQhpcYsZUoBE1+cRhzKhAHKPYJsyE=;Present;[orders]
 orders
 1750;ZákányDénes;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2154,7 +2154,7 @@ NP-T-7016;1960
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-064423_zaro.txt;cuttingplan_20260616-064423_zaro.txt;s7fQjFSJe6xtydEOziKPB2eMwchSc0G6Kn/qv0dWjIo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-064423_zaro.txt;cuttingplan_20260616-064423_zaro.txt;s7fQjFSJe6xtydEOziKPB2eMwchSc0G6Kn/qv0dWjIo=;Present;[orders]
 orders
 1728;Molkomfort;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2178,7 +2178,7 @@ NP-CZ-7016;1867
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-125336.txt;cuttingplan_20260616-125336.txt;SFsjTJ5okLBB9I2f23GgrKp40Kzi7xoDzAYNRWJbWjQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-125336.txt;cuttingplan_20260616-125336.txt;SFsjTJ5okLBB9I2f23GgrKp40Kzi7xoDzAYNRWJbWjQ=;Present;[orders]
 orders
 1745;Ro-Konzol;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2194,7 +2194,7 @@ NP-TF-9010;1265
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-125336_láb.txt;cuttingplan_20260616-125336_láb.txt;E7cTU0BLhSrmUWHSViuzVFBHfv/xN+ldNAhTuJDXD4A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-125336_láb.txt;cuttingplan_20260616-125336_láb.txt;E7cTU0BLhSrmUWHSViuzVFBHfv/xN+ldNAhTuJDXD4A=;Present;[orders]
 orders
 1745;Ro-Konzol;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2210,7 +2210,7 @@ NP-CL-9010;2357
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-125336_záró.txt;cuttingplan_20260616-125336_záró.txt;fKEuavHo8KCBYs75kmjcS/6/vDiNEN5PkdGjPMl4zWk=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-125336_záró.txt;cuttingplan_20260616-125336_záró.txt;fKEuavHo8KCBYs75kmjcS/6/vDiNEN5PkdGjPMl4zWk=;Present;[orders]
 orders
 1745;Ro-Konzol;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2226,7 +2226,7 @@ NP-CZ-9010;1147
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-190026.txt;cuttingplan_20260616-190026.txt;p/+nrtdVWoPPF4Kwkl9302TtF9dJghTLq2gxjeFm22c=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-190026.txt;cuttingplan_20260616-190026.txt;p/+nrtdVWoPPF4Kwkl9302TtF9dJghTLq2gxjeFm22c=;Present;[orders]
 orders
 12;Teszt  Elek;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2289,7 +2289,7 @@ NP-ROLL70-5000;1000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-190026_zaro.txt;cuttingplan_20260616-190026_zaro.txt;8pbm83e8XudVNfVr2I81qN4sIHHcj0NI5tFNTUhofLI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-190026_zaro.txt;cuttingplan_20260616-190026_zaro.txt;8pbm83e8XudVNfVr2I81qN4sIHHcj0NI5tFNTUhofLI=;Present;[orders]
 orders
 1234;TesztElek;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2301,9 +2301,9 @@ NP-CZ-7016;1000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260616-200148.txt;cuttingplan_20260616-200148.txt;vTykL0gC3bRMAwGiO6QMYib4cwXxD728gg4PE53R1eI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260616-200148.txt;cuttingplan_20260616-200148.txt;vTykL0gC3bRMAwGiO6QMYib4cwXxD728gg4PE53R1eI=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260617-085111.txt;cuttingplan_20260617-085111.txt;ELUDr1egjiHI0W1jDLHzUv4W/n//PLZf8DdsY0VBuVY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260617-085111.txt;cuttingplan_20260617-085111.txt;ELUDr1egjiHI0W1jDLHzUv4W/n//PLZf8DdsY0VBuVY=;Present;[orders]
 orders
 1745;RoKonzol;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2387,7 +2387,7 @@ NP-CLBR;2217
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260617-113038.txt;cuttingplan_20260617-113038.txt;/HLKlWIY4G/W00aMUuuG1vd1IjDWO3k+NsrxN07YP/4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260617-113038.txt;cuttingplan_20260617-113038.txt;/HLKlWIY4G/W00aMUuuG1vd1IjDWO3k+NsrxN07YP/4=;Present;[orders]
 orders
 1800;Szajkó;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2403,7 +2403,7 @@ NP-TF-7016;3930
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260617-113038_lab.txt;cuttingplan_20260617-113038_lab.txt;/0RpYG+kL2w/KcRM/U+s7QoJdJ2x+/yWyrqa+Iy/WQs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260617-113038_lab.txt;cuttingplan_20260617-113038_lab.txt;/0RpYG+kL2w/KcRM/U+s7QoJdJ2x+/yWyrqa+Iy/WQs=;Present;[orders]
 orders
 1800;Szajkó;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2419,7 +2419,7 @@ NP-CL-7016;2217
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260617-113038_tok.txt;cuttingplan_20260617-113038_tok.txt;qAEw1aBdlExhPSmnP0xtI05WFSWG4nI+5RQKiDPjcqQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260617-113038_tok.txt;cuttingplan_20260617-113038_tok.txt;qAEw1aBdlExhPSmnP0xtI05WFSWG4nI+5RQKiDPjcqQ=;Present;[orders]
 orders
 1800;Szajkó;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2435,7 +2435,7 @@ NP-T-7016;3905
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260617-113038_zaro.txt;cuttingplan_20260617-113038_zaro.txt;XsPtj0BRG165bcojKjUJdd7ZyGAC51nVH02eJy+y1kY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260617-113038_zaro.txt;cuttingplan_20260617-113038_zaro.txt;XsPtj0BRG165bcojKjUJdd7ZyGAC51nVH02eJy+y1kY=;Present;[orders]
 orders
 1800;Szajkó;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2451,7 +2451,7 @@ NP-CZ-7016;3812
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260618-074646.txt;cuttingplan_20260618-074646.txt;G0AI9Rbo5OzceCCpoNEUr+UGLtVKzJUGfY+rkJ2h0+o=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260618-074646.txt;cuttingplan_20260618-074646.txt;G0AI9Rbo5OzceCCpoNEUr+UGLtVKzJUGfY+rkJ2h0+o=;Present;[orders]
 orders
 11;minta;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;;;[materials]
 materials
@@ -2471,7 +2471,7 @@ NP-CL-7016;897
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260618-090039.txt;cuttingplan_20260618-090039.txt;o7j1PQSprRNWDSJsuE0rT1gKxqTMFPrEK4XXBlHEPvU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260618-090039.txt;cuttingplan_20260618-090039.txt;o7j1PQSprRNWDSJsuE0rT1gKxqTMFPrEK4XXBlHEPvU=;Present;[orders]
 orders
 1862;BenczeL.;1;0;0;2026-12-15;NP;;Unknown;3;0;0;3;;;[materials]
 materials
@@ -2535,7 +2535,7 @@ NP-SZ-7016;1760
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260622-074056.txt;cuttingplan_20260622-074056.txt;ZFiq99Fitacj0b6akScV8pvxxCqnHa1L4g+hOvCo1m4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260622-074056.txt;cuttingplan_20260622-074056.txt;ZFiq99Fitacj0b6akScV8pvxxCqnHa1L4g+hOvCo1m4=;Present;[orders]
 orders
 1804;Frama/133;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;RAL 8014;;[materials]
 materials
@@ -2613,7 +2613,7 @@ NP-SZ;1320
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260622-074056_hibateszt.txt;cuttingplan_20260622-074056_hibateszt.txt;KTztH2H+zl/HaCdNhCjwRYN3msap2P/Wa+F46k8uf+A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260622-074056_hibateszt.txt;cuttingplan_20260622-074056_hibateszt.txt;KTztH2H+zl/HaCdNhCjwRYN3msap2P/Wa+F46k8uf+A=;Present;[orders]
 orders
 1804;Frama;1;0;0;2026-12-15;NP;CIP;Unknown;4;0;0;4;;;[materials]
 materials
@@ -2690,7 +2690,7 @@ NP-SZ;1320
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260622-074056_old.txt;cuttingplan_20260622-074056_old.txt;i6ub7rn8aZcJAIvRxZGwM18LM/29RatG3pxZBoVdBOs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260622-074056_old.txt;cuttingplan_20260622-074056_old.txt;i6ub7rn8aZcJAIvRxZGwM18LM/29RatG3pxZBoVdBOs=;Present;[orders]
 orders
 1804;Frama;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;;;[materials]
 materials
@@ -2772,9 +2772,9 @@ NP-SZ;1320
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260623-084250.txt;cuttingplan_20260623-084250.txt;vTykL0gC3bRMAwGiO6QMYib4cwXxD728gg4PE53R1eI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260623-084250.txt;cuttingplan_20260623-084250.txt;vTykL0gC3bRMAwGiO6QMYib4cwXxD728gg4PE53R1eI=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260624-070730.txt;cuttingplan_20260624-070730.txt;I8V5/VwAHQdO/4pcTeltkC5IBgELgmtP5uKgPoQISUI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260624-070730.txt;cuttingplan_20260624-070730.txt;I8V5/VwAHQdO/4pcTeltkC5IBgELgmtP5uKgPoQISUI=;Present;[orders]
 orders
 1807;Félegyházi, Mezőtúr;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;;;[materials]
 materials
@@ -2904,7 +2904,7 @@ NP-CLB;2717
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260624-171653.txt;cuttingplan_20260624-171653.txt;AXXMQVbFqrHaK3fyupszbI5ISYJuUH5ccB6/BhYPxsQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260624-171653.txt;cuttingplan_20260624-171653.txt;AXXMQVbFqrHaK3fyupszbI5ISYJuUH5ccB6/BhYPxsQ=;Present;[orders]
 orders
 1838;Bodó Roló, Pécs;1;0;0;2026-12-15;NP;;Unknown;1;0;0;1;RAL 9010;;[materials]
 materials
@@ -2921,7 +2921,7 @@ NP-T-7016;1123
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260629-070115.txt;cuttingplan_20260629-070115.txt;f+XBfTC865lR0NhVRIlhIgdw4piwNQXUnHBc3RnFnfU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260629-070115.txt;cuttingplan_20260629-070115.txt;f+XBfTC865lR0NhVRIlhIgdw4piwNQXUnHBc3RnFnfU=;Present;[orders]
 orders
 1820;Árnyék és Rovar, Bcs.;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;RAL 7016;;[materials]
 materials
@@ -2973,7 +2973,7 @@ NP-CLBR;1037
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260630-104319.txt;cuttingplan_20260630-104319.txt;kzEc0O8Dm8F9WoVJdFFnqRpflfarDSnM/rmcikvdP/U=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260630-104319.txt;cuttingplan_20260630-104319.txt;kzEc0O8Dm8F9WoVJdFFnqRpflfarDSnM/rmcikvdP/U=;Present;[orders]
 orders
 1883;Főnök;1;0;0;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 9007;FS;[materials]
 materials
@@ -2987,7 +2987,7 @@ NP-BAR12-4000;3735
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260630-123246.txt;cuttingplan_20260630-123246.txt;UaEu/gGA4mkQkRAWr9//X2vd1kifQV+8ntItCjkQBQU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260630-123246.txt;cuttingplan_20260630-123246.txt;UaEu/gGA4mkQkRAWr9//X2vd1kifQV+8ntItCjkQBQU=;Present;[orders]
 orders
 1820;Árnyék és Rovar, Bcs.;1;0;0;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 7016;;[materials]
 materials
@@ -3011,7 +3011,7 @@ NP-BAR22-4000;3545
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260701-094055.txt;cuttingplan_20260701-094055.txt;QFctuSf5BrzXpH+y+ZqCT2nDD3UbXFCXNRCX+f0fpWc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260701-094055.txt;cuttingplan_20260701-094055.txt;QFctuSf5BrzXpH+y+ZqCT2nDD3UbXFCXNRCX+f0fpWc=;Present;[orders]
 orders
 1234;TesztElek;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;RAL 7016;;[materials]
 materials
@@ -3098,7 +3098,7 @@ NP-BAR22-4000;3035
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260702-143814.txt;cuttingplan_20260702-143814.txt;85nnjM/+L28+uX0PsBnSrcGmfyrNx9ptoQX0xtrDm9s=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260702-143814.txt;cuttingplan_20260702-143814.txt;85nnjM/+L28+uX0PsBnSrcGmfyrNx9ptoQX0xtrDm9s=;Present;[orders]
 orders
 1935;Frama, Georgies;1;0;0;2026-12-15;NP;CIP;Unknown;4;0;0;4;RAL 7016;;[materials]
 materials
@@ -3116,7 +3116,7 @@ NP-CL-7016;2207
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260703-093444.txt;cuttingplan_20260703-093444.txt;1w0/ViWh29q6ijmyIMsSUSOlgUsd+j6AkcwW9eF+C00=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260703-093444.txt;cuttingplan_20260703-093444.txt;1w0/ViWh29q6ijmyIMsSUSOlgUsd+j6AkcwW9eF+C00=;Present;[orders]
 orders
 1901;AluschattenKönig;1;0;0;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 7016;;[materials]
 materials
@@ -3174,7 +3174,7 @@ NP-BAR22-4000;2325
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260706-072337.txt;cuttingplan_20260706-072337.txt;ROmJBN4syrtQyLEa6Ldx4wEOWDyQYqn2dAEYsKeY/As=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260706-072337.txt;cuttingplan_20260706-072337.txt;ROmJBN4syrtQyLEa6Ldx4wEOWDyQYqn2dAEYsKeY/As=;Present;[orders]
 orders
 1807;Félegyházi, Mezőtúr;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -3218,7 +3218,7 @@ NP-CLB;2717
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260706-100420.txt;cuttingplan_20260706-100420.txt;VIPNQVrgG9KS8ujOKUIgpcOYJmHCnz8Us4YHzgJYr7k=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260706-100420.txt;cuttingplan_20260706-100420.txt;VIPNQVrgG9KS8ujOKUIgpcOYJmHCnz8Us4YHzgJYr7k=;Present;[orders]
 orders
 1820;Árnyék és Rovar, Bcs.;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -3274,7 +3274,7 @@ NP-CLB;2207
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260707-063518.txt;cuttingplan_20260707-063518.txt;xbgWIYhKL2bDYrOiVZlHGOIv4NaNTh0JJYGbqnPTJW0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260707-063518.txt;cuttingplan_20260707-063518.txt;xbgWIYhKL2bDYrOiVZlHGOIv4NaNTh0JJYGbqnPTJW0=;Present;[orders]
 orders
 1887;Szoat Bt., Nyh.;1;0;0;2026-12-15;NP;CIP;Unknown;3;0;0;3;RAL 8014;;[materials]
 materials
@@ -3288,7 +3288,7 @@ NP-CZ;2217
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260707-220434.txt;cuttingplan_20260707-220434.txt;HV3To7uOv8IkIj16jto3oFV0iZkkYjODtXcoPP50X7E=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260707-220434.txt;cuttingplan_20260707-220434.txt;HV3To7uOv8IkIj16jto3oFV0iZkkYjODtXcoPP50X7E=;Present;[orders]
 orders
 1111;Majom Alfréd;1;0;0;2026-12-15;NP;SIN;Unknown;1;0;0;1;;;[materials]
 materials
@@ -3310,7 +3310,7 @@ NP-TF-7016;2000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260708-063217.txt;cuttingplan_20260708-063217.txt;3CS5NePBWIkS5Zcj68leVlmareAnzzqhvhPWKMLFbJA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260708-063217.txt;cuttingplan_20260708-063217.txt;3CS5NePBWIkS5Zcj68leVlmareAnzzqhvhPWKMLFbJA=;Present;[orders]
 orders
 1909;Generálkiv., Pécs;1;0;0;2026-12-15;NP;CIP;Unknown;7;0;0;7;RAL 8003;;[materials]
 materials
@@ -3424,7 +3424,7 @@ NP-BAR22-3000;1545
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260708-094515.txt;cuttingplan_20260708-094515.txt;aJyqvErANzMpqviwmX6kZ0rFRsxAqQ1iZqFViOccSvU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260708-094515.txt;cuttingplan_20260708-094515.txt;aJyqvErANzMpqviwmX6kZ0rFRsxAqQ1iZqFViOccSvU=;Present;[orders]
 orders
 1901;AluschattenKönig;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;RAL 7016;;[materials]
 materials
@@ -3452,7 +3452,7 @@ NP-CLB;2842
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260709-084652.txt;cuttingplan_20260709-084652.txt;PbL0y60dyuHW75591Y65AIoEYSf4s+dAsX4tL2TGuGY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260709-084652.txt;cuttingplan_20260709-084652.txt;PbL0y60dyuHW75591Y65AIoEYSf4s+dAsX4tL2TGuGY=;Present;[orders]
 orders
 1923;Braun, Győr;1;0;0;2026-12-15;NP;CIP;Unknown;7;0;0;7;RAL 7016;;[materials]
 materials
@@ -3556,7 +3556,7 @@ NP-CLB;2197
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260710-125621.txt;cuttingplan_20260710-125621.txt;R9VYstNuQiZHQiWSUrLB3YtNTxWltMWWJZ4aOusAwPY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260710-125621.txt;cuttingplan_20260710-125621.txt;R9VYstNuQiZHQiWSUrLB3YtNTxWltMWWJZ4aOusAwPY=;Present;[orders]
 orders
 1929;Otthonka, Bp.;1;0;0;2026-12-15;NP;BOW;Unknown;3;0;0;3;RAL 7040;;[materials]
 materials
@@ -3590,7 +3590,7 @@ NP-SZ;2510
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260714-092300.txt;cuttingplan_20260714-092300.txt;Hk5eh6QO1a0t7QjSPLulvTYzipBX4UrZ71nCOwN6yjI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260714-092300.txt;cuttingplan_20260714-092300.txt;Hk5eh6QO1a0t7QjSPLulvTYzipBX4UrZ71nCOwN6yjI=;Present;[orders]
 orders
 1949;Jakufa-Ép, Nyh.;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;RAL 7016;;[materials]
 materials
@@ -3618,7 +3618,7 @@ NP-CLB;2397
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260714-143007.txt;cuttingplan_20260714-143007.txt;d+UtPy3V2xEnXDbfwu7AXgMFBWfMQkIc00DE2kiyUaE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260714-143007.txt;cuttingplan_20260714-143007.txt;d+UtPy3V2xEnXDbfwu7AXgMFBWfMQkIc00DE2kiyUaE=;Present;[orders]
 orders
 30;Generálkiv., Pécs;2;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;RAL 8003;;[materials]
 materials
@@ -3630,7 +3630,7 @@ NP-CLB;2397
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260714-154935.txt;cuttingplan_20260714-154935.txt;JemeEtjHIxSK73qVUiLwMtw6WrAoXA8ZWJpstdRVF8Q=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260714-154935.txt;cuttingplan_20260714-154935.txt;JemeEtjHIxSK73qVUiLwMtw6WrAoXA8ZWJpstdRVF8Q=;Present;[orders]
 orders
 1949;Jakufa-Ép, Nyh.;1;0;0;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 7016;;[materials]
 materials
@@ -3639,7 +3639,7 @@ NP-BAR22-3000;685
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260715-090501.txt;cuttingplan_20260715-090501.txt;Dz1NihDVUjuhZrK3w3o7qxqkmLxsMwgx1iWzlgoZNNQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260715-090501.txt;cuttingplan_20260715-090501.txt;Dz1NihDVUjuhZrK3w3o7qxqkmLxsMwgx1iWzlgoZNNQ=;Present;[orders]
 orders
 1967;Frama, Sorel;1;0;0;2026-12-15;NP;CIP;Unknown;5;0;0;5;RAL 9010;;[materials]
 materials
@@ -3667,7 +3667,7 @@ NP-CLB;2367
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260715-122016.txt;cuttingplan_20260715-122016.txt;IXQoxpdd+EcRumKLz7DcoBLOFnhfT6Y1ZxshJkjxwA0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260715-122016.txt;cuttingplan_20260715-122016.txt;IXQoxpdd+EcRumKLz7DcoBLOFnhfT6Y1ZxshJkjxwA0=;Present;[orders]
 orders
 1967;Frama, Sorel;1;0;0;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 9010;;[materials]
 materials
@@ -3686,7 +3686,7 @@ NP-BAR22-3000;1565
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260715-134405.txt;cuttingplan_20260715-134405.txt;Ics3OECroWTDSVBRahWhxYU3zmnMPI+ZMeqJg2IgfYM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260715-134405.txt;cuttingplan_20260715-134405.txt;Ics3OECroWTDSVBRahWhxYU3zmnMPI+ZMeqJg2IgfYM=;Present;[orders]
 orders
 1955;An-Ger;2;0;0;2026-12-15;NP;BOW;Unknown;2;0;0;2;RAL 1015;;[materials]
 materials
@@ -3715,7 +3715,7 @@ NP-BAR22-3000;1680
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260716-085044.txt;cuttingplan_20260716-085044.txt;3iEsSVwl6sXJ7X0qgv7bxCkZp484YRBL0ZG26RJmrb4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260716-085044.txt;cuttingplan_20260716-085044.txt;3iEsSVwl6sXJ7X0qgv7bxCkZp484YRBL0ZG26RJmrb4=;Present;[orders]
 orders
 1979;Karlan Business;1;0;0;2026-12-15;NP;BOW;Unknown;6;0;0;6;RAL 9010;;[materials]
 materials
@@ -3728,7 +3728,7 @@ NP-BAR12-4000;2745
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260716-112700.txt;cuttingplan_20260716-112700.txt;owVBesSpdDu2nPp9Wn97HcUQVyXsOL1/iHagbGoVXII=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260716-112700.txt;cuttingplan_20260716-112700.txt;owVBesSpdDu2nPp9Wn97HcUQVyXsOL1/iHagbGoVXII=;Present;[orders]
 orders
 1903;Generálkiv., Pécs;1;0;0;2026-12-15;ROL;ALAP;Unknown;2;0;0;2;;;[materials]
 materials
@@ -3747,7 +3747,7 @@ TE-R-23;2025
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260716-124207.txt;cuttingplan_20260716-124207.txt;tX/8xV59zUncZDykt2y5kk5jI56Z7KXUcapwCEXQyKg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260716-124207.txt;cuttingplan_20260716-124207.txt;tX/8xV59zUncZDykt2y5kk5jI56Z7KXUcapwCEXQyKg=;Present;[orders]
 orders
 1;Molnár Ferenc, Győr;1;0;0;2026-12-15;NP;CIP;Unknown;7;0;0;7;RAL 8003;;[materials]
 materials
@@ -3798,7 +3798,7 @@ NP-BAR22-3000;2050
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260717-080309.txt;cuttingplan_20260717-080309.txt;isqiy3mETguwCKFqf8PN5Edk7BxzrgyipW+kbRDY5V0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260717-080309.txt;cuttingplan_20260717-080309.txt;isqiy3mETguwCKFqf8PN5Edk7BxzrgyipW+kbRDY5V0=;Present;[orders]
 orders
 3;Molnár Ferenc, Győr;1;0;0;2026-12-15;NP;CIP;Unknown;7;0;0;7;RAL 8003;;[materials]
 materials
@@ -3822,7 +3822,7 @@ NP-BAR22-3000;1955
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260717-124120.txt;cuttingplan_20260717-124120.txt;V1tpU8+xLBQEZGGKUetJRoAomjFalyG8fxKNlHwcNPk=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260717-124120.txt;cuttingplan_20260717-124120.txt;V1tpU8+xLBQEZGGKUetJRoAomjFalyG8fxKNlHwcNPk=;Present;[orders]
 orders
 14;Szajkó, Győr;1;0;0;2026-12-15;NP;SIN;Unknown;6;0;0;6;RAL 1015;;[materials]
 materials
@@ -3895,7 +3895,7 @@ NP-BAR22-3000;2575
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260717-174240.txt;cuttingplan_20260717-174240.txt;rCOpffsguQaoPv6VAx1QOIQ86hJLdOUkqAiotpSGlXw=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260717-174240.txt;cuttingplan_20260717-174240.txt;rCOpffsguQaoPv6VAx1QOIQ86hJLdOUkqAiotpSGlXw=;Present;[orders]
 orders
 1055;Maki Majom;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;;;[materials]
 materials
@@ -3903,7 +3903,7 @@ NP-T-9010;2000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260720-070015.txt;cuttingplan_20260720-070015.txt;ptcIOmzx66OM7B027DUePIFGr7Yl4nm8WzMv0urwOFw=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260720-070015.txt;cuttingplan_20260720-070015.txt;ptcIOmzx66OM7B027DUePIFGr7Yl4nm8WzMv0urwOFw=;Present;[orders]
 orders
 1963;Ablakbeépítő, Mtúr.;1;0;0;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 7016;;[materials]
 materials
@@ -3917,7 +3917,7 @@ NP-BAR22-3000;2825
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260720-104632.txt;cuttingplan_20260720-104632.txt;BsNBSp9nv5eSDXOG0BG5dqw5g4sH1JL97J6S7i89pus=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260720-104632.txt;cuttingplan_20260720-104632.txt;BsNBSp9nv5eSDXOG0BG5dqw5g4sH1JL97J6S7i89pus=;Present;[orders]
 orders
 1923;Braun, Győr;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;RAL 7016;;[materials]
 materials
@@ -3929,7 +3929,7 @@ NP-CL-7016;2197
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260720-122419.txt;cuttingplan_20260720-122419.txt;Evw5pUhWH3qPzSrZodTIv9hCiU0dnk0vmkWVhbeDxIQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260720-122419.txt;cuttingplan_20260720-122419.txt;Evw5pUhWH3qPzSrZodTIv9hCiU0dnk0vmkWVhbeDxIQ=;Present;[orders]
 orders
 1;Molnár Ferenc, Győr;1;0;0;2026-12-15;NP;CIP;Unknown;7;0;0;7;RAL 8003;;[materials]
 materials
@@ -3953,7 +3953,7 @@ NP-BAR22-3000;2050
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260720-153405.txt;cuttingplan_20260720-153405.txt;EBnoWq51b7vjmFP2nceGtqniIYgo57lpLGJ6q0ETLd0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260720-153405.txt;cuttingplan_20260720-153405.txt;EBnoWq51b7vjmFP2nceGtqniIYgo57lpLGJ6q0ETLd0=;Present;[orders]
 orders
 1987;Kezs Ablak, Bcs.;1;0;0;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;;[materials]
 materials
@@ -4012,7 +4012,7 @@ NP-BAR22-3000;2055
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260721-114000.txt;cuttingplan_20260721-114000.txt;CL9Tl0jSzmziHj9uRKTkP9X29iDvJx8iI2rr2EBKHlM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260721-114000.txt;cuttingplan_20260721-114000.txt;CL9Tl0jSzmziHj9uRKTkP9X29iDvJx8iI2rr2EBKHlM=;Present;[orders]
 orders
 1992;Sutyinszki, Bcs.;1;1730;2570;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 8019;;[materials]
 materials
@@ -4021,7 +4021,7 @@ NP-BAR22-3000;1555
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260721-202240.txt;cuttingplan_20260721-202240.txt;dhjtAP983cLnLcSNNN+loh9cA/Iae36AlvP+HjGE940=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260721-202240.txt;cuttingplan_20260721-202240.txt;dhjtAP983cLnLcSNNN+loh9cA/Iae36AlvP+HjGE940=;Present;[orders]
 orders
 1972;Nevatech, Szeged;1;2970;2640;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 9005;;[materials]
 materials
@@ -4060,7 +4060,7 @@ NP-BAR22-3000;2685
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260722-093519.txt;cuttingplan_20260722-093519.txt;6cHi847HvSI74Khc+Crqf3JBt+106AncCEmn1j18K2E=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260722-093519.txt;cuttingplan_20260722-093519.txt;6cHi847HvSI74Khc+Crqf3JBt+106AncCEmn1j18K2E=;Present;[orders]
 orders
 25;Árnyhouse, Pécs;1;1910;2940;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;;[materials]
 materials
@@ -4185,7 +4185,7 @@ NP-BAR22-3000;3050
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260723-065313.txt;cuttingplan_20260723-065313.txt;2fb6vKXaai/zHxaDQtOfuIdrxDzaXa8+fOOIC9nKv6Y=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260723-065313.txt;cuttingplan_20260723-065313.txt;2fb6vKXaai/zHxaDQtOfuIdrxDzaXa8+fOOIC9nKv6Y=;Present;[orders]
 orders
 25;Árnyhouse, Pécs;1;1910;2940;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;;[materials]
 materials
@@ -4233,7 +4233,7 @@ NP-BAR22-3000;525
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260723-112007.txt;cuttingplan_20260723-112007.txt;OrX0zoaG8ESwjJpH5dt+SjkZHOHiwStt/4dFUDObdAo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260723-112007.txt;cuttingplan_20260723-112007.txt;OrX0zoaG8ESwjJpH5dt+SjkZHOHiwStt/4dFUDObdAo=;Present;[orders]
 orders
 37;Agora Fenster, Győr;2;1525;1130;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 8016;FS,MT;[materials]
 materials
@@ -4314,7 +4314,7 @@ NP-BAR22-3000;3050
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260725-081556.txt;cuttingplan_20260725-081556.txt;7zbKy9aCdWCcyo0tWn2pdwzplmxeDt0DoLhHa+suJKY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260725-081556.txt;cuttingplan_20260725-081556.txt;7zbKy9aCdWCcyo0tWn2pdwzplmxeDt0DoLhHa+suJKY=;Present;[orders]
 orders
 57;Generálkiv., Pécs;1;2040;2620;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;;[materials]
 materials
@@ -4382,7 +4382,7 @@ NP-BAR22-3000;2705
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260727-093037.txt;cuttingplan_20260727-093037.txt;TZRWxJ8jm40jWX6BTmPOdAfup5kZfu+jSMA9L1pgcAA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260727-093037.txt;cuttingplan_20260727-093037.txt;TZRWxJ8jm40jWX6BTmPOdAfup5kZfu+jSMA9L1pgcAA=;Present;[orders]
 orders
 54;Vertex, Miskolc;1;3325;2340;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 8016;;[materials]
 materials
@@ -4397,7 +4397,7 @@ NP-BAR22-3000;3060
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260728-085942.txt;cuttingplan_20260728-085942.txt;8eHw0WAtGaDt4ST1SgDocOhO22/QeztZzGcZRCOui+k=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260728-085942.txt;cuttingplan_20260728-085942.txt;8eHw0WAtGaDt4ST1SgDocOhO22/QeztZzGcZRCOui+k=;Present;[orders]
 orders
 61;Szajkó, Győr;1;2900;2550;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7005;;[materials]
 materials
@@ -4456,7 +4456,7 @@ NP-BAR22-3000;1935
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260729-103637.txt;cuttingplan_20260729-103637.txt;1h4YW9BeNOZJhVm7ou/iDErHnuhVWs4R2BUlbzEKE3c=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260729-103637.txt;cuttingplan_20260729-103637.txt;1h4YW9BeNOZJhVm7ou/iDErHnuhVWs4R2BUlbzEKE3c=;Present;[orders]
 orders
 117;Braun, Győr;1;1770;2470;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 9010;;[materials]
 materials
@@ -4485,7 +4485,7 @@ NP-SZ-7016;1965
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260730-074450.txt;cuttingplan_20260730-074450.txt;AjNlxRQeOkqAGhB2Pnr8OWl82udAAbxawbV42Hle4i4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260730-074450.txt;cuttingplan_20260730-074450.txt;AjNlxRQeOkqAGhB2Pnr8OWl82udAAbxawbV42Hle4i4=;Present;[orders]
 orders
 102;Fény-Őr, Bp.;1;935;1190;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7038;;[materials]
 materials
@@ -4522,9 +4522,9 @@ NP-BAR22-3000;3815
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260802-212001.txt;cuttingplan_20260802-212001.txt;+RLviVIGpxAgRhuzjINM9xWN0AMsHRl+muupnRPXW+I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260802-212001.txt;cuttingplan_20260802-212001.txt;+RLviVIGpxAgRhuzjINM9xWN0AMsHRl+muupnRPXW+I=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260802-212019_vertex.txt;cuttingplan_20260802-212019_vertex.txt;oKh59RSlAGeKTOK2yDgoRwsICX9zXT5H646K5lwDMpI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260802-212019_vertex.txt;cuttingplan_20260802-212019_vertex.txt;oKh59RSlAGeKTOK2yDgoRwsICX9zXT5H646K5lwDMpI=;Present;[orders]
 orders
 86;Vertex, Miskolc;1;2600;2880;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7035;;[materials]
 materials
@@ -4660,7 +4660,7 @@ NP-BAR22-3000;2095
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260803-091403.txt;cuttingplan_20260803-091403.txt;QWb4FiMRe3hVXPzrei5yCqwsJBmnILeMwNCPoq1b104=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260803-091403.txt;cuttingplan_20260803-091403.txt;QWb4FiMRe3hVXPzrei5yCqwsJBmnILeMwNCPoq1b104=;Present;[orders]
 orders
 123;Jola, Kecskemét;1;2390;3370;2026-12-15;NP;SIN;Unknown;6;0;0;6;RAL 7035;;[materials]
 materials
@@ -4735,7 +4735,7 @@ NP-BAR12-4000;3845
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260805-082349_braun.txt;cuttingplan_20260805-082349_braun.txt;s5tT+LE2BRlAZhHFeZ7MnPF6eTHVvb6aE0eGHr+BmiE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260805-082349_braun.txt;cuttingplan_20260805-082349_braun.txt;s5tT+LE2BRlAZhHFeZ7MnPF6eTHVvb6aE0eGHr+BmiE=;Present;[orders]
 orders
 130;Braun, Győr;1;2400;2070;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 9010;;[materials]
 materials
@@ -4750,9 +4750,9 @@ NP-BAR22-3000;2235
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260805-083753.txt;cuttingplan_20260805-083753.txt;+RLviVIGpxAgRhuzjINM9xWN0AMsHRl+muupnRPXW+I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260805-083753.txt;cuttingplan_20260805-083753.txt;+RLviVIGpxAgRhuzjINM9xWN0AMsHRl+muupnRPXW+I=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260805-083814.txt;cuttingplan_20260805-083814.txt;n1z2pOlCs7ntRyG6azeATm3PgNjWIa+tzh69M/9G4wI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260805-083814.txt;cuttingplan_20260805-083814.txt;n1z2pOlCs7ntRyG6azeATm3PgNjWIa+tzh69M/9G4wI=;Present;[orders]
 orders
 127;Generálkiv., Pécs;1;3850;2600;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;;[materials]
 materials
@@ -4842,7 +4842,7 @@ NP-BAR22-3000;2285
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260806-081118.txt;cuttingplan_20260806-081118.txt;0W9eh1znZZGw/LYy3UIyum0wVPkU1XOy/qZ23iNyxPM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260806-081118.txt;cuttingplan_20260806-081118.txt;0W9eh1znZZGw/LYy3UIyum0wVPkU1XOy/qZ23iNyxPM=;Present;[orders]
 orders
 171;Szajkó, Győr;1;1720;1440;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 9010;;[materials]
 materials
@@ -4934,7 +4934,7 @@ NP-ROLL70-5000;1330
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260810-084310.txt;cuttingplan_20260810-084310.txt;V4amgFo8uno+oJqHTsDLIe5RVXH+QO7VHdWWnYesE5k=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260810-084310.txt;cuttingplan_20260810-084310.txt;V4amgFo8uno+oJqHTsDLIe5RVXH+QO7VHdWWnYesE5k=;Present;[orders]
 orders
 154;Fenyőfa Bt.;1;2650;2465;2026-12-15;NP;SIN;Unknown;6;0;0;6;RAL 8019;;[materials]
 materials
@@ -5013,7 +5013,7 @@ NP-BAR22-3000;3085
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260810-115419.txt;cuttingplan_20260810-115419.txt;wuzMjoKvKoOC8IkJC6afUF7SBwzogwP6IZceP6uh4V4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260810-115419.txt;cuttingplan_20260810-115419.txt;wuzMjoKvKoOC8IkJC6afUF7SBwzogwP6IZceP6uh4V4=;Present;[orders]
 orders
 127;Generálkiv., Pécs;1;3850;2600;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;;[materials]
 materials
@@ -5059,7 +5059,7 @@ NP-BAR22-4000;2135
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260811-103036.txt;cuttingplan_20260811-103036.txt;u4+0eT2QLtN6LbXIMq0HlXqgBHT7YhN5kk9BWqxpWK0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260811-103036.txt;cuttingplan_20260811-103036.txt;u4+0eT2QLtN6LbXIMq0HlXqgBHT7YhN5kk9BWqxpWK0=;Present;[orders]
 orders
 158;ÁrnyékGuru, Győr;1;2450;2530;2026-12-15;NP;CIP;Unknown;4;0;0;4;RAL 7016;;[materials]
 materials
@@ -5077,7 +5077,7 @@ NP-BAR22-3000;2285
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260814-094854.txt;cuttingplan_20260814-094854.txt;qrq2E11femxaMtmir4YFCbKVwCoxEdGf6IdE0PWtZw4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260814-094854.txt;cuttingplan_20260814-094854.txt;qrq2E11femxaMtmir4YFCbKVwCoxEdGf6IdE0PWtZw4=;Present;[orders]
 orders
 192;T-Delux;1;2500;1720;2026-12-15;NP;BOW;Unknown;5;0;0;5;RAL 1015;SM;[materials]
 materials
@@ -5124,9 +5124,9 @@ NP-BAR20-6000;2780
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260814-103328.txt;cuttingplan_20260814-103328.txt;iF7mANRXTxxVW8mYK/uFnjEbFpdVLD37MnKCgmPqFRo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260814-103328.txt;cuttingplan_20260814-103328.txt;iF7mANRXTxxVW8mYK/uFnjEbFpdVLD37MnKCgmPqFRo=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260815-103915.txt;cuttingplan_20260815-103915.txt;Z2HNNdWc9x3J9p1cJzbmNNn1+ErByEYSDEn4WLtABSA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260815-103915.txt;cuttingplan_20260815-103915.txt;Z2HNNdWc9x3J9p1cJzbmNNn1+ErByEYSDEn4WLtABSA=;Present;[orders]
 orders
 209;Porta Finestra, Miskolc;1;2945;2970;2026-12-15;NP;CIP;Unknown;2;0;0;2;RAL 8017;SM;[materials]
 materials
@@ -5155,7 +5155,7 @@ NP-BAR22-3000;1515
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260816-195725.txt;cuttingplan_20260816-195725.txt;WggBce0nHi1Ub78p/4LEQ/Vtf5+qglINnvryI+9LL1c=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260816-195725.txt;cuttingplan_20260816-195725.txt;WggBce0nHi1Ub78p/4LEQ/Vtf5+qglINnvryI+9LL1c=;Present;[orders]
 orders
 1111;Teszt Elek;1;2000;1000;2026-12-15;NP;BOW;Unknown;3;0;0;3;RAL 7016;;[materials]
 materials
@@ -5191,7 +5191,7 @@ NP-BAR12-4000;1925
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260817-123216.txt;cuttingplan_20260817-123216.txt;N4qpd4s4pgGijroS1vsjPmFdH9xz8hCXmevVzugiJTk=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260817-123216.txt;cuttingplan_20260817-123216.txt;N4qpd4s4pgGijroS1vsjPmFdH9xz8hCXmevVzugiJTk=;Present;[orders]
 orders
 168;Bugán Gábor;1;4790;2050;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 7016;SM;[materials]
 materials
@@ -5206,7 +5206,7 @@ NP-BAR22-3000;4625
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260818-075433.txt;cuttingplan_20260818-075433.txt;LEVE/gzpQthF2yc9sn08sXmeAG2oc2kNJJg2QgKM0XI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260818-075433.txt;cuttingplan_20260818-075433.txt;LEVE/gzpQthF2yc9sn08sXmeAG2oc2kNJJg2QgKM0XI=;Present;[orders]
 orders
 209;Porta Finestra, Miskolc;1;2945;2970;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 8017;SM;[materials]
 materials
@@ -5257,7 +5257,7 @@ NP-BAR22-3000;1515
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260819-072509.txt;cuttingplan_20260819-072509.txt;2o8ZkkBdAsrv71GsSWb/oblCvkzmZT2aozm3UfyqfmI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260819-072509.txt;cuttingplan_20260819-072509.txt;2o8ZkkBdAsrv71GsSWb/oblCvkzmZT2aozm3UfyqfmI=;Present;[orders]
 orders
 189;ÁrnyékGuru, Eger;1;1425;2000;2026-12-15;NP;CIP;Unknown;8;0;0;8;RAL 9010;;[materials]
 materials
@@ -5423,7 +5423,7 @@ NP-BAR22-3000;2195
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260819-093520.txt;cuttingplan_20260819-093520.txt;MNfoy25Jxbq38MUscthxQL7i+NQYEdHm4FHdOPf2fz8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260819-093520.txt;cuttingplan_20260819-093520.txt;MNfoy25Jxbq38MUscthxQL7i+NQYEdHm4FHdOPf2fz8=;Present;[orders]
 orders
 489;SzabóG;1;75;225;2026-12-15;SR;TN;Unknown;1;0;0;1;RAL 9016;SM;[materials]
 materials
@@ -5455,7 +5455,7 @@ SR-Z;790
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260826-080529.txt;cuttingplan_20260826-080529.txt;Wb/DBRgDsnchWvtuLsK/uB4iZyELfrQhqsbjDwXR9uA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260826-080529.txt;cuttingplan_20260826-080529.txt;Wb/DBRgDsnchWvtuLsK/uB4iZyELfrQhqsbjDwXR9uA=;Present;[orders]
 orders
 235;Berecz László;1;2590;2610;2026-12-15;NP;SIN;Unknown;6;0;0;6;RAL 9010;;[materials]
 materials
@@ -5522,7 +5522,7 @@ NP-BAR22-3000;1845
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260831-143028.txt;cuttingplan_20260831-143028.txt;/UfhuJptZFeIdC1IfssydCAKOA10eAmWa2muGj7dVwA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260831-143028.txt;cuttingplan_20260831-143028.txt;/UfhuJptZFeIdC1IfssydCAKOA10eAmWa2muGj7dVwA=;Present;[orders]
 orders
 1111;Sutyinszki Zsolt;1;0;0;2026-12-15;NP;CIP;Unknown;1;0;0;1;RAL 9010;;[materials]
 materials
@@ -5570,7 +5570,7 @@ NP-BAR22-3000;2765
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260831-171932.txt;cuttingplan_20260831-171932.txt;INxpPOGJakrSJhiL7U2lqRrlLaVZdbqvo2WaMu9AsCY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260831-171932.txt;cuttingplan_20260831-171932.txt;INxpPOGJakrSJhiL7U2lqRrlLaVZdbqvo2WaMu9AsCY=;Present;[orders]
 orders
 269;Redőny Shop, Bp.;2;610;2190;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 9010;;[materials]
 materials
@@ -5583,7 +5583,7 @@ NP-BAR22-3000;435
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260903-134153.txt;cuttingplan_20260903-134153.txt;p0aAf1sTPoBROImcW/YLuP39oqMOj6Uz19W/mtH4STM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260903-134153.txt;cuttingplan_20260903-134153.txt;p0aAf1sTPoBROImcW/YLuP39oqMOj6Uz19W/mtH4STM=;Present;[orders]
 orders
 263;T-Delux;1;2580;1720;2026-12-15;NP;BOW;Unknown;5;0;0;5;RAL 9010;SM;[materials]
 materials
@@ -5622,7 +5622,7 @@ NP-BAR22-3000;805
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260904-112241.txt;cuttingplan_20260904-112241.txt;8ko+yD/H8BQF/+0McAdAvoqrB9JNPVkAKf1gvbjnY24=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260904-112241.txt;cuttingplan_20260904-112241.txt;8ko+yD/H8BQF/+0McAdAvoqrB9JNPVkAKf1gvbjnY24=;Present;[orders]
 orders
 2278;Kovács M.;1;720;1600;2026-12-15;ROL;ALAP;Unknown;2;0;0;2;;;[materials]
 materials
@@ -5641,7 +5641,7 @@ ROL-P;1015
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260904-130124.txt;cuttingplan_20260904-130124.txt;Gz4N08FF34kzPuKtoseoJkYrWhhhMctMX8sylt9OGuo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260904-130124.txt;cuttingplan_20260904-130124.txt;Gz4N08FF34kzPuKtoseoJkYrWhhhMctMX8sylt9OGuo=;Present;[orders]
 orders
 2295;Rellux Ajka, győr;1;81;125;2026-12-15;ROL;TSIN;Unknown;4;0;0;4;;;[materials]
 materials
@@ -5690,7 +5690,7 @@ MT-L;540
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260907-133141.txt;cuttingplan_20260907-133141.txt;23ezrnzWhCEwZqXQBOYffjx2j+m2Gc/9c3+MOUegpZM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260907-133141.txt;cuttingplan_20260907-133141.txt;23ezrnzWhCEwZqXQBOYffjx2j+m2Gc/9c3+MOUegpZM=;Present;[orders]
 orders
 630;Vestibulum, Bcs;2;900;2470;2026-12-15;SR;T;Unknown;3;0;0;3;;;[materials]
 materials
@@ -5748,7 +5748,7 @@ SR-Z+P;1580
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260908-113450.txt;cuttingplan_20260908-113450.txt;L+akUgBxvOLLgQUY6jhz8KL7Z+LcEYXrxaMuwBmgT7c=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260908-113450.txt;cuttingplan_20260908-113450.txt;L+akUgBxvOLLgQUY6jhz8KL7Z+LcEYXrxaMuwBmgT7c=;Present;[orders]
 orders
 2299;Bányai L.;1;960;1300;2026-12-15;ROL;TET;Unknown;2;0;0;2;;SM;[materials]
 materials
@@ -5815,7 +5815,7 @@ MT-L2;930
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260908-132810.txt;cuttingplan_20260908-132810.txt;csMzYSajRpYA5iF+HwDmELymrq+20vkZp9NXE0BvByc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260908-132810.txt;cuttingplan_20260908-132810.txt;csMzYSajRpYA5iF+HwDmELymrq+20vkZp9NXE0BvByc=;Present;[orders]
 orders
 289;Antal Ildike;1;2450;2195;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 9010;;[materials]
 materials
@@ -5891,7 +5891,7 @@ NP-BAR22-3000;3605
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260908-132810_Lab.txt;cuttingplan_20260908-132810_Lab.txt;EpbQkIbGuMFmQ7gWGXHInfxpvdkqheatZx5C7D0QfA4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260908-132810_Lab.txt;cuttingplan_20260908-132810_Lab.txt;EpbQkIbGuMFmQ7gWGXHInfxpvdkqheatZx5C7D0QfA4=;Present;[orders]
 orders
 289;Antal Ildike;1;2450;2195;2026-12-15;NP;CIP;Unknown;1;0;0;1;RAL 9010;;[materials]
 materials
@@ -5927,7 +5927,7 @@ NP-CL2+CLT2+CLB2-9010;2327
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260910-073810.txt;cuttingplan_20260910-073810.txt;+Hiwp2rAqy/h+w+E/zZzg/8rXzoQDrG1vBNEUyfTET8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260910-073810.txt;cuttingplan_20260910-073810.txt;+Hiwp2rAqy/h+w+E/zZzg/8rXzoQDrG1vBNEUyfTET8=;Present;[orders]
 orders
 274;Porta Finestra, Miskolc;3;2640;2390;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 7038;SM;[materials]
 materials
@@ -5984,7 +5984,7 @@ NP-BAR12-4000;3215
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260910-073810_Lab.txt;cuttingplan_20260910-073810_Lab.txt;Xf74DlrIDx/7erPYCoKvqYP5yN0D9O05O122oyeMAes=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260910-073810_Lab.txt;cuttingplan_20260910-073810_Lab.txt;Xf74DlrIDx/7erPYCoKvqYP5yN0D9O05O122oyeMAes=;Present;[orders]
 orders
 274;Porta Finestra, Miskolc;3;2640;2390;2026-12-15;NP;CIP;Unknown;1;0;0;1;RAL 7038;SM;[materials]
 materials
@@ -6008,7 +6008,7 @@ NP-CL2+CLT2+CLB2;3237
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260911-070208.txt;cuttingplan_20260911-070208.txt;6hIfRPrOqwJBlwFGLZsssXhNumFwcGF0iB6CY7RYvC8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260911-070208.txt;cuttingplan_20260911-070208.txt;6hIfRPrOqwJBlwFGLZsssXhNumFwcGF0iB6CY7RYvC8=;Present;[orders]
 orders
 259;Hal-Kov;1;2710;2100;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -6030,7 +6030,7 @@ NP-BAR22-3000;2005
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260914-080329.txt;cuttingplan_20260914-080329.txt;9jXTbldomWI+0Fm9ySV33YuEofYxCYRoz7NhmCLK/ck=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260914-080329.txt;cuttingplan_20260914-080329.txt;9jXTbldomWI+0Fm9ySV33YuEofYxCYRoz7NhmCLK/ck=;Present;[orders]
 orders
 2320;C-Edge, Győr;1;1280;2450;2026-12-15;ROL;UJGY;Unknown;2;0;0;2;;;[materials]
 materials
@@ -6177,7 +6177,7 @@ MT-L2;1218
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260914-080329_SRZ.txt;cuttingplan_20260914-080329_SRZ.txt;ACaV1q1yiJ57jgl+3iS5dXY02KG+qHCDAiyq7giEheQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260914-080329_SRZ.txt;cuttingplan_20260914-080329_SRZ.txt;ACaV1q1yiJ57jgl+3iS5dXY02KG+qHCDAiyq7giEheQ=;Present;[orders]
 orders
 661;Katona Árpád;2;510;1240;2026-12-15;SR;TN;Unknown;2;0;0;2;;SM;[materials]
 materials
@@ -6211,7 +6211,7 @@ SR-P-3000;710
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260914-154916.txt;cuttingplan_20260914-154916.txt;QVFO8Q1KHqj/DNjcYjS/sQ3x/JtxcD7tiRelWw1sTSc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260914-154916.txt;cuttingplan_20260914-154916.txt;QVFO8Q1KHqj/DNjcYjS/sQ3x/JtxcD7tiRelWw1sTSc=;Present;[orders]
 orders
 301;Neva-Tech, Szeged;1;1500;2360;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -6260,7 +6260,7 @@ NP-BAR22-3000;2545
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260916-124506.txt;cuttingplan_20260916-124506.txt;MHsUpn/YI68TtkyfBcbi3Pj20SySl9H0BoFMOvYFmnE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260916-124506.txt;cuttingplan_20260916-124506.txt;MHsUpn/YI68TtkyfBcbi3Pj20SySl9H0BoFMOvYFmnE=;Present;[orders]
 orders
 336;Csinos;1;1778;1580;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -6273,7 +6273,7 @@ NP-BAR22-3000;1603
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260916-152031.txt;cuttingplan_20260916-152031.txt;81Ik4k3oKEQ/DyNc1asKivNnQUId1Q2wKb32Es++0zg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260916-152031.txt;cuttingplan_20260916-152031.txt;81Ik4k3oKEQ/DyNc1asKivNnQUId1Q2wKb32Es++0zg=;Present;[orders]
 orders
 311;Szajkó, Győr;2;2850;3100;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 9010;FS;[materials]
 materials
@@ -6313,7 +6313,7 @@ NP-BAR12-4000;2280
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260916-211821.txt;cuttingplan_20260916-211821.txt;GEx1UiMQcS/vRHF+iWbLWUHRwCi0egieP9vZ8L3FAwY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260916-211821.txt;cuttingplan_20260916-211821.txt;GEx1UiMQcS/vRHF+iWbLWUHRwCi0egieP9vZ8L3FAwY=;Present;[orders]
 orders
 5050;Teszt  Elemér;1;2000;3000;2026-12-15;NP;CIP;Unknown;7;0;0;7;RAL 7016;SM;[materials]
 materials
@@ -6453,7 +6453,7 @@ MT-T;965
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260917-124430.txt;cuttingplan_20260917-124430.txt;sCJa6h2YcgMFOu44Ijs8HWkknpMmF7k4N1CkCLtqtls=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260917-124430.txt;cuttingplan_20260917-124430.txt;sCJa6h2YcgMFOu44Ijs8HWkknpMmF7k4N1CkCLtqtls=;Present;[orders]
 orders
 330;Arthy L.;1;1980;2200;2026-12-15;NP;CIP;Unknown;6;0;0;6;RAL 8003;SM;[materials]
 materials
@@ -6493,7 +6493,7 @@ NP-BAR22-3000;2955
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260918-122449.txt;cuttingplan_20260918-122449.txt;HT/Zxz5/BjryXNWZhKq5x7hut60M13frgBIurpRgJYo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260918-122449.txt;cuttingplan_20260918-122449.txt;HT/Zxz5/BjryXNWZhKq5x7hut60M13frgBIurpRgJYo=;Present;[orders]
 orders
 672;Antal Ildike;1;1700;1850;2026-12-15;SR;MOT;Unknown;3;0;0;3;;SM;[materials]
 materials
@@ -6521,9 +6521,9 @@ SR-Z+P;1673
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260918-153544.txt;cuttingplan_20260918-153544.txt;iF7mANRXTxxVW8mYK/uFnjEbFpdVLD37MnKCgmPqFRo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260918-153544.txt;cuttingplan_20260918-153544.txt;iF7mANRXTxxVW8mYK/uFnjEbFpdVLD37MnKCgmPqFRo=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260920-210715.txt;cuttingplan_20260920-210715.txt;oxN00u4aS8sC/tK4vFcN4vbKzBRhK+DVay3YL6iV1vE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260920-210715.txt;cuttingplan_20260920-210715.txt;oxN00u4aS8sC/tK4vFcN4vbKzBRhK+DVay3YL6iV1vE=;Present;[orders]
 orders
 2361;Lukács-Ablak, Nyh;1;1770;1900;2026-12-15;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -6689,7 +6689,7 @@ MT-L2;1200
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260921-095617.txt;cuttingplan_20260921-095617.txt;gzHwQq3y145J0r8iwJNEIJEJScQuZej68HnFab3Yg6g=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260921-095617.txt;cuttingplan_20260921-095617.txt;gzHwQq3y145J0r8iwJNEIJEJScQuZej68HnFab3Yg6g=;Present;[orders]
 orders
 672;Antal Ildike;1;1700;1850;2026-12-15;SR;MOT;Vaszon;3;0;0;3;;SM;[materials]
 materials
@@ -6717,7 +6717,7 @@ SR-Z+P;1710
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260921-213825.txt;cuttingplan_20260921-213825.txt;uQcKrfxOZuggyK/OPbwP0dfyj10TVgAKtWNBsaZ7FXE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260921-213825.txt;cuttingplan_20260921-213825.txt;uQcKrfxOZuggyK/OPbwP0dfyj10TVgAKtWNBsaZ7FXE=;Present;[orders]
 orders
 5000;Maki Majom;1;1000;200;2026-12-15;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -6791,7 +6791,7 @@ NP-BAR20-6000;825
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260922-133234.txt;cuttingplan_20260922-133234.txt;Yvp54NJnf2XNhTOKcqbDWJphNQ76fVGx3U1kEvkx39k=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260922-133234.txt;cuttingplan_20260922-133234.txt;Yvp54NJnf2XNhTOKcqbDWJphNQ76fVGx3U1kEvkx39k=;Present;[orders]
 orders
 344;Braun-Árny, Győr;1;1420;2050;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 8004;SM;[materials]
 materials
@@ -6866,7 +6866,7 @@ NP-BAR20-6000;864
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260923-072732.txt;cuttingplan_20260923-072732.txt;47rBIMVAyyCFKO+Gbz/Wu2C3+DbVopIQNGxewv0eOHM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260923-072732.txt;cuttingplan_20260923-072732.txt;47rBIMVAyyCFKO+Gbz/Wu2C3+DbVopIQNGxewv0eOHM=;Present;[orders]
 orders
 374;KV-Ép;1;855;1690;2026-12-15;NP;SIN;Gyartasi;6;0;0;6;RAL 8003;SM;[materials]
 materials
@@ -6987,7 +6987,7 @@ NP-BAR12-4000;2110
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260923-141151.txt;cuttingplan_20260923-141151.txt;DBghCByrcmAW4V5HRDWqmZgwZ9mCxbitCwO2ddLPPtI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260923-141151.txt;cuttingplan_20260923-141151.txt;DBghCByrcmAW4V5HRDWqmZgwZ9mCxbitCwO2ddLPPtI=;Present;[orders]
 orders
 712;Molnár András, Pécs;2;1600;1300;2026-12-15;SR;T;Gyartasi;3;0;0;3;;SM;[materials]
 materials
@@ -7009,7 +7009,7 @@ SR-Z+P;600
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260924-075643.txt;cuttingplan_20260924-075643.txt;8yaGRCaBPOR4PiikL5BHvvZzvagnpaeW4nzFTgxz408=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260924-075643.txt;cuttingplan_20260924-075643.txt;8yaGRCaBPOR4PiikL5BHvvZzvagnpaeW4nzFTgxz408=;Present;[orders]
 orders
 318;Arady V., Győr;1;4045;2570;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -7049,7 +7049,7 @@ NP-BAR12-4000;750
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260924-152655.txt;cuttingplan_20260924-152655.txt;3yGAGmWmkrFIV4YW3UYKYFAZmNpS4hMV2yIS+0uUvX0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260924-152655.txt;cuttingplan_20260924-152655.txt;3yGAGmWmkrFIV4YW3UYKYFAZmNpS4hMV2yIS+0uUvX0=;Present;[orders]
 orders
 314;Buglyó Balázs;1;2655;1000;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -7071,7 +7071,7 @@ NP-BAR20-6000;2035
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260925-073942.txt;cuttingplan_20260925-073942.txt;m1hpty+2EmXTFFe0z/d4I+B7IpdMmmyzgIIF/ReANwg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260925-073942.txt;cuttingplan_20260925-073942.txt;m1hpty+2EmXTFFe0z/d4I+B7IpdMmmyzgIIF/ReANwg=;Present;[orders]
 orders
 742;Kolozs Attila;1;595;1200;2026-12-15;SR;MINIT;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -7082,7 +7082,7 @@ MT-L2;1200
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260927-180215.txt;cuttingplan_20260927-180215.txt;Lu/4SKkCJU30L5Y9rPCkpMM3bP7dO0IEZPm5u6nagqc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260927-180215.txt;cuttingplan_20260927-180215.txt;Lu/4SKkCJU30L5Y9rPCkpMM3bP7dO0IEZPm5u6nagqc=;Present;[orders]
 orders
 359;Generálkiv., Pécs;1;820;1410;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -7140,7 +7140,7 @@ NP-BAR20-6000;1375
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260928-145240.txt;cuttingplan_20260928-145240.txt;9RCCziHfQ9EyoyxQYstwMf/RUrJy5VGQPxaZ4Oqly78=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260928-145240.txt;cuttingplan_20260928-145240.txt;9RCCziHfQ9EyoyxQYstwMf/RUrJy5VGQPxaZ4Oqly78=;Present;[orders]
 orders
 706;Oláh Norbert;1;890;1185;2026-12-15;SR;MINIT;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -7179,7 +7179,7 @@ MT-L2;1218
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260929-080234.txt;cuttingplan_20260929-080234.txt;qRA2y/O6JHn9t+SHIJHRGevr3TJdkaIak3X5Df+pvdU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260929-080234.txt;cuttingplan_20260929-080234.txt;qRA2y/O6JHn9t+SHIJHRGevr3TJdkaIak3X5Df+pvdU=;Present;[orders]
 orders
 10000;Redőny Shop, Bp.;2;545;2150;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -7210,7 +7210,7 @@ NP-BAR20-6000;750
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260929-102616.txt;cuttingplan_20260929-102616.txt;wowrqS4D3kTbU0pOqRyBgNsg0fMDtHls++aOEvXrQOI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260929-102616.txt;cuttingplan_20260929-102616.txt;wowrqS4D3kTbU0pOqRyBgNsg0fMDtHls++aOEvXrQOI=;Present;[orders]
 orders
 405;Hársfalvi, Nyh;1;2560;2600;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -7232,7 +7232,7 @@ NP-BAR20-6000;2365
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-065228.txt;cuttingplan_20260930-065228.txt;vzXgwy254IEtoNYV5iYnX7ECCrcSlBCPx7tpEZLHP8A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-065228.txt;cuttingplan_20260930-065228.txt;vzXgwy254IEtoNYV5iYnX7ECCrcSlBCPx7tpEZLHP8A=;Present;[orders]
 orders
 348;Nyírfa, Nyh;1;3700;2090;2026-12-15;NP;SIN;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -7272,7 +7272,7 @@ NP-BAR20-6000;2250
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-114644.txt;cuttingplan_20260930-114644.txt;dj2O/gr/TotnfWnTUx8aBtACjTT51VML8YCLP/MpJt8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-114644.txt;cuttingplan_20260930-114644.txt;dj2O/gr/TotnfWnTUx8aBtACjTT51VML8YCLP/MpJt8=;Present;[orders]
 orders
 2410;MolKomfort, Eger;1;830;2150;2026-12-15;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -7281,9 +7281,9 @@ ROL-P;785
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-125234.txt;cuttingplan_20260930-125234.txt;vwckgaSALARzdRAEsB6b/4RgXO+WP0VgEUppHy2rR/A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-125234.txt;cuttingplan_20260930-125234.txt;vwckgaSALARzdRAEsB6b/4RgXO+WP0VgEUppHy2rR/A=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-125238.txt;cuttingplan_20260930-125238.txt;DOuQZiHJcfHY9ch1oHZc6RLmNX8/LaDYdek6zTMCS7c=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-125238.txt;cuttingplan_20260930-125238.txt;DOuQZiHJcfHY9ch1oHZc6RLmNX8/LaDYdek6zTMCS7c=;Present;[orders]
 orders
 371;Frama, AyanterSolut;1;3370;2275;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -7296,7 +7296,7 @@ NP-BAR20-6000;3195
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-150723.txt;cuttingplan_20260930-150723.txt;MWWHGKuPXxo2l475oJjMWe54BHhSgvVNWSQH3TtROGg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-150723.txt;cuttingplan_20260930-150723.txt;MWWHGKuPXxo2l475oJjMWe54BHhSgvVNWSQH3TtROGg=;Present;[orders]
 orders
 750;Fenstermann, Szolnok;1;750;200;2026-12-15;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -7384,7 +7384,7 @@ SR-P-3000;1350
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-150723_2.txt;cuttingplan_20260930-150723_2.txt;yo1jHdG07GOAJeAcj747yNyQJ+l7dIfE+4OxnJU8FRs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-150723_2.txt;cuttingplan_20260930-150723_2.txt;yo1jHdG07GOAJeAcj747yNyQJ+l7dIfE+4OxnJU8FRs=;Present;[orders]
 orders
 715;Rolló-Halas, Pécs;1;620;1300;2026-12-15;SR;TN;Gyartasi;3;0;0;3;;SM;[materials]
 materials
@@ -7442,7 +7442,7 @@ SR-Z+P;685
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20260930-150723_3.txt;cuttingplan_20260930-150723_3.txt;g7cgp0Z5jmmrd0j6CqN97XOpHeU5KwHQgKcwSGkYPno=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20260930-150723_3.txt;cuttingplan_20260930-150723_3.txt;g7cgp0Z5jmmrd0j6CqN97XOpHeU5KwHQgKcwSGkYPno=;Present;[orders]
 orders
 726;Perei J., Bcs;2;950;1500;2026-12-15;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -7523,7 +7523,7 @@ SR-P-3000;710
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261002-123231.txt;cuttingplan_20261002-123231.txt;XWfiGhgnqG1/i7B7quxk351mE19lmUPIqweJ2exqna8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261002-123231.txt;cuttingplan_20261002-123231.txt;XWfiGhgnqG1/i7B7quxk351mE19lmUPIqweJ2exqna8=;Present;[orders]
 orders
 2359;Rellux Ajka, Győr;1;340;940;2026-12-15;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -7627,7 +7627,7 @@ ROL-GYZ;1215
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261002-151913.txt;cuttingplan_20261002-151913.txt;TNfm7960CjGisRj7t+FNNvtjV2MjaHerlIB6CchvK4s=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261002-151913.txt;cuttingplan_20261002-151913.txt;TNfm7960CjGisRj7t+FNNvtjV2MjaHerlIB6CchvK4s=;Present;[orders]
 orders
 2413;Kiss Brúnó, Mátészalka;1;865;1320;2026-12-15;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -7676,7 +7676,7 @@ ROL-P;635
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261005-071650.txt;cuttingplan_20261005-071650.txt;vnvUciGDNOH1HZI5zsnA9aqy6PwGvrm6pE+UIuISNvo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261005-071650.txt;cuttingplan_20261005-071650.txt;vnvUciGDNOH1HZI5zsnA9aqy6PwGvrm6pE+UIuISNvo=;Present;[orders]
 orders
 389;Kasza L., Szeged;1;2025;2560;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 8003;SM;[materials]
 materials
@@ -7716,7 +7716,7 @@ NP-BAR20-6000;2995
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261006-075241.txt;cuttingplan_20261006-075241.txt;oJwfBB3j6yNROJKdApextGFRlTUNUx9Lw6/VeXOTJSw=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261006-075241.txt;cuttingplan_20261006-075241.txt;oJwfBB3j6yNROJKdApextGFRlTUNUx9Lw6/VeXOTJSw=;Present;[orders]
 orders
 395;Hársfalvi, Nyh;1;4410;2490;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -7747,7 +7747,7 @@ NP-BAR20-6000;2115
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261006-120055.txt;cuttingplan_20261006-120055.txt;+KPBnhtkjgAQT0y2LYrqU2aHDA18DKgGGMk6VExzmJo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261006-120055.txt;cuttingplan_20261006-120055.txt;+KPBnhtkjgAQT0y2LYrqU2aHDA18DKgGGMk6VExzmJo=;Present;[orders]
 orders
 2427;Fenstermann, Szolnok;1;367;1277;2026-12-15;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -7842,7 +7842,7 @@ MT-L2;1140
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261006-121826.txt;cuttingplan_20261006-121826.txt;CIsCI+CAUFRBiEL9NYi3riH0JJO6+IDOv1LTCBuAYTs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261006-121826.txt;cuttingplan_20261006-121826.txt;CIsCI+CAUFRBiEL9NYi3riH0JJO6+IDOv1LTCBuAYTs=;Present;[orders]
 orders
 20261006;Molnár Károly;5;1385;1000;2026-12-15;ROL;UJGY;Gyartasi;1;0;0;1;;SM;[materials]
 materials
@@ -8016,7 +8016,7 @@ ROL-P;525
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261007-151927.txt;cuttingplan_20261007-151927.txt;6Sx2ovVOKB2+Dl8Wa2RQYKJqayiSZV6e4/eSOY+2Ov8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261007-151927.txt;cuttingplan_20261007-151927.txt;6Sx2ovVOKB2+Dl8Wa2RQYKJqayiSZV6e4/eSOY+2Ov8=;Present;[orders]
 orders
 413;Ro-Konzol, Győr;1;2800;2000;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 8011;SM;[materials]
 materials
@@ -8065,9 +8065,9 @@ NP-BAR20-6000;2620
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261008-105437.txt;cuttingplan_20261008-105437.txt;vwckgaSALARzdRAEsB6b/4RgXO+WP0VgEUppHy2rR/A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261008-105437.txt;cuttingplan_20261008-105437.txt;vwckgaSALARzdRAEsB6b/4RgXO+WP0VgEUppHy2rR/A=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261008-113602.txt;cuttingplan_20261008-113602.txt;dmqvj32dISXmOAyVtvVmVQHtD2YwWiRsoymVI+q4KnQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261008-113602.txt;cuttingplan_20261008-113602.txt;dmqvj32dISXmOAyVtvVmVQHtD2YwWiRsoymVI+q4KnQ=;Present;[orders]
 orders
 409;Braun, Győr;1;2750;1980;2026-12-15;NP;CIP;Gyartasi;5;0;0;5;RAL 9010;SM;[materials]
 materials
@@ -8087,7 +8087,7 @@ NP-BAR20-6000;2585
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261008-143332.txt;cuttingplan_20261008-143332.txt;jy31wOnwmnQIRZFU5AjWTOlaCWXuVKPgTxSHN4056Fw=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261008-143332.txt;cuttingplan_20261008-143332.txt;jy31wOnwmnQIRZFU5AjWTOlaCWXuVKPgTxSHN4056Fw=;Present;[orders]
 orders
 428;Braun, Győr;1;1130;1810;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -8109,7 +8109,7 @@ NP-BAR20-6000;955
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261009-065015.txt;cuttingplan_20261009-065015.txt;g7i1/wdZPuD8miRQ8bmrzAch4EsqdRZjCWmQvbzaAjs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261009-065015.txt;cuttingplan_20261009-065015.txt;g7i1/wdZPuD8miRQ8bmrzAch4EsqdRZjCWmQvbzaAjs=;Present;[orders]
 orders
 432;Norlux, Bcs;1;2650;2850;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 1014;SM;[materials]
 materials
@@ -8132,7 +8132,7 @@ NP-BAR20-6000;2475
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261009-113737.txt;cuttingplan_20261009-113737.txt;Bh0LG9Y8ZpwFo/WpsTRRQXj/OZQVjGc2CWDwBFSnwz8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261009-113737.txt;cuttingplan_20261009-113737.txt;Bh0LG9Y8ZpwFo/WpsTRRQXj/OZQVjGc2CWDwBFSnwz8=;Present;[orders]
 orders
 820;Boros S.;1;790;570;2026-12-15;SR;MINIT;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -8157,7 +8157,7 @@ MT-L2;1230
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261009-133507.txt;cuttingplan_20261009-133507.txt;Eyq7daMdBLCsvYtj9s68xFhDxukgiT5X+XDSuTKa7cE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261009-133507.txt;cuttingplan_20261009-133507.txt;Eyq7daMdBLCsvYtj9s68xFhDxukgiT5X+XDSuTKa7cE=;Present;[orders]
 orders
 2542;AxialLogistic;1;780;1900;2026-12-15;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -8212,7 +8212,7 @@ SR-P-3000;870
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261011-221028.txt;cuttingplan_20261011-221028.txt;naiusztH/ww0XSoXmjX7C6PD4Y5JEoCT1WwL9dd3RHo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261011-221028.txt;cuttingplan_20261011-221028.txt;naiusztH/ww0XSoXmjX7C6PD4Y5JEoCT1WwL9dd3RHo=;Present;[orders]
 orders
 123456;TesztElek;1;1000;1000;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 8014;SM;[materials]
 materials
@@ -8234,7 +8234,7 @@ NP-BAR20-6000;825
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261012-071352.txt;cuttingplan_20261012-071352.txt;nSU+FDZRsnj88+qBafKgktLpXA7toylfHlWasNKYtok=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261012-071352.txt;cuttingplan_20261012-071352.txt;nSU+FDZRsnj88+qBafKgktLpXA7toylfHlWasNKYtok=;Present;[orders]
 orders
 458;Jakufa-Ép, Nyh.;1;3475;2350;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 8012;SM;[materials]
 materials
@@ -8274,7 +8274,7 @@ NP-BAR20-6000;1105
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261013-070832.txt;cuttingplan_20261013-070832.txt;OggHXUF4xY0EGkj8VCESbyZ/aXOMPjaAY2ymzBfoUxQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261013-070832.txt;cuttingplan_20261013-070832.txt;OggHXUF4xY0EGkj8VCESbyZ/aXOMPjaAY2ymzBfoUxQ=;Present;[orders]
 orders
 452;Otthonka, Bp.;1;4010;2570;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -8287,9 +8287,9 @@ NP-BAR20-6000;3835
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261013-133214.txt;cuttingplan_20261013-133214.txt;vwckgaSALARzdRAEsB6b/4RgXO+WP0VgEUppHy2rR/A=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261013-133214.txt;cuttingplan_20261013-133214.txt;vwckgaSALARzdRAEsB6b/4RgXO+WP0VgEUppHy2rR/A=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261013-141921.txt;cuttingplan_20261013-141921.txt;PbHRibEuEvSXPzbmANg7XoqxwwdIixS+0za/HFHrfzA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261013-141921.txt;cuttingplan_20261013-141921.txt;PbHRibEuEvSXPzbmANg7XoqxwwdIixS+0za/HFHrfzA=;Present;[orders]
 orders
 2562;Lakatos K., Pécs;1;1080;2000;2026-12-15;ROL;MOT;Teljes;1;0;0;1;;SM;[materials]
 materials
@@ -8395,7 +8395,7 @@ TE-B-47;1430
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261014-104520.txt;cuttingplan_20261014-104520.txt;X6DuIm5CPZU9nj64mwhm2sU2Hd31Ysx3Du8tRMECq7E=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261014-104520.txt;cuttingplan_20261014-104520.txt;X6DuIm5CPZU9nj64mwhm2sU2Hd31Ysx3Du8tRMECq7E=;Present;[orders]
 orders
 2597;Bányai L.;1;675;1250;2026-12-15;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -8419,7 +8419,7 @@ ROL-P;503
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261014-115831.txt;cuttingplan_20261014-115831.txt;QjkWsa8bd6dg0kf6tjAuD3RsTyHwb8sWAkiDPolA2d8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261014-115831.txt;cuttingplan_20261014-115831.txt;QjkWsa8bd6dg0kf6tjAuD3RsTyHwb8sWAkiDPolA2d8=;Present;[orders]
 orders
 466;Felföldi K.;1;2663;1500;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -8504,7 +8504,7 @@ NP-BAR20-6000;3595
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261015-115255.txt;cuttingplan_20261015-115255.txt;dk8K0AwH3cMl6U+J92hzPPu194srCtRKqEnZ6boFZx8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261015-115255.txt;cuttingplan_20261015-115255.txt;dk8K0AwH3cMl6U+J92hzPPu194srCtRKqEnZ6boFZx8=;Present;[orders]
 orders
 436;Jola, Siófok_bolt;1;1675;1285;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -8562,7 +8562,7 @@ NP-BAR20-6000;2040
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261016-095121.txt;cuttingplan_20261016-095121.txt;l0jfaEAUfpLnlwiDDkjm3WCiiGmxRfunRA2vdsFVkdg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261016-095121.txt;cuttingplan_20261016-095121.txt;l0jfaEAUfpLnlwiDDkjm3WCiiGmxRfunRA2vdsFVkdg=;Present;[orders]
 orders
 2617;Imre B. Nyh.;1;410;430;2026-12-15;ROL;MINI;Teljes;2;0;0;2;;SM;[materials]
 materials
@@ -8626,7 +8626,7 @@ ROL-P;578
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261016-095121_2.txt;cuttingplan_20261016-095121_2.txt;CEBKD/ybDsrvpwvGtAdCumQCz2+aH/3ke5norGfkutE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261016-095121_2.txt;cuttingplan_20261016-095121_2.txt;CEBKD/ybDsrvpwvGtAdCumQCz2+aH/3ke5norGfkutE=;Present;[orders]
 orders
 2617;Imre B. Nyh.;1;410;430;2026-12-15;ROL;MINI;Teljes;1;0;0;1;;SM;[materials]
 materials
@@ -8638,7 +8638,7 @@ TE-S-18;380
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261016-133122.txt;cuttingplan_20261016-133122.txt;guTxmK+t9sEHt8go8bHxJ0gYIKJ8/kaLWRWpoZU43J0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261016-133122.txt;cuttingplan_20261016-133122.txt;guTxmK+t9sEHt8go8bHxJ0gYIKJ8/kaLWRWpoZU43J0=;Present;[orders]
 orders
 833;LizaText;1;1600;1200;2026-12-15;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -8719,7 +8719,7 @@ SR-P-3000;1570
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261019-071141.txt;cuttingplan_20261019-071141.txt;b98kU9EsFImPCw2l3bIj97Qr7Fcvy6RbCtu08rhoKl4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261019-071141.txt;cuttingplan_20261019-071141.txt;b98kU9EsFImPCw2l3bIj97Qr7Fcvy6RbCtu08rhoKl4=;Present;[orders]
 orders
 849;Orbán T.;4;777;1260;2026-12-15;SR;MINIT;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -8793,7 +8793,7 @@ MT-L2;1065
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261019-154107.txt;cuttingplan_20261019-154107.txt;RMD8GW+0ca0YEGOlwmn1zqRGsY5Tg8gJ6jWP0e85zXE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261019-154107.txt;cuttingplan_20261019-154107.txt;RMD8GW+0ca0YEGOlwmn1zqRGsY5Tg8gJ6jWP0e85zXE=;Present;[orders]
 orders
 444;MolKomfort, Eger;1;2295;2770;2026-12-15;NP;CIP;Gyartasi;2;0;0;2;RAL 7016;SM;[materials]
 materials
@@ -8832,7 +8832,7 @@ NP-BAR20-6000;1105
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261021-102350.txt;cuttingplan_20261021-102350.txt;9ZIUTp7qGx1t9Qr6JQeJV0ViOLWRed/TkvwVRzcTklg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261021-102350.txt;cuttingplan_20261021-102350.txt;9ZIUTp7qGx1t9Qr6JQeJV0ViOLWRed/TkvwVRzcTklg=;Present;[orders]
 orders
 2653;Rada;1;580;1600;2026-12-15;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -8846,7 +8846,7 @@ ROL-P;535
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261021-104334.txt;cuttingplan_20261021-104334.txt;h8dLp9/FXaoDAUXuPXWx8uVO6psaiw0xglHL5GXFplY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261021-104334.txt;cuttingplan_20261021-104334.txt;h8dLp9/FXaoDAUXuPXWx8uVO6psaiw0xglHL5GXFplY=;Present;[orders]
 orders
 2638;Karancsi L.;1;945;2350;2026-12-15;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -8905,7 +8905,7 @@ ROL-P;750
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261021-104902.txt;cuttingplan_20261021-104902.txt;JcuVvAtEVqJhNHrHOhyNFzfpmIGfACO3NnaVxbmbgws=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261021-104902.txt;cuttingplan_20261021-104902.txt;JcuVvAtEVqJhNHrHOhyNFzfpmIGfACO3NnaVxbmbgws=;Present;[orders]
 orders
 880;Kiss Árnyékolás, Pécs;1;404;1330;2026-12-15;SR;TN;Gyartasi;3;0;0;3;;SM;[materials]
 materials
@@ -8936,7 +8936,7 @@ SR-P-3000;740
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261022-064059.txt;cuttingplan_20261022-064059.txt;Q5pSTxghqk/g8l80UnigFz5YOJnmfwgvYJ4lFH8xGd4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261022-064059.txt;cuttingplan_20261022-064059.txt;Q5pSTxghqk/g8l80UnigFz5YOJnmfwgvYJ4lFH8xGd4=;Present;[orders]
 orders
 436;Jola, Siófok_bolt;1;1675;1285;2026-12-15;NP;CIP;Gyartasi;2;0;0;2;RAL 7016;SM;[materials]
 materials
@@ -8960,7 +8960,7 @@ NP-BAR20-6000;1715
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261026-103553.txt;cuttingplan_20261026-103553.txt;xBbHfb3ILC4gLtNyauHYEf6CrPT7GGJeLwljvuKq04I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261026-103553.txt;cuttingplan_20261026-103553.txt;xBbHfb3ILC4gLtNyauHYEf6CrPT7GGJeLwljvuKq04I=;Present;[orders]
 orders
 2668;Z&Z Team Kft.;1;1700;1400;2026-12-15;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9020,7 +9020,7 @@ MT-L2;1300
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261027-071100.txt;cuttingplan_20261027-071100.txt;2XNPXgFcm5txU3mKo2b0/z1MZwRXXqWi2QoHbuEn6ec=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261027-071100.txt;cuttingplan_20261027-071100.txt;2XNPXgFcm5txU3mKo2b0/z1MZwRXXqWi2QoHbuEn6ec=;Present;[orders]
 orders
 478;Sideral, Ro;1;1950;2340;2026-10-29;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -9105,7 +9105,7 @@ NP-BAR20-6000;2955
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261027-071100_koala_vas.txt;cuttingplan_20261027-071100_koala_vas.txt;QesAf+xcJmyTbRtEXWZGu1BZms/304+42Hu75CkGhms=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261027-071100_koala_vas.txt;cuttingplan_20261027-071100_koala_vas.txt;QesAf+xcJmyTbRtEXWZGu1BZms/304+42Hu75CkGhms=;Present;[orders]
 orders
 497;KoalaAblak, Bp.;1;4375;2220;2026-10-29;NP;CIP;Gyartasi;2;0;0;2;RAL 9010;SM;[materials]
 materials
@@ -9119,7 +9119,7 @@ NP-BAR20-6000;2955
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261027-142143.txt;cuttingplan_20261027-142143.txt;6ljHpklGsfovOkRAArgSh8zwDgDgs0FDu0aj6s0uqOc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261027-142143.txt;cuttingplan_20261027-142143.txt;6ljHpklGsfovOkRAArgSh8zwDgDgs0FDu0aj6s0uqOc=;Present;[orders]
 orders
 2688;Perei J., Bcs;1;660;1400;2026-11-03;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9132,7 +9132,7 @@ NP-CLB2;2212
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261027-154751.txt;cuttingplan_20261027-154751.txt;evBZcNzZl8se0EX5L7GhhA0gSfbH5+Ii9EozMBiWgN8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261027-154751.txt;cuttingplan_20261027-154751.txt;evBZcNzZl8se0EX5L7GhhA0gSfbH5+Ii9EozMBiWgN8=;Present;[orders]
 orders
 447;JanóRedőny, Pécs;1;2160;1850;2026-10-30;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -9163,7 +9163,7 @@ NP-BAR20-6000;1195
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261028-102722.txt;cuttingplan_20261028-102722.txt;+WtAWwKqDe25LU5oCbFw5gdqbq0GFhNS/2ufrthpgV4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261028-102722.txt;cuttingplan_20261028-102722.txt;+WtAWwKqDe25LU5oCbFw5gdqbq0GFhNS/2ufrthpgV4=;Present;[orders]
 orders
 10001;bolt;1;1300;1000;2026-10-29;ROL;UJGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9172,7 +9172,7 @@ ROL-GYZ;1290
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261028-105213.txt;cuttingplan_20261028-105213.txt;+sPO6ibkH/OGWTxThes84bDpW6afhggALjxYlBuGQUg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261028-105213.txt;cuttingplan_20261028-105213.txt;+sPO6ibkH/OGWTxThes84bDpW6afhggALjxYlBuGQUg=;Present;[orders]
 orders
 2691;Rellux, Győr;1;1710;1300;2026-11-02;ROL;SRTOK;Gyartasi;3;0;0;3;RAL 8019;SM;[materials]
 materials
@@ -9249,7 +9249,7 @@ MT-L2;1450
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261028-152121.txt;cuttingplan_20261028-152121.txt;0k6bljkgtZP7DbjKen5upRCYR9ALkrMdMysLzw44XXA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261028-152121.txt;cuttingplan_20261028-152121.txt;0k6bljkgtZP7DbjKen5upRCYR9ALkrMdMysLzw44XXA=;Present;[orders]
 orders
 10002;RolettaMűhely;22;3000;1000;2026-10-30;SR;TN;Gyartasi;1;0;0;1;RAL 9016;SM;[materials]
 materials
@@ -9257,7 +9257,7 @@ SR-P-3000_NATUR;3000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-065835.txt;cuttingplan_20261030-065835.txt;+s0PevA7mLoSnX2ZdCrh/ENzNinK60qn2HTkweNDj0I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-065835.txt;cuttingplan_20261030-065835.txt;+s0PevA7mLoSnX2ZdCrh/ENzNinK60qn2HTkweNDj0I=;Present;[orders]
 orders
 512;Frama, Sorel;1;3040;2750;2026-11-05;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -9315,7 +9315,7 @@ NP-BAR20-6000;2825
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-070047.txt;cuttingplan_20261030-070047.txt;ZTtRfuiUOY2Q+GB7MNHvT5jebAhp3gBT9QVe9ecc2HQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-070047.txt;cuttingplan_20261030-070047.txt;ZTtRfuiUOY2Q+GB7MNHvT5jebAhp3gBT9QVe9ecc2HQ=;Present;[orders]
 orders
 502;Főnix;1;2940;2900;2026-11-03;NP;CIP;Gyartasi;6;0;0;6;RAL 1015;SM;[materials]
 materials
@@ -9409,7 +9409,7 @@ NP-BAR20-6000;985
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-070047_lab.txt;cuttingplan_20261030-070047_lab.txt;y5hiVx6wZHkK3Nmz8RhgsZwCn/nxlVKgayU4kDnH+k8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-070047_lab.txt;cuttingplan_20261030-070047_lab.txt;y5hiVx6wZHkK3Nmz8RhgsZwCn/nxlVKgayU4kDnH+k8=;Present;[orders]
 orders
 505;Felföldi K.;1;2320;1170;2026-11-03;NP;CIP;Gyartasi;1;0;0;1;RAL 7016;FS;[materials]
 materials
@@ -9449,7 +9449,7 @@ NP-CL2+CLT2+CLBR2-9010;997
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-070047_vas.txt;cuttingplan_20261030-070047_vas.txt;t/urA3W0JXtdKXd/xNbeksqSYKF71hCdF/4+49KkRkI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-070047_vas.txt;cuttingplan_20261030-070047_vas.txt;t/urA3W0JXtdKXd/xNbeksqSYKF71hCdF/4+49KkRkI=;Present;[orders]
 orders
 523;Fény-Őr, Bp.;1;1580;1320;2026-11-05;NP;CIP;Gyartasi;2;0;0;2;RAL 9010;SM;[materials]
 materials
@@ -9488,7 +9488,7 @@ NP-BAR20-6000;985
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-081829.txt;cuttingplan_20261030-081829.txt;w286DOqyHEy14fXRyCTz3AG6MmPbtH5+swxfhph6Ils=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-081829.txt;cuttingplan_20261030-081829.txt;w286DOqyHEy14fXRyCTz3AG6MmPbtH5+swxfhph6Ils=;Present;[orders]
 orders
 2604;AblakGenerál, Pécs;1;2200;2420;2026-10-30;ROL;ER;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9512,7 +9512,7 @@ ROL-GYZ;2160
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-115351.txt;cuttingplan_20261030-115351.txt;cNgtGgyHjq8CFfvLFYSfkO7lt3UoRlrXVeNmGLAhITQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-115351.txt;cuttingplan_20261030-115351.txt;cNgtGgyHjq8CFfvLFYSfkO7lt3UoRlrXVeNmGLAhITQ=;Present;[orders]
 orders
 10003;RolettaMűhely;5;1015;1000;2026-10-31;ROL;UJGY;Gyartasi;1;0;0;1;;SM;[materials]
 materials
@@ -9520,7 +9520,7 @@ ROL-GYZ;1015
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261030-132020.txt;cuttingplan_20261030-132020.txt;kXF4Wy/BVPahkG8E5iIUtnyk5/EEstlMMcze+CrLy34=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261030-132020.txt;cuttingplan_20261030-132020.txt;kXF4Wy/BVPahkG8E5iIUtnyk5/EEstlMMcze+CrLy34=;Present;[orders]
 orders
 2713;Jakufa, Nyh.;1;400;600;2026-10-30;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9571,7 +9571,7 @@ MT-L2;340
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261102-115843.txt;cuttingplan_20261102-115843.txt;Opios7zInuZSjQjg17pPjYOKgJK1sSiyOO4ySVNe9Zs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261102-115843.txt;cuttingplan_20261102-115843.txt;Opios7zInuZSjQjg17pPjYOKgJK1sSiyOO4ySVNe9Zs=;Present;[orders]
 orders
 520;Szajkó, Győr;1;1035;1829;2026-11-02;NP;CIP;Gyartasi;6;0;0;6;RAL 1019;FS;[materials]
 materials
@@ -9584,7 +9584,7 @@ NP-CL2+CLT2+CLBR2;1726
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261103-125947.txt;cuttingplan_20261103-125947.txt;lO6xrPPjHP6c5DoPCDrXi1xuQ65nbaF6epPxxYudlYc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261103-125947.txt;cuttingplan_20261103-125947.txt;lO6xrPPjHP6c5DoPCDrXi1xuQ65nbaF6epPxxYudlYc=;Present;[orders]
 orders
 2722;L.Zs., Nyh;1;775;2300;2026-11-11;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9655,7 +9655,7 @@ SR-P-3000;770
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261104-072921.txt;cuttingplan_20261104-072921.txt;5U/baX3zUQ1kXnAdvFDsov4Tlc37odIrZ+DEocWZUwY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261104-072921.txt;cuttingplan_20261104-072921.txt;5U/baX3zUQ1kXnAdvFDsov4Tlc37odIrZ+DEocWZUwY=;Present;[orders]
 orders
 2729;AjtóPark, Ef_Pécs.;1;1815;2200;2026-11-13;ROL;MOT;Teljes;2;0;0;2;;SM;[materials]
 materials
@@ -9719,7 +9719,7 @@ ROL-EZ;1755
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261104-104426.txt;cuttingplan_20261104-104426.txt;eVFsdU7WFm9eEHbU/MJZ2ewUwI9NY4crTIGGyMj/LvM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261104-104426.txt;cuttingplan_20261104-104426.txt;eVFsdU7WFm9eEHbU/MJZ2ewUwI9NY4crTIGGyMj/LvM=;Present;[orders]
 orders
 509;Szajkó, Győr;1;990;1745;2026-11-09;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -9795,7 +9795,7 @@ NP-BAR22-3000;1770
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261105-092255.txt;cuttingplan_20261105-092255.txt;3LsJxDGhNZVUy3egLQRZP99cfvbfbv69tbOW2jz5RrA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261105-092255.txt;cuttingplan_20261105-092255.txt;3LsJxDGhNZVUy3egLQRZP99cfvbfbv69tbOW2jz5RrA=;Present;[orders]
 orders
 2743;Hovefa, Szeged;1;750;1950;2026-11-11;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -9844,7 +9844,7 @@ ROL-P;1735
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261105-153923.txt;cuttingplan_20261105-153923.txt;9yj6s9FB0h9RQtMX6bERFY0vcCL5h0nOd8YVsC53DJc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261105-153923.txt;cuttingplan_20261105-153923.txt;9yj6s9FB0h9RQtMX6bERFY0vcCL5h0nOd8YVsC53DJc=;Present;[orders]
 orders
 923;Szűcs K.;1;1100;1870;2026-11-06;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -9905,7 +9905,7 @@ SR-P-3000;1840
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261106-124809.txt;cuttingplan_20261106-124809.txt;vUhsm/yPuBtwSJHsQ7M0PeTdecp4sewT9rRHrszh8q8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261106-124809.txt;cuttingplan_20261106-124809.txt;vUhsm/yPuBtwSJHsQ7M0PeTdecp4sewT9rRHrszh8q8=;Present;[orders]
 orders
 553;Braun, Győr;1;3500;1600;2026-11-23;NP;BOW;Gyartasi;5;0;0;5;RAL 7016;FS;[materials]
 materials
@@ -9926,7 +9926,7 @@ NP-BAR20-6000;985
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261106-124811.txt;cuttingplan_20261106-124811.txt;mPXkwiknJdJ51wm2Hs6j5Yj/F8yloyaKp+vT1si2EC0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261106-124811.txt;cuttingplan_20261106-124811.txt;mPXkwiknJdJ51wm2Hs6j5Yj/F8yloyaKp+vT1si2EC0=;Present;[orders]
 orders
 557;Sutyinszki Zolt, Bcs.;1;1450;880;2026-11-24;NP;BOW;Gyartasi;5;0;0;5;RAL 8019;SM;[materials]
 materials
@@ -9938,7 +9938,7 @@ NP-BAR12-4000;1365
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261109-081448.txt;cuttingplan_20261109-081448.txt;DmIl2nDkQSFUsxfz0RcjMxrnCYIkIJuF1UqYi15vL94=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261109-081448.txt;cuttingplan_20261109-081448.txt;DmIl2nDkQSFUsxfz0RcjMxrnCYIkIJuF1UqYi15vL94=;Present;[orders]
 orders
 545;KoalaAblak, Bp.;1;3310;2700;2026-11-17;NP;CIP;Gyartasi;6;0;0;6;RAL 8019;SM;[materials]
 materials
@@ -9978,7 +9978,7 @@ NP-BAR20-6000;935
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261109-083103.txt;cuttingplan_20261109-083103.txt;dAo/bCJpTFASun7Wwbf0sy/cRvw9ywx5Z+Ug0bp2VKA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261109-083103.txt;cuttingplan_20261109-083103.txt;dAo/bCJpTFASun7Wwbf0sy/cRvw9ywx5Z+Ug0bp2VKA=;Present;[orders]
 orders
 2705;Függönycenter;1;735;1450;2026-11-10;ROL;TSIN;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -10024,7 +10024,7 @@ MT-L2;1450
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261110-103951.txt;cuttingplan_20261110-103951.txt;kUXOP3vOe26hDbhIw4KmpMoFrpoJaeOn/onssMk9RjQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261110-103951.txt;cuttingplan_20261110-103951.txt;kUXOP3vOe26hDbhIw4KmpMoFrpoJaeOn/onssMk9RjQ=;Present;[orders]
 orders
 2765;Tóth Á., Bcs.;1;605;1200;2026-11-17;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10057,7 +10057,7 @@ ROL-P;463
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261110-123634.txt;cuttingplan_20261110-123634.txt;Hx1VOyl6QyIu7UvzjyxYZeGH1DZcU6RQZBeWvUY4sxg=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261110-123634.txt;cuttingplan_20261110-123634.txt;Hx1VOyl6QyIu7UvzjyxYZeGH1DZcU6RQZBeWvUY4sxg=;Present;[orders]
 orders
 937;Eged J., Bcs.;1;660;1800;2026-11-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -10096,7 +10096,7 @@ SR-P-3000;700
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261111-114758.txt;cuttingplan_20261111-114758.txt;cURSCkTBBomtTJdOfQPZ0u6iQkrTIhdrLm+PBVEQEuM=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261111-114758.txt;cuttingplan_20261111-114758.txt;cURSCkTBBomtTJdOfQPZ0u6iQkrTIhdrLm+PBVEQEuM=;Present;[orders]
 orders
 10003;RolettaMűhely;1;1900;1000;2026-11-12;ROL;SRTOK;Gyartasi;3;0;0;3;;SM;[materials]
 materials
@@ -10112,7 +10112,7 @@ ROL-GYZ;1500
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261111-120538.txt;cuttingplan_20261111-120538.txt;B7+3tGqqXPLLY+Yh0wqITPAIfUTFetx2BYlh3Spcxio=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261111-120538.txt;cuttingplan_20261111-120538.txt;B7+3tGqqXPLLY+Yh0wqITPAIfUTFetx2BYlh3Spcxio=;Present;[orders]
 orders
 10004;10005;2;1755;3200;2026-11-12;NP;BOW;Gyartasi;1;0;0;1;;SM;[materials]
 materials
@@ -10128,7 +10128,7 @@ NP-BAR12-4000;1670
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261112-083115.txt;cuttingplan_20261112-083115.txt;a7sdrU1mc/1C3y3R7wE9Lm5OdhsDlFLgEicubd2rHNo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261112-083115.txt;cuttingplan_20261112-083115.txt;a7sdrU1mc/1C3y3R7wE9Lm5OdhsDlFLgEicubd2rHNo=;Present;[orders]
 orders
 2778;Bence L.;1;670;900;2026-11-19;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10177,7 +10177,7 @@ ROL-GYZ;830
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261112-094337.txt;cuttingplan_20261112-094337.txt;G597bHNzdGHBbfZpG1FWJ2YTlsd4BfcsZlhdXe1oml4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261112-094337.txt;cuttingplan_20261112-094337.txt;G597bHNzdGHBbfZpG1FWJ2YTlsd4BfcsZlhdXe1oml4=;Present;[orders]
 orders
 10008;SürgősTétel;2;100;2500;2026-11-12;NP;CIP;Gyartasi;1;0;0;1;RAL 7016;SM;[materials]
 materials
@@ -10185,7 +10185,7 @@ NP-CL2+CLT2+CLBR2-7016;2500
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261112-115850.txt;cuttingplan_20261112-115850.txt;5lDDgot4BNYwW0UdAAXQacOYqh11lSJPZUuorQsJicI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261112-115850.txt;cuttingplan_20261112-115850.txt;5lDDgot4BNYwW0UdAAXQacOYqh11lSJPZUuorQsJicI=;Present;[orders]
 orders
 563;Szajkó, Győr;1;3460;2270;2026-11-23;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -10225,7 +10225,7 @@ NP-BAR20-6000;3180
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261113-091456.txt;cuttingplan_20261113-091456.txt;qt6aaDM/VtqulTRuTva0VmZPsEMJWOfnPUEtGGgfRf0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261113-091456.txt;cuttingplan_20261113-091456.txt;qt6aaDM/VtqulTRuTva0VmZPsEMJWOfnPUEtGGgfRf0=;Present;[orders]
 orders
 2793;Tóth Mónika;1;972;1100;2026-11-20;ROL;TET;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10274,7 +10274,7 @@ ROL-P;685
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261113-115022.txt;cuttingplan_20261113-115022.txt;Y7ZkKPudVe7iRW32oHbGgGcXBLBPtezr/a9NnBgX9YQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261113-115022.txt;cuttingplan_20261113-115022.txt;Y7ZkKPudVe7iRW32oHbGgGcXBLBPtezr/a9NnBgX9YQ=;Present;[orders]
 orders
 950;Atiza 2000, Szolnok;4;410;1340;2026-11-20;SR;MINIT;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -10313,7 +10313,7 @@ MT-L2;935
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261116-093703.txt;cuttingplan_20261116-093703.txt;jGEN1VMDkrFV1BWPrZrg71hinSwxOXnz1V6GgbljAJA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261116-093703.txt;cuttingplan_20261116-093703.txt;jGEN1VMDkrFV1BWPrZrg71hinSwxOXnz1V6GgbljAJA=;Present;[orders]
 orders
 573;Szajkó, Győr;1;1200;3360;2026-11-30;NP;BOW;Gyartasi;5;0;0;5;RAL 8017;SM;[materials]
 materials
@@ -10350,7 +10350,7 @@ NP-BAR20-6000;1275
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261116-093703_vas.txt;cuttingplan_20261116-093703_vas.txt;S+IYsoiRjUBon0GKrqUxYZ8EbZRIFjYBK33aV+MBEL0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261116-093703_vas.txt;cuttingplan_20261116-093703_vas.txt;S+IYsoiRjUBon0GKrqUxYZ8EbZRIFjYBK33aV+MBEL0=;Present;[orders]
 orders
 573;Szajkó, Győr;1;1200;3360;2026-11-30;NP;BOW;Gyartasi;2;0;0;2;RAL 8017;SM;[materials]
 materials
@@ -10374,7 +10374,7 @@ NP-BAR20-6000;1275
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261117-110808.txt;cuttingplan_20261117-110808.txt;LuqxVerOxpjAobcsAJxevbaF2L06IjvVqCMbdxVGUKk=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261117-110808.txt;cuttingplan_20261117-110808.txt;LuqxVerOxpjAobcsAJxevbaF2L06IjvVqCMbdxVGUKk=;Present;[orders]
 orders
 2812;Fenstermann, Szolnok;1;315;350;2026-11-20;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -10420,7 +10420,7 @@ MT-L2;1235
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261117-141626.txt;cuttingplan_20261117-141626.txt;oboe9yZJL6Uu2ptLt30I9mi6gLAytiV301iN8T+RWvo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261117-141626.txt;cuttingplan_20261117-141626.txt;oboe9yZJL6Uu2ptLt30I9mi6gLAytiV301iN8T+RWvo=;Present;[orders]
 orders
 2815;Bor M.;1;450;1500;2026-11-20;ROL;ALAP;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10471,7 +10471,7 @@ MT-L2;275
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261118-085520.txt;cuttingplan_20261118-085520.txt;2Oe1Q3/75fxAovh7ny7QHyS0BCx+KoIrUqPmcy/JFAA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261118-085520.txt;cuttingplan_20261118-085520.txt;2Oe1Q3/75fxAovh7ny7QHyS0BCx+KoIrUqPmcy/JFAA=;Present;[orders]
 orders
 584;Kezs Ablak, Bcs.;1;1120;2030;2026-12-01;NP;CIP;Gyartasi;6;0;0;6;RAL 8004;SM;[materials]
 materials
@@ -10511,7 +10511,7 @@ NP-BAR20-6000;1055
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261118-150045.txt;cuttingplan_20261118-150045.txt;xWRBtIvKE6xmv3VSkRewH7PUVqSfe6wbuzB6HJimRVU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261118-150045.txt;cuttingplan_20261118-150045.txt;xWRBtIvKE6xmv3VSkRewH7PUVqSfe6wbuzB6HJimRVU=;Present;[orders]
 orders
 581;Ablakbeépítő, Mtúr.;1;4060;1780;2026-11-30;NP;CIP;Gyartasi;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -10524,7 +10524,7 @@ NP-BAR20-6000;3885
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261119-082831.txt;cuttingplan_20261119-082831.txt;u/IAIbs7a2E7jKR6WmLSIbisRKTzr1dBBngPj+/ZM0k=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261119-082831.txt;cuttingplan_20261119-082831.txt;u/IAIbs7a2E7jKR6WmLSIbisRKTzr1dBBngPj+/ZM0k=;Present;[orders]
 orders
 2826;Generálkiv., Pécs;1;700;1005;2026-11-20;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -10594,7 +10594,7 @@ SR-P-3000;900
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261120-103701.txt;cuttingplan_20261120-103701.txt;teExjB6mejYz88SdChuzrnSF1llyAxLdzvI/foiIIjw=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261120-103701.txt;cuttingplan_20261120-103701.txt;teExjB6mejYz88SdChuzrnSF1llyAxLdzvI/foiIIjw=;Present;[orders]
 orders
 590;Frama, Ayanter;2;950;1510;2026-12-02;NP;CIP;Gyartasi;6;0;0;6;RAL 9010;SM;[materials]
 materials
@@ -10643,7 +10643,7 @@ NP-BAR20-6000;1505
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261123-093413.txt;cuttingplan_20261123-093413.txt;9jH3kLW3BazYUrE6bm36e2rMaWIlI7kkNDctWnK6JKc=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261123-093413.txt;cuttingplan_20261123-093413.txt;9jH3kLW3BazYUrE6bm36e2rMaWIlI7kkNDctWnK6JKc=;Present;[orders]
 orders
 2834;Bányai L.;1;1030;1280;2026-11-26;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10718,7 +10718,7 @@ SR-P-3000;1525
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261124-080635.txt;cuttingplan_20261124-080635.txt;TH93C08IPinweNip5G6Y5Z8c3R1ciSXBbFPfyiuNk4s=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261124-080635.txt;cuttingplan_20261124-080635.txt;TH93C08IPinweNip5G6Y5Z8c3R1ciSXBbFPfyiuNk4s=;Present;[orders]
 orders
 597;T-Delux;1;3495;2175;2026-12-04;NP;CIP;Gyartasi;6;0;0;6;RAL 8019;SM;[materials]
 materials
@@ -10785,7 +10785,7 @@ NP-BAR20-6000;3275
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261124-080635_lab.txt;cuttingplan_20261124-080635_lab.txt;4LGdkAVjCR4XTnMnzq+S4lCmXPwW6gwc0BlWHO8rx9w=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261124-080635_lab.txt;cuttingplan_20261124-080635_lab.txt;4LGdkAVjCR4XTnMnzq+S4lCmXPwW6gwc0BlWHO8rx9w=;Present;[orders]
 orders
 597;T-Delux;1;3495;2175;2026-12-04;NP;CIP;Gyartasi;1;0;0;1;RAL 8019;SM;[materials]
 materials
@@ -10817,7 +10817,7 @@ NP-CL2+CLT2+CLBR2-9010;1837
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261126-075854.txt;cuttingplan_20261126-075854.txt;L5ABqIJVElU4FtRcST+Og3+pqp42SRvTdnDIvBU2Gw0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261126-075854.txt;cuttingplan_20261126-075854.txt;L5ABqIJVElU4FtRcST+Og3+pqp42SRvTdnDIvBU2Gw0=;Present;[orders]
 orders
 1002;Szűcs K.;1;1150;1260;2026-12-03;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -10877,7 +10877,7 @@ SR-P-3000;2460
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261126-153119.txt;cuttingplan_20261126-153119.txt;CkInzkRKE3l9VQ3gdKrNcBlyW9Po/t16S1LtVKG7Qu8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261126-153119.txt;cuttingplan_20261126-153119.txt;CkInzkRKE3l9VQ3gdKrNcBlyW9Po/t16S1LtVKG7Qu8=;Present;[orders]
 orders
 2853;Magyari Attila;1;1100;1600;2026-12-04;ROL;MAXI;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10946,7 +10946,7 @@ ROL-GYZ;1000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261127-151302.txt;cuttingplan_20261127-151302.txt;P9894JGdHu9A5hbZXW5amHSy66mYeNX96maDPfXEz1c=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261127-151302.txt;cuttingplan_20261127-151302.txt;P9894JGdHu9A5hbZXW5amHSy66mYeNX96maDPfXEz1c=;Present;[orders]
 orders
 1006_2;Bob;1;520;1500;2026-12-01;SR;MINIT;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -10957,7 +10957,7 @@ MT-L2;1500
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261130-085753.txt;cuttingplan_20261130-085753.txt;TW4bewsiHjeml3B7ptL7uhWgzNZpCq1Y3Sss22PL1Po=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261130-085753.txt;cuttingplan_20261130-085753.txt;TW4bewsiHjeml3B7ptL7uhWgzNZpCq1Y3Sss22PL1Po=;Present;[orders]
 orders
 2873;Bányai L.;1;1040;1301;2026-12-04;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -10995,7 +10995,7 @@ MT-L2;1195
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261130-122208.txt;cuttingplan_20261130-122208.txt;3zuaf4J3PdREGQUupl4E2Ny3bD37HsmbseViKnsOnqs=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261130-122208.txt;cuttingplan_20261130-122208.txt;3zuaf4J3PdREGQUupl4E2Ny3bD37HsmbseViKnsOnqs=;Present;[orders]
 orders
 614;Szajkó, Győr;1;3040;2430;2026-12-07;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;FS;[materials]
 materials
@@ -11035,11 +11035,11 @@ NP-BAR20-6000;2645
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261130-185707.txt;cuttingplan_20261130-185707.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261130-185707.txt;cuttingplan_20261130-185707.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261130-190322.txt;cuttingplan_20261130-190322.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261130-190322.txt;cuttingplan_20261130-190322.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261201-115042.txt;cuttingplan_20261201-115042.txt;F6TFdd6AqGp7CKntp0gFp5YnBWOkR4ZkBOmmlpNfqHI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261201-115042.txt;cuttingplan_20261201-115042.txt;F6TFdd6AqGp7CKntp0gFp5YnBWOkR4ZkBOmmlpNfqHI=;Present;[orders]
 orders
 1009;Orbán Tibor;2;810;1900;2026-12-04;SR;TN;Gyartasi;4;0;0;4;RAL 8011;SM;[materials]
 materials
@@ -11094,7 +11094,7 @@ ROL-GYZ;1135
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261201-133048.txt;cuttingplan_20261201-133048.txt;U0YvZcLc/6cLZtEgei1VTVif/EXOlwEXVpnR9fgNOwA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261201-133048.txt;cuttingplan_20261201-133048.txt;U0YvZcLc/6cLZtEgei1VTVif/EXOlwEXVpnR9fgNOwA=;Present;[orders]
 orders
 2897;Antal Viktor, Eger;1;659;1220;2026-12-02;ROL;TET_NAGY;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -11138,7 +11138,7 @@ ROL-P;632
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261202-082650.txt;cuttingplan_20261202-082650.txt;Zw8QYPlely/L7S0jED9bioSSv+26Wx6vs32ER0hcOz4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261202-082650.txt;cuttingplan_20261202-082650.txt;Zw8QYPlely/L7S0jED9bioSSv+26Wx6vs32ER0hcOz4=;Present;[orders]
 orders
 610;Limaker, Nyh;1;3055;2090;2026-12-09;NP;CIP;Gyartasi;6;0;0;6;RAL 8011;SM;[materials]
 materials
@@ -11160,7 +11160,7 @@ NP-BAR20-6000;2325
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261202-094802.txt;cuttingplan_20261202-094802.txt;hgK+L87tQ+M5WsKoRe26+gXBG/8hZOVP5tb6/3VtbyQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261202-094802.txt;cuttingplan_20261202-094802.txt;hgK+L87tQ+M5WsKoRe26+gXBG/8hZOVP5tb6/3VtbyQ=;Present;[orders]
 orders
 1016;TransEU, Msz;1;1050;1390;2026-12-10;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -11206,7 +11206,7 @@ MT-L2;966
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261203-082257.txt;cuttingplan_20261203-082257.txt;DlGSuYh0019GqOabjHz1tDXaOcfVgW61nNMqsxzLXe4=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261203-082257.txt;cuttingplan_20261203-082257.txt;DlGSuYh0019GqOabjHz1tDXaOcfVgW61nNMqsxzLXe4=;Present;[orders]
 orders
 620;Generálkiv., Pécs;1;1058;2190;2026-12-11;NP;CIP;Gyartasi;6;0;0;6;RAL 8017;MT;[materials]
 materials
@@ -11273,7 +11273,7 @@ NP-BAR20-6000;2079
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261203-112236.txt;cuttingplan_20261203-112236.txt;u8f59TjDeTIkBA3npyFvSEPzUTt4j/ibMw1FDl+r9UU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261203-112236.txt;cuttingplan_20261203-112236.txt;u8f59TjDeTIkBA3npyFvSEPzUTt4j/ibMw1FDl+r9UU=;Present;[orders]
 orders
 1026;Tarcsai M.;1;1300;1700;2026-12-08;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -11291,7 +11291,7 @@ SR-P-3000;1000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261204-121757.txt;cuttingplan_20261204-121757.txt;26bE+tDlB/T4hc2I8ix/iXZCo1vMyqUP2Tg6NWvbtuk=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261204-121757.txt;cuttingplan_20261204-121757.txt;26bE+tDlB/T4hc2I8ix/iXZCo1vMyqUP2Tg6NWvbtuk=;Present;[orders]
 orders
 629;RedőnyTech_ET/601;1;1000;2360;2026-12-04;NP;CIP;Gyartasi;1;0;0;1;;SM;[materials]
 materials
@@ -11299,7 +11299,7 @@ NP-CLB2;2257
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261204-135048.txt;cuttingplan_20261204-135048.txt;VVxVChGbznZVp17alj3NobWThQsgDSO31x5xDUKcFKE=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261204-135048.txt;cuttingplan_20261204-135048.txt;VVxVChGbznZVp17alj3NobWThQsgDSO31x5xDUKcFKE=;Present;[orders]
 orders
 10008;RolettaMűhely;1;880;1000;2026-12-04;SR;T;Gyartasi;1;0;0;1;;SM;[materials]
 materials
@@ -11311,9 +11311,9 @@ SR-P-3000;853
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261205-191853.txt;cuttingplan_20261205-191853.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261205-191853.txt;cuttingplan_20261205-191853.txt;ca16J3HKi0PJxsVeinHEnn8oCLiXienD3GMH8tQH3QQ=;Present;[orders]
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261207-105232.txt;cuttingplan_20261207-105232.txt;slMHTk5+ITmrjX66yiZASJ4hA85nsx+Dpobb24yRO7I=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261207-105232.txt;cuttingplan_20261207-105232.txt;slMHTk5+ITmrjX66yiZASJ4hA85nsx+Dpobb24yRO7I=;Present;[orders]
 orders
 632;KoalaAblak, Bp.;1;3931;2102;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 9006;SM;[materials]
 materials
@@ -11335,7 +11335,7 @@ NP-BAR20-6000;1152
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261207-132122.txt;cuttingplan_20261207-132122.txt;sejFevVUDiZ6ZAvezrUxY0nLToymnHEW8nvs8xr4hbA=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261207-132122.txt;cuttingplan_20261207-132122.txt;sejFevVUDiZ6ZAvezrUxY0nLToymnHEW8nvs8xr4hbA=;Present;[orders]
 orders
 1032;Ozsváth R.;1;1540;1350;2026-12-10;SR;MOT;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -11365,7 +11365,7 @@ ROL-GYZ;615
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261208-091108.txt;cuttingplan_20261208-091108.txt;tkWIK+vS6j6ZV9j3nPCL0WqnVLxuqAPthfDdU6fpFVI=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261208-091108.txt;cuttingplan_20261208-091108.txt;tkWIK+vS6j6ZV9j3nPCL0WqnVLxuqAPthfDdU6fpFVI=;Present;[orders]
 orders
 10010;RolettaMűhely;16;3000;1000;2026-12-09;SR;T;Gyartasi;1;0;0;1;RAL 9016;SM;[materials]
 materials
@@ -11373,7 +11373,7 @@ SR-P-3000_NATUR;3000
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261208-113435.txt;cuttingplan_20261208-113435.txt;JQZzzf+wyO8/0Q36RZKx+Yo9E020BUXxHvIh/KLIP4Y=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261208-113435.txt;cuttingplan_20261208-113435.txt;JQZzzf+wyO8/0Q36RZKx+Yo9E020BUXxHvIh/KLIP4Y=;Present;[orders]
 orders
 2910;Ozsváth R.;1;720;1450;2026-12-09;ROL;RUG;Gyartasi;2;0;0;2;;SM;[materials]
 materials
@@ -11424,7 +11424,7 @@ MT-L2;1540
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261208-123618.txt;cuttingplan_20261208-123618.txt;//4E3dtBFONRVke6eFoL98UgnJzwBhTMdw5zg5TLZGU=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261208-123618.txt;cuttingplan_20261208-123618.txt;//4E3dtBFONRVke6eFoL98UgnJzwBhTMdw5zg5TLZGU=;Present;[orders]
 orders
 644;Baráth Sz. Nyh.;1;930;1950;2026-12-09;NP;CIP;Gyartasi;6;0;0;6;RAL 1015;SM;[materials]
 materials
@@ -11437,7 +11437,7 @@ NP-BAR20-6000;755
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261209-103529.txt;cuttingplan_20261209-103529.txt;7/ZvA332o45dFNJkJmFyD7nmQSPXeX7eIseaw8fuheo=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261209-103529.txt;cuttingplan_20261209-103529.txt;7/ZvA332o45dFNJkJmFyD7nmQSPXeX7eIseaw8fuheo=;Present;[orders]
 orders
 1041;Jancsó István;1;510;2050;2026-12-15;SR;T;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -11609,7 +11609,7 @@ SR-P-3000;720
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261209-115305.txt;cuttingplan_20261209-115305.txt;d3H8KwdmCL8OjwxmWd927yjrdj2UJ1wKOEun3mW3TTY=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261209-115305.txt;cuttingplan_20261209-115305.txt;d3H8KwdmCL8OjwxmWd927yjrdj2UJ1wKOEun3mW3TTY=;Present;[orders]
 orders
 2925;Kiss Árnyékolás, Pécs;1;907;1310;2026-12-11;ROL;TSIN;Uveg;4;0;0;4;;SM;[materials]
 materials
@@ -11620,7 +11620,7 @@ MT-L2;1310
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261211-090330.txt;cuttingplan_20261211-090330.txt;q2uCymkqTJKHi86rKGCdQ2KFq1w+VFzPLjOCj4H4Cds=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261211-090330.txt;cuttingplan_20261211-090330.txt;q2uCymkqTJKHi86rKGCdQ2KFq1w+VFzPLjOCj4H4Cds=;Present;[orders]
 orders
 647;Nyírfa, Nyh;1;1115;2370;2026-12-23;NP;CIP;Gyartasi;6;0;0;6;RAL 9005;SM;[materials]
 materials
@@ -11633,7 +11633,7 @@ NP-BAR20-6000;940
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261211-124906.txt;cuttingplan_20261211-124906.txt;p5bXz0TdFBM/hpyG4r8Tn511FM9O9bFMdwMXHBt392g=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261211-124906.txt;cuttingplan_20261211-124906.txt;p5bXz0TdFBM/hpyG4r8Tn511FM9O9bFMdwMXHBt392g=;Present;[orders]
 orders
 1071;MolKomfort, Eger;10;710;750;2026-12-16;SR;MINIT;Uveg;3;0;0;3;;SM;[materials]
 materials
@@ -11649,7 +11649,7 @@ MT-Z+P;603
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261214-085255.txt;cuttingplan_20261214-085255.txt;xQ7gIWGFut3reUHApcBNBrTXcMk2gzHKerdIOyzCimw=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261214-085255.txt;cuttingplan_20261214-085255.txt;xQ7gIWGFut3reUHApcBNBrTXcMk2gzHKerdIOyzCimw=;Present;[orders]
 orders
 636;KoalaAblak, Bp.;1;3585;2600;2026-12-15;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
 materials
@@ -11707,7 +11707,7 @@ NP-BAR20-6000;2655
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261214-120553.txt;cuttingplan_20261214-120553.txt;dmHs/qHoCT5kiUoSjElW65JJR44rXMXvtZC9PHcK2L8=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261214-120553.txt;cuttingplan_20261214-120553.txt;dmHs/qHoCT5kiUoSjElW65JJR44rXMXvtZC9PHcK2L8=;Present;[orders]
 orders
 1075;MolKomfort, Eger;1;700;1200;2026-12-16;SR;TN;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -11718,7 +11718,7 @@ SR-P-3000;670
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261215-103444.txt;cuttingplan_20261215-103444.txt;tA1TI8COfCKdqemVjU8pwDPeLSkaW7jGfSIkKV0Vs9w=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261215-103444.txt;cuttingplan_20261215-103444.txt;tA1TI8COfCKdqemVjU8pwDPeLSkaW7jGfSIkKV0Vs9w=;Present;[orders]
 orders
 1091;Függönycenter;1;545;1250;2027-01-06;SR;MINIT;Gyartasi;4;0;0;4;;SM;[materials]
 materials
@@ -11785,7 +11785,7 @@ MT-L2;385
 END # materials
 END # orders
 
-/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261215-144328.txt;cuttingplan_20261215-144328.txt;zpGeDq/UFxBYyhrvcV6B0MRB8WPj3tDXKsq/xeVGol0=;Present;[orders]
+/home/zoli/source/repos/CutPlannerPro/testdata/cutting_plans/cuttingplan_20261215-144328.txt;cuttingplan_20261215-144328.txt;zpGeDq/UFxBYyhrvcV6B0MRB8WPj3tDXKsq/xeVGol0=;Present;[orders]
 orders
 10020;RolettaMűhely;1;3820;2381;2026-12-16;NP;CIP;Gyartasi;3;0;0;3;;SM;[materials]
 materials
