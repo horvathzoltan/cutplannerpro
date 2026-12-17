@@ -154,6 +154,8 @@ ProductAssemblyService::analyze(
     auto appendComponent =
         [&](ProductAssemblyComponent component)
     {
+        result.availableComponents.append(component);
+
         const auto* material =
             MaterialRegistry::instance()
                 .findById(component.materialId);
@@ -333,17 +335,20 @@ ProductAssemblyService::analyze(
 
     // 4. Összeállítási változatok felépítése.
 
+    QHash<QUuid, qint64> available;
+
+    for (const auto& component : result.availableComponents)
+    {
+        if (component.quantity <= 0)
+            continue;
+
+        available[component.materialId] +=
+            static_cast<qint64>(component.quantity);
+    }
+
     for (auto& row : result.rows)
     {
         // Rendelkezésre álló konkrét komponensek.
-        QHash<QUuid, qint64> available;
-
-        for (const auto& component : row.components)
-        {
-            if (component.quantity > 0)
-                available[component.materialId] +=
-                    component.quantity;
-        }
 
         // A familyhez tartozó lehetséges role groupok.
         for (const QUuid& groupId : row.roleGroupIds)

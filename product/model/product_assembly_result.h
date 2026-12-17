@@ -38,6 +38,8 @@ struct ProductAssemblyResult
 
     QVector<ProductAssemblyRow> rows;
 
+    // A requestekből normalizált összes komponens.
+    QVector<ProductAssemblyComponent> availableComponents;
     QVector<ProductAssemblyComponent> unassignedComponents;
 
     QStringList issues;
