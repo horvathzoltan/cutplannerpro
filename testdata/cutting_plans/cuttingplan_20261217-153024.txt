@@ -1,0 +1,11 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"650";"Karikas";2800;1500;2748;;1;0;1;"RAL 8014";NP-ROLL70-7000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"650";"Karikas";2800;1500;2680;;1;0;1;"RAL 8014";NP-BAR12-4000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"651";"Karikas";1690;1500;1638;;1;0;1;"RAL 8014";NP-ROLL70-7000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"651";"Karikas";1690;1500;1570;;1;0;1;"RAL 8014";NP-BAR12-4000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"652";"Karikas";1680;2550;1628;;1;0;1;"RAL 8014";NP-ROLL70-7000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"652";"Karikas";1680;2550;1560;;1;0;1;"RAL 8014";NP-BAR12-4000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"653";"Karikas";1690;1500;1638;;1;1;0;"RAL 8014";NP-ROLL70-7000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"653";"Karikas";1690;1500;1570;;1;1;0;"RAL 8014";NP-BAR12-4000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"654";"Karikas";2910;1500;2858;;1;1;0;"RAL 8014";NP-ROLL70-7000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
+"654";"Karikas";2910;1500;2790;;1;1;0;"RAL 8014";NP-BAR12-4000;Width;false;2026.12.22;NP;SIN;meghajtas=kurblis;SM;Gyartasi;UNKNOWN
