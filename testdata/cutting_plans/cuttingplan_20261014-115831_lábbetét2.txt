@@ -1,0 +1,6 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"466";"Felföldi K.";2663;1500;1384;;1;0;0;"RAL 7016";NP-CLBR2;Width;false;2026.12.17;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"467";"Felföldi K.";3585;2290;2174;;1;0;0;"RAL 7016";NP-CLBR2;Width;false;2026.12.17;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"468";"Felföldi K.";653;2280;2164;;1;0;0;"RAL 7016";NP-CLBR2;Width;false;2026.12.17;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"469";"Felföldi K.";3705;2275;2159;;1;0;0;"RAL 7016";NP-CLBR2;Width;false;2026.12.17;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"470";"Felföldi K.";2940;2230;2114;;1;0;0;"RAL 7016";NP-CLBR2;Width;false;2026.12.17;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
