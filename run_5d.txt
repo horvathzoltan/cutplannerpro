@@ -1,370 +1,512 @@
-Szerintem most már elég jól látszik a teljes út. Nem csak egy BOM oszlopot készítünk, hanem kialakul egy új szolgáltatás, amit később több helyről is használni tudunk.
+Zoli, szerintem most érdemes egy teljes korrekciós patching tervet készítenünk. Nem újabb funkciókat rakunk a jelenlegi kód tetejére, hanem rendbe tesszük az eddig kialakított modellt és az algoritmust.
 
-Én holnap így mennék végig rajta.
+A cél az, hogy a ProductAssemblyService egyetlen, következetes logikával állapítsa meg, hogy a rendelkezésre álló alkatrészekből összeállítható-e a termék.
 
-CÉL
+A tervet az eddig bemutatott forráskódra és a végrehajtott PATCH 1–11 módosításokra alapozom. A pontos függvényeket ismerjük, de a legutóbbi patchek utáni teljes CPP-t még nem láttam egyben. Ahol ez számít, külön jelzem.
 
-A végén legyen:
+1. A végleges architekturális döntések
 
-✅ NP / Sínes        🟢
-⚠️ NP               🟡
-❌ Ismeretlen       🔵
+Ezeket rögzíteném, és a további patchek során nem változtatnám meg.
 
+1.1. BOM
 
-ahol:
+A BOM határozza meg:
 
-bal oldal:
-ProductVariantInference
-
-
-és
-
-jobb oldal:
-BOM Coverage
+productTypeId
+productSubtypeId
+family
+quantity
 
 
-független fogalmak.
+Például:
 
-PATCH 1
-Új ProductBomCoverageService
-Új fájl
-product/service/product_bom_coverage_service.h
+NP/CIP
 
-Új fájl
-product/service/product_bom_coverage_service.cpp
-
-.pro
-
-SOURCES:
-
-product/service/product_bom_coverage_service.cpp
+Tok       1
+TokFed    1
+Zaro      1
+Lab       2
+Tengely   1
+Suly      1
 
 
-HEADERS:
+Ez a termék összetételének definíciója.
 
-product/service/product_bom_coverage_service.h
+1.2. RoleMap
 
-PATCH 2
-Coverage modell
-product_bom_coverage_service.h
-#pragma once
+A RoleMap az adott familyhez tartozó aktív gyártási szerepkörcsoportokat határozza meg.
 
-#include <QStringList>
-#include <QUuid>
-#include <QVector>
+Például:
 
-enum class ProductBomCoverageState
+NP/CIP/Lab
+    RNP-CL2+CLT2+CLBR2
+
+
+Más role group vagy MaterialGroup létezése önmagában nem jelenti azt, hogy a termékhez aktívan elfogadott.
+
+1.3. Bundle
+
+A bundle egy konkrét anyag összetevőinek és mennyiségeinek definíciója.
+
+NP-CL2+CLT2+CLBR2
+
+NP-CL     ×2
+NP-CLT    ×2
+NP-CLBR   ×2
+
+1.4. Teljesség
+
+A termék akkor teljes, ha minden BOM-family követelménye kielégíthető az aktív RoleMap szerinti, elfogadott komponensekből.
+
+Darabszámot vizsgálunk.
+Vágási hosszt nem validálunk.
+A különböző familyk között nincs komponensátfedés.
+A familyn belüli alternatívák ugyanazt a készletet nem használhatják fel kétszer.
+
+Két eredményt továbbra is külön kezelünk: a requestek szerinti teljességet és a ténylegesen levágott darabok teljességét.
+
+2. Korrekciós patching terv
+
+Összesen 12 patch-csomagot javaslok, három fázisban.
+
+Az első fázis kizárólag a modell és a service rendbetétele.
+
+I. FÁZIS: ProductAssemblyService korrekció
+PATCH K1: A jelenlegi modellek egyszerűsítése
+
+Fájlok:
+
+product/model/product_assembly_component.h
+product/model/product_assembly_requirement.h
+product/model/product_assembly_result.h
+
+
+Módosítások:
+
+A ProductAssemblyComponent megtartja:
+
+requestId
+materialId
+quantity
+requiredLengthMm
+sourceBundleMaterialId
+
+
+A ProductAssemblyRow megtartja:
+
+family
+requiredQuantity
+roleGroupIds
+components
+satisfied
+
+
+A korábbi:
+
+matchedQuantity
+quantitySatisfied
+
+
+mezőket, ha még szerepelnek a jelenlegi fájlban, kivezetjük.
+
+A ProductAssemblyCandidate szerepét pontosítjuk: egy konkrét, elfogadott összeállítási lehetőséget reprezentál, nem önálló BOM-követelményt.
+
+Checkpoint: fordítás.
+
+PATCH K2: A hibás mennyiségi heurisztika eltávolítása
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+
+Pontos hely:
+
+bomUnitsPerMaterial(...)
+
+
+A teljes segédfüggvényt kivesszük.
+
+Ugyanitt, a:
+
+ProductAssemblyService::analyze(...)
+
+
+függvény végén megszüntetjük azt a blokkot, amely bomUnitsPerMaterial() alapján számolja a:
+
+row.satisfied
+result.structurallyComplete
+
+
+értékeket.
+
+Miért?
+
+Mert a komponensek azonos darabszáma önmagában nem általános BOM-egység szabály.
+
+A korábbi PATCH 10 számítása emiatt nem maradhat a végleges rendszerben.
+
+Checkpoint: fordítás.
+
+PATCH K3: A komponensnormalizálás rendbetétele
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+
+Pontos hely:
+
+ProductAssemblyService::analyze(...)
+
+
+A következő blokkot alakítjuk át:
+
+// 3. Requestek normalizálása.
+
+
+Külön helperbe szervezzük:
+
+normalizeRequests(...)
+
+
+A helper feladata:
+
+Simple requestek normalizálása.
+Bundle requestek felbontása.
+Komponensmennyiségek kiszámítása.
+Requestazonosító megőrzése.
+Névleges hossz megőrzése.
+Hibás bundle-ek diagnosztikája.
+
+Fontos korrekció: a normalizálás önmagában még nem sorolja a komponenst megfelelő RoleGrouphoz.
+
+Ez külön művelet marad.
+
+Checkpoint: fordítás és normalizált komponenslista ellenőrzése.
+
+PATCH K4: BOM-követelmények felépítésének elkülönítése
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+
+Pontos hely:
+
+Az analyze() elején jelenleg található:
+
+// 1. Elvárt BOM szerkezet.
+
+
+blokk.
+
+Ebből külön helper lesz:
+
+buildRequirements(
+    const QUuid& typeId,
+    const QUuid& subtypeId);
+
+
+Feladata:
+
+BOM-familyk lekérése.
+BOM-mennyiségek megőrzése.
+Aktív RoleMap-bejegyzések lekérése.
+RoleGroup-azonosítók hozzárendelése.
+Hiányzó RoleMap-kapcsolatok diagnosztikája.
+
+Nem használjuk a ProductTopology-t gyárthatósági bizonyítékként.
+
+Checkpoint: fordítás és NP/CIP BOM-sorok ellenőrzése.
+
+PATCH K5: Familynkénti összeállítási lehetőségek
+
+Fájlok:
+
+product/model/product_assembly_requirement.h
+product/service/product_assembly_service.cpp
+
+
+Pontos hely:
+
+A jelenlegi:
+
+// 4. Összeállítási változatok felépítése.
+
+
+blokk.
+
+Itt rendezzük át a candidate-képzést.
+
+Az új működés:
+
+Egy BOM-familyhez lekérjük az aktív RoleGroupokat.
+A RoleGroupokból összegyűjtjük az elfogadható anyagokat.
+Ezek lehetnek simple vagy bundle anyagok.
+A bundle-anyagokat komponensigényként értelmezzük.
+A megengedett megvalósításokat ugyanazon family alternatíváiként kezeljük.
+
+A MaterialGroup kapcsolatot nem keverjük automatikusan a RoleGroup-tagsággal.
+
+Checkpoint: az NP/CIP Lab family elfogadott összeállításainak ellenőrzése.
+
+PATCH K6: Familynkénti darabszámvizsgálat
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+
+Pontos hely:
+
+A K5-ben kialakított candidate-feldolgozás után.
+
+Új helper:
+
+evaluateFamily(...)
+
+
+Feladata:
+
+BOM szerinti darabszám figyelembevétele.
+Normalizált komponensek összevetése.
+Bundle és single requestek közös kezelése.
+Alternatívák vizsgálata.
+Familyn belüli kettős elszámolás kizárása.
+
+Itt van egy még megoldandó domainkérdés: egy bundle pontosan hány BOM-egységet teljesít. Ezt explicit komponenskövetelmények alapján kell levezetnünk, nem a korábbi minCount vagy bomUnitsPerMaterial() heurisztikával.
+
+A külön familyk között nem építünk globális allocatort.
+
+Checkpoint: darabszámalapú tesztek.
+
+PATCH K7: Egységes ProductAssemblyResult
+
+Fájlok:
+
+product/model/product_assembly_result.h
+product/service/product_assembly_service.cpp
+
+
+Pontos hely:
+
+Az analyze() végén, a jelenlegi:
+
+result.structurallyComplete
+result.complete
+
+
+beállítások helyén.
+
+A végleges teljességszámítás kizárólag a K6 eredményéből dolgozik.
+
+Alapelv:
+
+result.complete = true;
+
+for (const auto& row : result.rows)
 {
-    Unknown,
-    Full,
-    Partial,
-    MaterialList
-};
-
-struct ProductBomCoverageResult
-{
-    ProductBomCoverageState state =
-        ProductBomCoverageState::Unknown;
-
-    QStringList presentFamilies;
-
-    QStringList missingFamilies;
-};
-
-class ProductBomCoverageService
-{
-public:
-
-    static ProductBomCoverageResult analyze(
-        QUuid productTypeId,
-        QUuid productSubtypeId,
-        const QVector<QUuid>& materialIds);
-};
-
-PATCH 3
-Első implementáció
-product_bom_coverage_service.cpp
-
-MVP verzió.
-
-ha nincs subtype
-if (productSubtypeId.isNull())
-{
-    result.state =
-        ProductBomCoverageState::MaterialList;
-
-    ...
-}
-
-ha van subtype
-auto bom =
-    MaterialRegistry::instance()
-        .generateBom(
-            productTypeId,
-            productSubtypeId);
-
-
-pontosan ugyanúgy mint:
-
-AddInputDialog::refreshBom()
-
-PATCH 4
-Family alapú összehasonlítás
-
-Nem material-id.
-
-Nem barcode.
-
-Expected:
-
-QSet<QString> expectedFamilies;
-
-
-Present:
-
-QSet<QString> presentFamilies;
-
-
-Forrás:
-
-MaterialFamilyUtils::toString(...)
-
-
-Innen:
-
-Full
-
-
-ha:
-
-missingFamilies.empty()
-
-Partial
-
-
-ha:
-
-van hiányzó family
-
-MaterialList
-
-
-ha:
-
-subtype nincs
-
-PATCH 5
-WorkSheetOrderInfo bővítés
-worksheetorderinfo.h
-
-include:
-
-#include "product/service/product_bom_coverage_service.h"
-
-
-mező:
-
-ProductBomCoverageResult
-    coverage;
-
-PATCH 6
-WorksheetSummaryBuilder
-buildOrderInfos()
-
-Közvetlenül az infer után.
-
-Most:
-
-auto inferred =
-    ProductVariantInferenceService::infer(
-        materialIds);
-
-
-utána:
-
-order.coverage =
-    ProductBomCoverageService::analyze(
-        inferred.productTypeId,
-        inferred.productSubtypeId,
-        materialIds);
-
-
-Később finomítható.
-
-Első körben jó.
-
-PATCH 7
-Új BOM oszlop
-worksheetorderrow_columns.h
-
-Beilleszteni:
-
-BomCoverage
-
-
-például:
-
-Ref
-Owner
-Due
-TypeSubtype
-BomCoverage
-Size
-Color
-Progress
-
-PATCH 8
-Detail Widget oszlopszélesség
-worksheetsummarydetailwidget.cpp
-
-Ide:
-
-grid->setColumnMinimumWidth(
-    toColumnIndex(
-        WorkSheetOrderColumn::BomCoverage),
-    40);
-
-PATCH 9
-BomCoverage ikon helper
-worksheetorderrowwidget.cpp
-
-namespace részbe:
-
-QString coverageIcon(
-    ProductBomCoverageState state)
-{
-    switch (state)
+    if (!row.satisfied)
     {
-    case ProductBomCoverageState::Full:
-        return "🟢";
-
-    case ProductBomCoverageState::Partial:
-        return "🟡";
-
-    case ProductBomCoverageState::MaterialList:
-        return "🔵";
-
-    default:
-        return "⚪";
+        result.complete = false;
+        break;
     }
 }
 
-PATCH 10
-Coverage tooltip helper
 
-Ugyanoda.
+Ehhez kötelező előfeltétel, hogy:
 
-QString coverageTooltip(
-    const ProductBomCoverageResult& coverage)
+a BOM nem üres;
+a szükséges RoleMap-kapcsolatok értelmezhetők;
+nincs a döntést akadályozó feldolgozási hiba;
+minden family mennyiségileg teljesül.
 
-Full
-Teljes BOM
+A complete nem jelenthet automatikusan sikert pusztán azért, mert vizsgálható sorok nem keletkeztek.
 
-Partial
-Meglévő:
-...
-Hiányzó:
-...
+Checkpoint: teljes NP/CIP összeállítási eredmény.
 
-MaterialList
-Anyaglista
+3. II. FÁZIS: Validáció
+PATCH K8: Diagnosztikai tesztek
 
-family lista
+Érintett hely:
 
-PATCH 11
-BOM label kirajzolása
-worksheetorderrowwidget.cpp
-
-Új:
-
-QLabel* lblCoverage
+tests/
 
 
-szöveg:
+A következő eseteket ellenőrizzük:
 
-coverageIcon(
-    order.coverage.state);
+Eset	Elvárt eredmény
+Komplett NP/CIP	Complete
+Hiányzó Tok	Incomplete
+Hiányzó lábbetét	Incomplete
+Komplett láb-combo	A BOM-mennyiségnek megfelelően teljesül
+Külön requestekben érkező lábkomponensek	Megfelelő darabszám esetén teljesül
+Aktív CLBR2 megoldás	Elfogadható
+Nem aktív CLB2 megoldás	Nem automatikusan elfogadható
+Túl kevés lábkomponens	Incomplete
+Ismeretlen anyag	Diagnosztika
+Hiányzó bundle-definíció	Nem minősíthető Complete-nek
 
+Fontos: az utolsó előtti két esetnél a jelenlegi eredménymodell issues mezőjét is ellenőrizzük.
 
-tooltip:
+A tesztadatokhoz a meglévő registryket használjuk. Nem vezetünk be kitalált gyártási szabályokat.
 
-coverageTooltip(
-    order.coverage);
+4. III. FÁZIS: Integráció
+PATCH K9: ProductBomAuditService átállítása
 
+Fájl:
 
-beszúrni:
-
-grid->addWidget(
-    lblCoverage,
-    row,
-    toColumnIndex(
-        WorkSheetOrderColumn::BomCoverage));
-
-PATCH 12
-UI finomítás
-
-Amit én MÁSODIK körben tennék csak meg.
-
-A coverage tooltipben ne csak family legyen.
-
-Hanem:
-
-✓ Tok
-
-✓ Láb
-
-✗ Ellensúly
-
-PATCH 13
-AddInputDialog refaktor előkészítés
-
-Ez már a második nap.
-
-A coverage service-ben kialakul:
-
-generateExpectedFamilies(...)
+model/cutting/plan/audit/product_bom_audit_service.cpp
 
 
-ezt át lehet majd vezetni:
+Függvény:
 
-refreshBom()
-
-
-alá.
-
-A hosszú távú cél:
-
-ProductBomCoverageService
+ProductBomAuditService::run(...)
 
 
-legyen az egyetlen hely, amely tudja:
+Pontos hely:
 
-Mi a BOM?
+A jelenlegi:
 
-Mi hiányzik?
-
-Mi van meg?
+// 3) BOM lekérése
 
 
 és:
 
-Worksheet
-AddInputDialog
-Audit
+// 6) Többlet anyagok
 
 
-mind ugyanazt használja.
+közötti BOM-ellenőrzési szakasz.
 
-Ha holnap csináljuk, én a sorrendet szigorúan így venném:
+A régi mennyiségi összehasonlítást az új eredményre állítjuk át.
 
-1  Service + model
-2  Family alapú analízis
-3  WorkSheetOrderInfo
-4  Builder
-5  Új oszlop
-6  Ikon
-7  Tooltip
-8  AddInputDialog refaktor később
+A következők megmaradnak:
+
+AuditHeaderRules::check(...)
+AuditLengthRules::check(...)
 
 
-Így minden patch után fordítható marad a projekt. 🚀
+Az auditriport továbbra is BomAuditEntry rekordokat állít elő, de a BOM-teljességi információt a ProductAssemblyResult szolgáltatja.
+
+Checkpoint: régi és új audit eredményeinek összehasonlítása.
+
+PATCH K10: Worksheet Summary integráció
+
+Fájlok:
+
+worksheetsummary/model/worksheetorderinfo.h
+worksheetsummary/worksheetsummary_builder.cpp
+
+
+Pontos hely:
+
+WorkSheetSummaryBuilder::buildOrderInfos(...)
+
+
+Kiváltjuk a:
+
+ProductBomCoverageService::analyze(...)
+
+
+hívást.
+
+Helyette az assembly eredmény kerül a modellbe.
+
+Közben kijavítjuk a korábban azonosított problémát:
+
+if (!order.productTypeId.isNull())
+    continue;
+
+
+Ez jelenleg a coverage számítását is átugorhatja.
+
+Az új működés:
+
+Ha a típus és altípus tárolt adatként rendelkezésre áll, azt használjuk.
+Hiányzó azonosítók esetén futtatjuk az inference-t, és csak a ténylegesen feloldott mezőket vesszük át.
+Az összeállíthatóságot az inference-től függetlenül számoljuk.
+
+Checkpoint: az 587-es tételszám ismételt ellenőrzése.
+
+PATCH K11: Worksheeteken átívelő elemzés
+
+Érintett modul:
+
+worksheetsummary/
+
+
+Új aggregáló réteget alakítunk ki.
+
+Feladata:
+
+azonos külső tételszám requestjeinek összegyűjtése;
+requestId szerinti deduplikáció;
+összeállíthatóság kiszámítása az egyes worksheetekre;
+globális összeállíthatóság kiszámítása;
+lokális és globális eredmények megőrzése.
+
+Így egy három worksheetből összeálló termék mindhárom érintett sorban megjeleníthető teljesként, miközben az egyes worksheetek részleges tartalma továbbra is látható.
+
+PATCH K12: Teljességi mátrix és UI
+
+Fájlok:
+
+view/common/widgets/worksheetorderrowwidget.cpp
+view/common/widgets/worksheetsummarydetailwidget.cpp
+view/dialog/input/series_matrix_view.cpp
+
+
+A jelenlegi coverage-ikon az új assembly eredményt mutatja.
+
+A tooltip strukturáltan megjeleníti:
+
+szükséges BOM-familyket;
+teljesített és hiányzó mennyiségeket;
+konkrét anyagokat;
+requestenkénti darabszámokat;
+névleges vágási hosszakat.
+
+A SeriesMatrixView saját familySatisfied heurisztikáját kiváltjuk.
+
+A korábbi, szín nélküli BOM-cache problémáját is külön javítjuk.
+
+Checkpoint: UI és regressziós tesztek.
+
+5. Mit vezetünk ki?
+
+A migráció végén ellenőrizzük, hogy már nincs használatban:
+
+ProductBomCoverageService
+
+
+A párhuzamos BOM-teljességi algoritmusokat megszüntetjük.
+
+A ProductComponentAllocator általános irányát nem folytatjuk, hacsak egy tényleges domainkövetelmény nem indokolja.
+
+6. Hol kezdjük a végrehajtást?
+
+A következő konkrét patch a K1 lesz: a modellek korrekciója.
+
+De mielőtt a teljes cserekódot megadom, a már végrehajtott patchek és az egymásra épülő módosítások miatt meg kell őriznünk a tényleges jelenlegi struktúrát.
+
+Ehhez a három aktuális fájl lesz a közvetlen kiindulópont:
+
+product/model/product_assembly_result.h
+product/model/product_assembly_requirement.h
+product/service/product_assembly_service.cpp
+
+
+A tervben szereplő helyek az eddig bemutatott kódból azonosíthatók; az ezek után következő pontos csereblokkokat a jelenlegi implementációhoz igazítjuk.
+
+Összegzés
+
+A következő munka tehát:
+
+K1–K7: központi algoritmus rendbetétele
+K8: bizonyító tesztek
+K9–K12: audit, worksheet és mátrix integráció
+
+A különbség a korábbi tervhez képest, hogy most már nem a legegyszerűbb működő megoldást keressük, hanem a domain szerint helyes, determinisztikus és auditálható megoldást.
+
+Ezért tartom fontosnak, hogy ne folytassuk a különféle heurisztikák halmozását. A ProductAssemblyService legyen a közös igazságforrás, a többi modul pedig ugyanazt az eredményt használja.
