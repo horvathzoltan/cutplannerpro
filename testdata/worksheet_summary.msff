@@ -12007,3 +12007,43 @@ NP-ROLL70-7000;2858
 NP-BAR12-4000;2790
 END # materials
 END # orders
+
+/home/zoli/repos/cutplannerpro/testdata/cutting_plans/cuttingplan_20261218-125705.txt;cuttingplan_20261218-125705.txt;j3H+T4TYkG4TlURyvac8UhmK4WhnAQnDyjf5ZCa8+0w=;Present;[orders]
+orders
+672;Kertész József;1;2165;2150;2027-01-08;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
+materials
+NP-T-7016;2135
+NP-TF-7016;2160
+NP-CZ-7016;2042
+NP-CLBR2;2035
+NP-ROLL70-5000;2055
+NP-BAR20-6000;1990
+END # materials
+673;Kertész József;1;2145;2150;2027-01-08;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
+materials
+NP-T-7016;2115
+NP-TF-7016;2140
+NP-CZ-7016;2022
+NP-CLBR2;2035
+NP-ROLL70-5000;2035
+NP-BAR20-6000;1970
+END # materials
+674;Kertész József;1;3545;2185;2027-01-08;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
+materials
+NP-T-7016;3515
+NP-TF-7016;3540
+NP-CZ-7016;3422
+NP-CLBR2;2069
+NP-ROLL78-7000;3435
+NP-BAR20-6000;3370
+END # materials
+675;Kertész József;1;3535;2185;2027-01-08;NP;CIP;Gyartasi;6;0;0;6;RAL 7016;SM;[materials]
+materials
+NP-T-7016;3505
+NP-TF-7016;3530
+NP-CZ-7016;3412
+NP-CLBR2;2069
+NP-ROLL78-7000;3425
+NP-BAR20-6000;3360
+END # materials
+END # orders

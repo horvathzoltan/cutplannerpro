@@ -157,6 +157,10 @@ CipzárosLábR_Combo;NP-CL2+CLT2+CLBR2;-1;;;Custom;CM2;Aluminium;;SM;Length;Pain
 CipzárosLábR_Combo;NP-CL2+CLT2+CLBR2-7016;-1;;;Custom;CM2;Aluminium;RAL 7016;FS;Length;Paintable;30;20;500;1000;1500;80170429;;Lab;bundle;CT-CL2+CLT2+CLBR2-7016
 CipzárosLábR_Combo;NP-CL2+CLT2+CLBR2-9010;-1;;;Custom;CM2;Aluminium;RAL 9010;SM;Length;Paintable;30;20;500;1000;1500;80170429;;Lab;bundle;CT-CL2+CLT2+CLBR2-9010
 
+CipzárosLábR_Combo2;NP-CL2+CLT2;-1;;;Custom;CM2;Aluminium;;SM;Length;Paintable;0;10;500;1000;1500;80170429;;Lab;bundle;CT-CL2+CLT2
+CipzárosLábR_Combo2;NP-CL2+CLT2-7016;-1;;;Custom;CM2;Aluminium;RAL 7016;FS;Length;Paintable;30;20;500;1000;1500;80170429;;Lab;bundle;CT-CL2+CLT2-7016
+CipzárosLábR_Combo2;NP-CL2+CLT2-9010;-1;;;Custom;CM2;Aluminium;RAL 9010;SM;Length;Paintable;30;20;500;1000;1500;80170429;;Lab;bundle;CT-CL2+CLT2-9010
+
 
 SinesLáb_Combo;NP-SL2;-1;;;Custom;CM2;Aluminium;;SM;Length;Paintable;15;10;500;1000;1500;80170428;;Lab;bundle;CT-SL2
 SinesLáb_Combo;NP-SL2-7016;-1;;;Custom;CM2;Aluminium;RAL 7016;SM;Length;Paintable;15;10;500;1000;1500;80170428;;Lab;bundle;CT-SL2-7016

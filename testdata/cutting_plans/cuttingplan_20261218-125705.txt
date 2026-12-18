@@ -1,0 +1,32 @@
+externalReference;ownerName;fullWidth_mm;fullHeight_mm;requiredLength;tolerance;quantity;leftCount;rightCount;requiredColorName;materialBarCode;relevantDim;isMeasurementNeeded;dueDate;typeCode;subtypeCode;attributes;surface;calcMode;requestState
+"672";"Kertész József";2165;2150;2135;;1;1;0;"RAL 7016";NP-T-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"672";"Kertész József";2165;2150;2160;;1;1;0;"RAL 7016";NP-TF-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"672";"Kertész József";2165;2150;2042;;1;1;0;"RAL 7016";NP-CZ-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"672";"Kertész József";2165;2150;2047;;1;1;0;"RAL 7016";NP-CL2+CLT2-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"672";"Kertész József";2165;2150;2035;;1;1;0;"RAL 7016";NP-CLBR2;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"672";"Kertész József";2165;2150;2055;;1;1;0;"RAL 7016";NP-ROLL70-5000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"672";"Kertész József";2165;2150;1990;;1;1;0;"RAL 7016";NP-BAR20-6000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+
+"673";"Kertész József";2145;2150;2115;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"673";"Kertész József";2145;2150;2140;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"673";"Kertész József";2145;2150;2022;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"673";"Kertész József";2145;2150;2047;;1;0;1;"RAL 7016";NP-CL2+CLT2-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"673";"Kertész József";2145;2150;2035;;1;0;1;"RAL 7016";NP-CLBR2;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"673";"Kertész József";2145;2150;2035;;1;0;1;"RAL 7016";NP-ROLL70-5000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"673";"Kertész József";2145;2150;1970;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+
+"674";"Kertész József";3545;2185;3515;;1;1;0;"RAL 7016";NP-T-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"674";"Kertész József";3545;2185;3540;;1;1;0;"RAL 7016";NP-TF-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"674";"Kertész József";3545;2185;3422;;1;1;0;"RAL 7016";NP-CZ-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"674";"Kertész József";3545;2185;2082;;1;1;0;"RAL 7016";NP-CL2+CLT2-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"674";"Kertész József";3545;2185;2069;;1;1;0;"RAL 7016";NP-CLBR2;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"674";"Kertész József";3545;2185;3435;;1;1;0;"RAL 7016";NP-ROLL78-7000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"674";"Kertész József";3545;2185;3370;;1;1;0;"RAL 7016";NP-BAR20-6000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+
+"675";"Kertész József";3535;2185;3505;;1;0;1;"RAL 7016";NP-T-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"675";"Kertész József";3535;2185;3530;;1;0;1;"RAL 7016";NP-TF-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"675";"Kertész József";3535;2185;3412;;1;0;1;"RAL 7016";NP-CZ-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"675";"Kertész József";3535;2185;2082;;1;0;1;"RAL 7016";NP-CL2+CLT2-7016;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"675";"Kertész József";3535;2185;2069;;1;0;1;"RAL 7016";NP-CLBR2;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"675";"Kertész József";3535;2185;3425;;1;0;1;"RAL 7016";NP-ROLL78-7000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
+"675";"Kertész József";3535;2185;3360;;1;0;1;"RAL 7016";NP-BAR20-6000;Width;false;2027.01.08;NP;CIP;meghajtas=motoros;SM;Gyartasi;UNKNOWN
