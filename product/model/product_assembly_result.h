@@ -13,34 +13,39 @@ struct ProductAssemblyRow
 {
     MaterialFamily family = MaterialFamily::Unknown;
 
+    // A BOM által előírt mennyiség.
     double requiredQuantity = 0.0;
 
+    // Az aktív RoleMap szerinti csoportok.
     QVector<QUuid> roleGroupIds;
 
-    // A family lehetséges összeállításai.
+    // Lehetséges konkrét megvalósítások.
     QVector<ProductAssemblyCandidate> candidates;
 
-    // Végleges BOM-megfelelés.
-    bool satisfied = false;
-
-    // A requestekből normalizált komponensek.
+    // A familyhez rendelt normalizált komponensek.
     QVector<ProductAssemblyComponent> components;
+
+    // Végleges family-teljesülés.
+    bool satisfied = false;
 };
 
 struct ProductAssemblyResult
 {
-    // A BOM szerkezeti követelményei teljesülnek.
+    // Szerkezeti BOM-megfelelés.
     bool structurallyComplete = false;
 
-    // Végleges összeállíthatóság.
-    // Ezt egyelőre nem állítjuk true értékre.
+    // Végleges termék-összeállíthatóság.
     bool complete = false;
 
+    // BOM-követelmények familykre bontva.
     QVector<ProductAssemblyRow> rows;
 
-    // A requestekből normalizált összes komponens.
+    // Az összes normalizált komponens.
     QVector<ProductAssemblyComponent> availableComponents;
+
+    // BOM-familyhez nem rendelt komponensek.
     QVector<ProductAssemblyComponent> unassignedComponents;
 
+    // Feloldási és kiértékelési problémák.
     QStringList issues;
 };

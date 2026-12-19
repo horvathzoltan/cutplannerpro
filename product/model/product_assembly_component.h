@@ -6,7 +6,6 @@
 struct ProductAssemblyComponent
 {
     QUuid requestId;
-
     QUuid materialId;
 
     int quantity = 0;
@@ -14,7 +13,5 @@ struct ProductAssemblyComponent
 
     QUuid sourceBundleMaterialId;
 
-    // Az adott termékváltozat RoleMapjében szereplő,
-    // ehhez a request-anyaghoz illeszkedő csoportok.
     QVector<QUuid> matchingRoleGroupIds;
 };

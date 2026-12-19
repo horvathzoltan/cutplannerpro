@@ -510,3 +510,24 @@ K9–K12: audit, worksheet és mátrix integráció
 A különbség a korábbi tervhez képest, hogy most már nem a legegyszerűbb működő megoldást keressük, hanem a domain szerint helyes, determinisztikus és auditálható megoldást.
 
 Ezért tartom fontosnak, hogy ne folytassuk a különféle heurisztikák halmozását. A ProductAssemblyService legyen a közös igazságforrás, a többi modul pedig ugyanazt az eredményt használja.
+
+
+
+
+
+
+
+Patch	Feladat	Állapot
+K1	Modellek korrekciója	✅ Kész
+K2	Hibás mennyiségi heurisztika eltávolítása	✅ Kész
+K3	Normalizálás elkülönítése	✅ Kész
+K4	BOM-követelmények elkülönítése	✅ Kész
+K5	Candidate-képzés rendezése	✅ Kész
+K6/A	Candidate-ek komponensmennyiségi kiértékelése	✅ Beillesztve
+K6/B	Familynkénti BOM-teljesülés	🔜 Következik
+K7	Végleges teljességi eredmény	⬜
+K8	Diagnosztikai tesztek	⬜
+K9	Audit integráció	⬜
+K10	Worksheet Summary integráció	⬜
+K11	Worksheeteken átívelő elemzés	⬜
+K12	Teljességi mátrix és UI	⬜

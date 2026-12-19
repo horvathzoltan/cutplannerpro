@@ -14,17 +14,14 @@ struct ProductAssemblyPartRequirement
 
 struct ProductAssemblyCandidate
 {
-    // A szerepkörcsoport, amelyhez tartozik.
     QUuid roleGroupId;
-
-    // A csoport egyik konkrét elfogadott anyaga.
-    // Ez lehet simple vagy bundle.
     QUuid materialId;
 
-    // Egy példány összeállításának alkatrészigénye.
     QVector<ProductAssemblyPartRequirement> parts;
 
-    // Hány példány állítható össze a rendelkezésre
-    // álló komponensekből?
     qint64 assemblableCount = 0;
+
+    // Egy candidate hány BOM-family egységet reprezentál.
+    // Csak igazolt komponensmennyiség alapján állítható be.
+    qint64 bomUnits = 0;
 };
