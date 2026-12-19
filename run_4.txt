@@ -1,4 +1,9 @@
-woeksheetsummary:
+optimizer:
+- toldáskor ugyanazt a darabot többször is felhasználja pl. fődarabként, teljes hosszával
+- akkor is választ anyagot ha nincs a stockon, de a group alapján választható
+- ha ki van kapcsolva a hulló használata akkor is felhasználja
+
+worksheetsummary:
 
 infer eredményét nem mentjük, és nem is olvassuk vissza, így az elvész
 
