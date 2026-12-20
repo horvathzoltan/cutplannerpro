@@ -1,446 +1,175 @@
-WorkSheetSummary import rendszer - technikai terv v1
+Zoli, most már érdemes hivatalosan is frissítenünk a patching tervet, mert az elmúlt lépésekben nemcsak az algoritmus, hanem a domainmodell is jelentősen tisztult. 👍
 
-A cél:
+A jó hír: a célarchitektúránk változatlan. Nem kell újrakezdenünk a munkát.
 
-Fájl (bármely korábbi verzió)
-            ↓
-Schema olvasás
-            ↓
-Schema migráció
-            ↓
-Érték migráció
-            ↓
-MetaValue lista
-            ↓
-Meta::FromMetaValues()
-            ↓
-Aktuális modell
+Viszont az eredeti K5–K6 megoldást lecseréljük az egyszerűbb, komponensalapú teljességvizsgálatra.
 
-1. lépés - fájl parser
+1. Mi változott az eredeti tervhez képest?
+Terület	Eredeti elképzelés	Új döntés
+BOM	Family + mennyiség	✅ Megmarad, részletesebb familykkel
+RoleMap	Gyártási megfeleltetés	✅ Megmarad
+Bundle	Saját familyvel rendelkezik	❌ A bundle familyje nem mérvadó
+Candidate	Összeállítási lehetőség	❌ Kivezetjük
+bomUnits	Bundle BOM-kapacitása	❌ Nincs rá szükség
+Teljesség	Candidate-ekből számolva	✅ Normalizált komponensekből
+MaterialGroup	Lehetséges helyettesítés	Nem automatikus BOM-megfelelés
+Anyagfelajánlás	Family alapján is történhet	Kizárólag az aktív RoleMap szerint
+Vágási hossz	Esetleges validáció	❌ Nem része a teljességnek
+Az új alapelv
 
-Első körben még NEM építünk objektumot.
+A BOM az alkatrészigényt írja le, a RoleMap a gyártásra felajánlható anyagokat szabályozza, a bundle pedig a tényleges alkatrészmennyiségeket határozza meg.
 
-Csak olvassuk ki a fájlt.
+2. Az eredeti patchek aktuális állapota
+Patch	Állapot	Megjegyzés
+K1	✅	Modellek elkészültek, később egyszerűsítve
+K2	✅	Hibás mennyiségi heurisztika eltávolítva
+K3	✅	normalizeRequests() elkészült
+K4	✅	buildRequirements() elkészült
+K5	🔄	Candidate-rendszer kivezetve
+K6/A	🔄	Candidate-kiértékelés kivezetve
+K6/B	🔄	Egyszerű darabszámvizsgálatra cseréljük
+K7	⬜	Végleges teljesség
+K8	⬜	Diagnosztikai tesztek
+K9	⬜	Audit integráció
+K10	⬜	Worksheet Summary
+K11	⬜	Worksheeteken átívelő elemzés
+K12	⬜	Teljességi mátrix és UI
+3. Új, végrehajtandó patching terv
 
-Bemenet:
+A következő négy patch lesz a jelenlegi prioritásunk.
 
-#SCHEMA
+M1: Candidate-rendszer teljes kivezetése
 
-...
+Érintett fájlok:
 
-#DATA
-
-...
-
-
-Kimenet:
-
-struct ImportRecord
-{
-    QMap<QString, QString> values;
-};
-
-
-példa:
-
-{
-    "externalReference" : "2815",
-    "ownerName" : "Bor M.",
-    "productTypeId" : "ROL",
-    "calcMode" : "Gyartasi"
-}
+product/model/product_assembly_result.h
+product/model/product_assembly_requirement.h
+product/service/product_assembly_service.cpp
 
 
-Kell:
+Állapot: majdnem kész.
 
-RbCsvImportParser
+A legutóbbi kód alapján:
+
+buildCandidates() eltűnt.
+evaluateCandidates() eltűnt.
+evaluateFamilies() eltűnt.
+A modellekből a candidate-ek kikerültek.
+
+A buildRequirements() és assignComponentsToFamilies() korrekciója még ellenőrzendő.
+
+M2: RoleMap szerinti request-elfogadhatóság
+
+Fájl:
+
+product/service/product_assembly_service.cpp
 
 
-ami visszaad:
+Új helper:
 
-struct ImportDocument
-{
-    ImportSchema schema;
+filterAcceptedRequests(...)
 
-    QVector<ImportRecord> records;
-};
 
-2. lépés - schema reprezentáció
+Feladata:
 
-A schema-t objektummá kell alakítani.
+Az aktív RoleMap lekérése.
+Az elfogadott RoleGroupok meghatározása.
+Az eredeti request-anyag ellenőrzése.
+Csak az elfogadott requestek továbbítása a normalizálásnak.
+Elutasított requestek diagnosztikája.
+
+Fontos: egy elfogadott bundle minden komponense bekerülhet a saját BOM-familyjéhez, akkor is, ha maga a bundle nem rendelkezik familyvel.
+
+M3: Komponensek family szerinti aggregálása
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+
+A meglévő:
+
+assignComponentsToFamilies(...)
+
+
+függvényben:
+
+Family szerinti hozzárendelés.
+Komponensmennyiségek összesítése.
+row.availableQuantity feltöltése.
+A requestenkénti eredet megőrzése.
+
+A bundle saját familyjét nem használjuk.
+
+M4: Végleges darabszámvizsgálat
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+
+A BOM-family teljesülése:
+
+row.satisfied =
+    row.availableQuantity >= row.requiredQuantity;
+
+
+A termék teljessége:
+
+result.complete =
+    !result.rows.isEmpty() &&
+    result.issues.isEmpty() &&
+    std::all_of(
+        result.rows.begin(),
+        result.rows.end(),
+        const ProductAssemblyRow& row
+        {
+            return row.satisfied;
+        });
+
+
+A structurallyComplete és complete jelentését az integráció előtt véglegesítjük, hogy ne két azonos jelentésű mezőt tartsunk fenn.
+
+4. Mi marad az M4 után?
+Patch	Feladat
+K8	Diagnosztikai tesztek
+K9	Audit átállítása
+K10	Worksheet Summary
+K11	Worksheeteken átívelő aggregálás
+K12	Teljességi mátrix és UI
+K13	Régi coverage és párhuzamos algoritmusok eltávolítása
+
+A K13 új, lezáró takarítási lépés.
+
+5. Egy fontos nyitott kérdés
+
+Az M2-ben meg kell különböztetnünk:
+
+A) A RoleMap szerint gyártásra felajánlható anyagokat.
+
+B) A korábban vagy külön requestekben már kiválasztott anyagokat.
 
 Például:
 
-struct ImportField
-{
-    QString name;
-};
+NP-CL ×2
+NP-CLT ×2
+NP-CLBR ×2
 
 
-Szekció:
+Ezek külön requestekben is kielégíthetik a BOM-ot, miközben a jelenlegi aktív RoleMap csak a komplett combo-anyagot ajánlja fel.
 
-struct ImportSection
-{
-    QString name;
+Ezért a filterAcceptedRequests() nem dobhatja el automatikusan az ilyen requesteket, ha a célunk a tényleges összeállíthatóság megállapítása.
 
-    QVector<ImportField> fields;
+Ezt a két fogalmat az M2 implementációjában külön kell kezelnünk. A RoleMap szerinti ajánlhatóság nem feltétlenül azonos a már rendelkezésre álló alkatrészek szerelhetőségi megfelelőségével.
 
-    QVector<ImportSection> children;
-};
+Összegzés
 
+Az eredeti tervünk céljában változatlan, algoritmusában egyszerűbb lett.
 
-A teljes séma:
+A legfontosabb előrelépés, hogy már nem próbáljuk a bundle-ökből visszafejteni a BOM-egységeket.
 
-struct ImportSchema
-{
-    ImportSection root;
-};
+A következő feladat az M1 lezárása, majd az M2 szemantikájának pontos alkalmazása.
 
+És különösen ügyelnünk kell arra, hogy a gyártási anyagfelajánlás szabályait ne keverjük össze a termék tényleges összeállíthatóságával.
 
-Ugyanaz a fa lesz, mint:
-
-RbCsvExportPlan
-
-
-csak fájlból építve.
-
-3. lépés - schema migráció
-
-Feladat:
-
-régi mezőnév
-      ↓
-aktuális mezőnév
-
-
-Példa:
-
-subtype
-
-
-↓
-
-productSubtypeCode
-
-
-Kell:
-
-class SchemaMigrationRegistry
-{
-};
-
-
-Egy elem:
-
-struct FieldRename
-{
-    QString oldField;
-    QString newField;
-};
-
-
-példa:
-
-{
-    "subtype",
-    "productSubtypeCode"
-}
-
-
-Feladat:
-
-ImportRecord
-
-
-átalakítása:
-
-{
-    "subtype" : "TSIN"
-}
-
-
-↓
-
-{
-    "productSubtypeCode" : "TSIN"
-}
-
-4. lépés - érték migráció
-
-Ez teljesen külön probléma.
-
-Nem a mező neve változott.
-
-Hanem a tartalma.
-
-Példa:
-
-régi:
-
-surface=1
-
-
-mai:
-
-surface=SM
-
-
-vagy:
-
-régi:
-
-handlerSide=Left
-
-
-mai:
-
-leftCount=1
-rightCount=0
-
-
-Ez már:
-
-field+value
-
-
-szintű migráció.
-
-Kell:
-
-class ValueMigrationRegistry
-{
-};
-
-
-Interface:
-
-class IValueMigration
-{
-public:
-
-    virtual void Migrate(
-        ImportRecord& record) const = 0;
-};
-
-
-Példák:
-
-SurfaceMigration_V1
-
-HandlerSideMigration_V1
-
-SubtypeMigration_V2
-
-
-Ezek ugyanazt a szerepet veszik át, mint ma:
-
-convertRowToCuttingRequestRow_V1()
-
-
-csak sokkal kisebb granulációban.
-
-5. lépés - MetaField lookup
-
-Amikor már minden migráció lefutott:
-
-ImportRecord
-
-
-↓
-
-MetaField
-
-
-keresés.
-
-Példa:
-
-productSubtypeCode
-
-
-↓
-
-MetaField*
-
-
-Ehhez kell:
-
-MetaFieldLookup
-
-
-vagy csak egy helper.
-
-6. lépés - TypeCsvBinding::FromCsv
-
-Meglévő infrastruktúra.
-
-Most export:
-
-Value
-   ↓
-ToCsv()
-
-
-Import:
-
-Csv
-   ↓
-FromCsv()
-
-
-Példa:
-
-ROL
-
-
-↓
-
-QUuid
-
-SM
-
-
-↓
-
-SurfaceType::Smooth
-
-Present
-
-
-↓
-
-WorkSheetPresence::Present
-
-
-Ehhez már megvannak a binderek.
-
-7. lépés - MetaValue építés
-
-Eredmény:
-
-QList<MetaValue>
-
-
-példa:
-
-MetaValue(
-    "requiredSurface",
-    SurfaceType::Smooth);
-
-MetaValue(
-    "productTypeId",
-    uuid);
-
-8. lépés - modell építés
-
-Meglévő infrastruktúra:
-
-Meta<T>::FromMetaValues(...)
-
-
-Példa:
-
-auto summary =
-    WorkSheetSummary::Meta()
-        .FromMetaValues(values);
-
-9. lépés - composition betöltés
-
-Rekurzívan.
-
-WorkSheetSummary
-    ↓
-orders
-    ↓
-materials
-
-
-ugyanazzal a mechanizmussal.
-
-10. lépés - verziókezelés filozófiája
-
-NEM lesz:
-
-enum Version
-{
-    V1,
-    V2,
-    ...
-}
-
-
-NEM lesz:
-
-convertRow_V1()
-convertRow_V2()
-...
-
-
-Hanem:
-
-SchemaMigration
-
-ValueMigration
-
-
-A rendszer mindig ezt kérdezi:
-
-Mit látok a fájlban?
-
-
-és nem azt:
-
-Milyen verzió ez?
-
-Első implementációs sorrend
-
-Holnap szerintem:
-
-1
-ImportSchema
-ImportSection
-ImportField
-
-
-adatszerkezet.
-
-2
-RbCsvImportParser
-
-
-ami a
-
-#SCHEMA
-#DATA
-
-
-fájlt beolvassa.
-
-3
-ImportRecord
-
-
-előállítása:
-
-QMap<QString, QString>
-
-
-formában.
-
-4
-
-Bizonyító teszt:
-
-Export
-    ↓
-Import
-
-
-és visszakapod ugyanazt a
-
-ImportRecord
-
-
-struktúrát.
-
-Csak ezután érdemes ráépíteni a migrációs és MetaValue réteget. Ez a legkisebb kockázatú, lépésenként validálható út. 🚀
+Ez lesz az új architektúránk egyik legfontosabb alapelve.

@@ -7,6 +7,8 @@ enum class MaterialFamily {
     TokFed,
     Zaro,
     Lab,
+    LabTakaro,
+    LabBetet,
     Palca,
     Tengely,
     Suly,

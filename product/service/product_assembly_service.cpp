@@ -17,7 +17,6 @@
 #include <materials/registry/material_rolegroup_registry.h>
 
 
-
 namespace
 {
 
@@ -132,39 +131,28 @@ QVector<ProductAssemblyComponent> normalizeRequests(
     return result;
 }
 
-void assignComponentsToFamilies(
-    ProductAssemblyResult& result)
+
+
+void assignComponentsToFamilies(ProductAssemblyResult& result)
 {
-    result.unassignedComponents.clear();
-
     for (auto& row : result.rows)
-        row.components.clear();
-
-    for (const auto& source : result.availableComponents)
     {
-        ProductAssemblyComponent component = source;
+        row.components.clear();
+        row.availableQuantity = 0;
+    }
 
+    for (const auto& component : result.availableComponents)
+    {
         const auto* material =
-            MaterialRegistry::instance()
-                .findById(component.materialId);
+            MaterialRegistry::instance().findById(component.materialId);
 
         if (!material)
         {
-            result.issues << QString(
-                                 "Ismeretlen komponens: %1")
-                                 .arg(component.materialId.toString());
-
+            result.errors << QString("Ismeretlen komponens: %1")
+            .arg(component.materialId.toString());
             result.unassignedComponents.append(component);
             continue;
         }
-
-        // Bundle esetén az eredeti bundle anyagát
-        // vizsgáljuk a RoleGroup-tagsághoz.
-
-        const QUuid roleMaterialId =
-            component.sourceBundleMaterialId.isNull()
-                ? component.materialId
-                : component.sourceBundleMaterialId;
 
         bool assigned = false;
 
@@ -173,390 +161,201 @@ void assignComponentsToFamilies(
             if (row.family != material->family)
                 continue;
 
-            for (const QUuid& groupId : row.roleGroupIds)
-            {
-                const auto* group =
-                    MaterialRoleGroupRegistry::instance()
-                        .findById(groupId);
-
-                if (!group)
-                    continue;
-
-                if (group->contains(roleMaterialId))
-                {
-                    component.matchingRoleGroupIds.append(
-                        groupId);
-                }
-            }
-
             row.components.append(component);
+            row.availableQuantity += component.quantity;
             assigned = true;
             break;
         }
 
         if (!assigned)
+        {
+            result.warnings << QString("Nem BOM-családba tartozó anyag: %1")
+                                   .arg(material->barcode);
             result.unassignedComponents.append(component);
+        }
     }
 }
 
 
-
-bool buildRequirements(
-    const QUuid& typeId,
-    const QUuid& subtypeId,
-    ProductAssemblyResult& result)
+bool buildRequirements(const QUuid& typeId,
+                       const QUuid& subtypeId,
+                       int productQuantity,
+                       ProductAssemblyResult& result)
 {
-    // 1. BOM lekérése.
-
-    const auto bomMap =
-        BomRegistry::instance()
-            .bomMap(typeId, subtypeId);
+    const auto bomMap = BomRegistry::instance().bomMap(typeId, subtypeId);
 
     if (bomMap.isEmpty())
     {
-        result.issues << "Nem található BOM.";
+        result.errors << "Nem található BOM.";
         return false;
     }
 
-    // 2. Aktív RoleMap lekérése.
-
-    const auto roles =
-        MaterialRoleRegistry::instance()
-            .findRoles(typeId, subtypeId);
-
-    // 3. Familyk determinisztikus rendezése.
-
     QList<MaterialFamily> families = bomMap.keys();
-
-    std::sort(
-        families.begin(),
-        families.end(),
-        [](MaterialFamily a, MaterialFamily b)
-        {
-            return static_cast<int>(a) <
-                   static_cast<int>(b);
-        });
-
-    // 4. BOM-követelmények felépítése.
+    std::sort(families.begin(), families.end(),
+              [](MaterialFamily a, MaterialFamily b)
+              { return static_cast<int>(a) < static_cast<int>(b); });
 
     result.rows.clear();
 
     for (MaterialFamily family : families)
     {
         ProductAssemblyRow row;
-
         row.family = family;
-        row.requiredQuantity = bomMap.value(family);
-
-        QSet<QUuid> seenGroups;
-
-        for (const auto& role : roles)
-        {
-            if (role.family != family ||
-                role.groupId.isNull() ||
-                seenGroups.contains(role.groupId))
-            {
-                continue;
-            }
-
-            seenGroups.insert(role.groupId);
-            row.roleGroupIds.append(role.groupId);
-        }
-
-        // Hiányzó RoleMap-kapcsolat diagnosztikája.
-
-        if (row.roleGroupIds.isEmpty())
-        {
-            result.issues << QString(
-                                 "Nincs aktív RoleMap a BOM-familyhez: %1")
-                                 .arg(static_cast<int>(family));
-        }
-
+        row.requiredQuantity =
+            qRound(bomMap.value(family)) * productQuantity;
         result.rows.append(row);
     }
 
     return true;
 }
 
-void buildCandidates(ProductAssemblyResult& result)
+// A termékhez aktívan elfogadott anyagok: a RoleMap aktív csoportjainak
+// tagjai, plusz a bennük lévő bundle-ök komponensei.
+// Üres halmaz = a RoleMap nem olvasható -> a szűrést kihagyjuk.
+// A termékhez aktívan elfogadott anyagok:
+// az aktív RoleGroupok tagjai + a bennük lévő bundle-ök komponensei.
+QSet<QUuid> buildAcceptedMaterialIds(const QUuid& typeId,
+                                     const QUuid& subtypeId,
+                                     QStringList& warnings)
 {
-    auto& materials = MaterialRegistry::instance();
-    auto& roleGroups = MaterialRoleGroupRegistry::instance();
-    auto& bundles = BundleRegistry::instance();
+    QSet<QUuid> accepted;
 
-    for (auto& row : result.rows)
+    const auto roleMap =
+        BomRegistry::instance().bomRoleMap(typeId, subtypeId);
+
+    for (auto it = roleMap.cbegin(); it != roleMap.cend(); ++it)
     {
-        row.candidates.clear();
+        const QString groupKey = it.key();
 
-        for (const QUuid& groupId : row.roleGroupIds)
+        const auto* group =
+            MaterialRoleGroupRegistry::instance().findByBarcode(groupKey);
+
+        if (!group)
         {
-            QSet<QUuid> seenMaterials;
-            const auto* group = roleGroups.findById(groupId);
+            warnings << QString("Ismeretlen RoleGroup: %1").arg(groupKey);
+            continue;
+        }
 
-            if (!group)
-            {
-                result.issues << QString(
-                                     "Hiányzó RoleGroup: %1")
-                                     .arg(groupId.toString());
+        for (const QUuid& materialId : group->members())
+        {
+            accepted.insert(materialId);
 
+            const auto* material =
+                MaterialRegistry::instance().findById(materialId);
+
+            if (!material || material->kind != MaterialKind::Bundle)
                 continue;
-            }
 
-            for (const QUuid& materialId : group->members())
-            {
-                if (seenMaterials.contains(materialId))
-                    continue;
+            const auto* definition =
+                BundleRegistry::instance().findByCode(material->bundleCode);
 
-                const auto* material = materials.findById(materialId);
+            if (!definition)
+                continue;   // a hibás bundle-t a normalizeRequests jelzi
 
-                if (!material)
-                {
-                    result.issues << QString(
-                                         "Ismeretlen RoleGroup anyag: %1")
-                                         .arg(materialId.toString());
-
-                    continue;
-                }
-
-                if (material->family != row.family)
-                {
-                    result.issues << QString(
-                                         "Eltérő family a RoleGroupban: %1")
-                                         .arg(material->barcode);
-
-                    continue;
-                }
-
-                ProductAssemblyCandidate candidate;
-
-                candidate.roleGroupId = groupId;
-                candidate.materialId = materialId;
-
-                QMap<QUuid, qint64> requirements;
-
-                if (material->kind != MaterialKind::Bundle)
-                {
-                    // Simple anyag: egy darab saját magából.
-                    requirements[materialId] = 1;
-                }
-                else
-                {
-                    const auto* definition =
-                        bundles.findByCode(material->bundleCode);
-
-                    if (!definition || definition->components.isEmpty())
-                    {
-                        result.issues << QString(
-                                             "Hiányzó bundle definíció: %1")
-                                             .arg(material->bundleCode);
-
-                        continue;
-                    }
-
-                    bool valid = true;
-
-                    for (const auto& component : definition->components)
-                    {
-                        const auto* child =
-                            materials.findById(component.materialId);
-
-                        if (!child ||
-                            child->kind == MaterialKind::Bundle ||
-                            child->family != row.family ||
-                            component.count <= 0)
-                        {
-                            valid = false;
-                            break;
-                        }
-
-                        requirements[component.materialId] +=
-                            component.count;
-                    }
-
-                    if (!valid)
-                    {
-                        result.issues << QString(
-                                             "Érvénytelen bundle összetétel: %1")
-                                             .arg(material->bundleCode);
-
-                        continue;
-                    }
-                }
-
-                for (auto it = requirements.cbegin();
-                     it != requirements.cend(); ++it)
-                {
-                    ProductAssemblyPartRequirement part;
-
-                    part.materialId = it.key();
-                    part.requiredQuantity = it.value();
-
-                    // A K6 számolja ki.
-                    part.availableQuantity = 0;
-
-                    candidate.parts.append(part);
-                }
-
-                // A K6 számolja ki.
-                candidate.assemblableCount = 0;
-
-                row.candidates.append(candidate);
-                seenMaterials.insert(materialId);
-            }
+            for (const auto& item : definition->components)
+                accepted.insert(item.materialId);
         }
     }
+
+    return accepted;
 }
 
-void evaluateCandidates(ProductAssemblyResult& result)
+void filterAcceptedComponents(ProductAssemblyResult& result,
+                              const QSet<QUuid>& accepted)
 {
-    // Közös, normalizált komponensmennyiségek.
-    QHash<QUuid, qint64> available;
-
-    for (const auto& component : result.availableComponents)
+    if (accepted.isEmpty())
     {
-        if (component.quantity <= 0)
-            continue;
-
-        available[component.materialId] += component.quantity;
+        result.warnings << "RoleMap szűrés nem alkalmazva.";
+        return;
     }
 
-    // Candidate-ek kiértékelése familynként.
-    for (auto& row : result.rows)
+    QVector<ProductAssemblyComponent> kept;
+
+    for (const auto& c : result.availableComponents)
     {
-        for (auto& candidate : row.candidates)
+        if (accepted.contains(c.materialId))
         {
-            qint64 assemblable =
-                std::numeric_limits<qint64>::max();
-
-            if (candidate.parts.isEmpty())
-            {
-                candidate.assemblableCount = 0;
-                continue;
-            }
-
-            for (auto& part : candidate.parts)
-            {
-                part.availableQuantity =
-                    available.value(part.materialId, 0);
-
-                if (part.requiredQuantity <= 0)
-                {
-                    assemblable = 0;
-                    break;
-                }
-
-                const qint64 possible =
-                    part.availableQuantity /
-                    part.requiredQuantity;
-
-                assemblable = std::min(assemblable, possible);
-            }
-
-            candidate.assemblableCount =
-                assemblable ==
-                        std::numeric_limits<qint64>::max()
-                    ? 0
-                    : assemblable;
+            kept.append(c);
+            continue;
         }
+
+        const auto* m = MaterialRegistry::instance().findById(c.materialId);
+        result.warnings << QString("Nem elfogadott anyag ehhez a termékhez: %1")
+                               .arg(m ? m->barcode : c.materialId.toString());
+        result.unassignedComponents.append(c);
     }
+
+    result.availableComponents = kept;
 }
 
-
-void evaluateFamilies(ProductAssemblyResult& result)
+void evaluateRows(ProductAssemblyResult& result)
 {
     for (auto& row : result.rows)
-    {
-        row.satisfied = false;
-
-        if (row.requiredQuantity <= 0)
-            continue;
-
-        for (const auto& candidate : row.candidates)
-        {
-            if (candidate.bomUnits <= 0)
-                continue;
-
-            if (candidate.assemblableCount <= 0)
-                continue;
-
-            const qint64 availableUnits =
-                candidate.assemblableCount *
-                candidate.bomUnits;
-
-            if (availableUnits >= row.requiredQuantity)
-            {
-                row.satisfied = true;
-                break;
-            }
-        }
-    }
+        row.satisfied = row.availableQuantity >= row.requiredQuantity;
 }
 
 } // namespace
 
-ProductAssemblyResult
-ProductAssemblyService::analyze(
-    const QVector<Cutting::Plan::Request>& requests)
+ProductAssemblyResult ProductAssemblyService::analyze(
+    const QUuid typeId, const QUuid subtypeId,
+    const QVector<Cutting::Plan::Request>& requests,
+    int productQuantity)
 {
     ProductAssemblyResult result;
 
-    // A teljességet a K6-K7 számítja majd ki.
-    result.structurallyComplete = false;
-    result.complete = false;
-
     if (requests.isEmpty())
     {
-        result.issues << "Nincsenek requestek.";
+        result.errors << "Nincsenek requestek.";
         return result;
     }
 
-    const QUuid typeId = requests.first().productTypeId;
-    const QUuid subtypeId = requests.first().productSubtypeId;
+    if (productQuantity <= 0)
+    {
+        result.errors << "Érvénytelen termékmennyiség.";
+        return result;
+    }
+
+    // const QUuid typeId    = requests.first().productTypeId;
+    // const QUuid subtypeId = requests.first().productSubtypeId;
 
     if (typeId.isNull() || subtypeId.isNull())
     {
-        result.issues << "Hiányzó terméktípus vagy altípus.";
+        result.errors << "Hiányzó terméktípus vagy altípus.";
         return result;
     }
 
     for (const auto& req : requests)
     {
-        if (req.productTypeId != typeId ||
-            req.productSubtypeId != subtypeId)
+        if (req.productTypeId != typeId || req.productSubtypeId != subtypeId)
         {
-            result.issues << "Eltérő terméktípus vagy altípus.";
+            result.errors << "Eltérő terméktípus vagy altípus.";
             return result;
         }
     }
 
-    // 1. Elvárt BOM szerkezet felépítése.
-
-    if (!buildRequirements(typeId, subtypeId, result))
+    // 1. BOM-követelmények
+    if (!buildRequirements(typeId, subtypeId, productQuantity, result))
         return result;
 
-    // 2. Requestek normalizálása.
+    // 2. Requestek bontása komponensekre
+    result.availableComponents = normalizeRequests(requests, result.errors);
 
-    result.availableComponents =
-        normalizeRequests(requests, result.issues);
+    // 3. RoleMap szerinti szűrés komponensszinten
+    filterAcceptedComponents(
+        result,
+        buildAcceptedMaterialIds(typeId, subtypeId, result.warnings));
 
-    // 3. Komponensek BOM-familyhez rendelése
-    // és RoleGroup-egyezések meghatározása.
-
+    // 4. Családonkénti összegzés
     assignComponentsToFamilies(result);
 
+    // 5. Teljesülés
+    evaluateRows(result);
 
-    // 4. Megengedett összeállítási lehetőségek.
-
-    buildCandidates(result);
-
-    // 5. Candidate-ek komponensmennyiségeinek kiértékelése.
-
-    evaluateCandidates(result);
-
-
-    // 6. BOM-familyk mennyiségi kiértékelése.
-
-    evaluateFamilies(result);
-
+    // az analyze() végén, csak ideiglenesen:
+    QStringList dummy;
+    for (const QUuid& id : buildAcceptedMaterialIds(typeId, subtypeId, dummy))
+        if (const auto* m = MaterialRegistry::instance().findById(id))
+            zInfo(m->barcode);
     return result;
 }
+

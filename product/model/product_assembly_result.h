@@ -7,45 +7,52 @@
 #include <materials/model/material_family.h>
 
 #include "product_assembly_component.h"
-#include "product_assembly_requirement.h"
+
+enum class AssemblyStatus { Complete, Partial, Invalid };
 
 struct ProductAssemblyRow
 {
     MaterialFamily family = MaterialFamily::Unknown;
 
-    // A BOM által előírt mennyiség.
-    double requiredQuantity = 0.0;
+    int requiredQuantity  = 0;
+    int availableQuantity = 0;
 
-    // Az aktív RoleMap szerinti csoportok.
-    QVector<QUuid> roleGroupIds;
-
-    // Lehetséges konkrét megvalósítások.
-    QVector<ProductAssemblyCandidate> candidates;
-
-    // A familyhez rendelt normalizált komponensek.
     QVector<ProductAssemblyComponent> components;
 
-    // Végleges family-teljesülés.
     bool satisfied = false;
 };
 
 struct ProductAssemblyResult
 {
-    // Szerkezeti BOM-megfelelés.
-    bool structurallyComplete = false;
-
-    // Végleges termék-összeállíthatóság.
-    bool complete = false;
-
-    // BOM-követelmények familykre bontva.
     QVector<ProductAssemblyRow> rows;
 
-    // Az összes normalizált komponens.
+    // Az összes normalizált, elfogadott komponens.
     QVector<ProductAssemblyComponent> availableComponents;
 
-    // BOM-familyhez nem rendelt komponensek.
+    // Nem számított komponensek (RoleMap szerint elutasított, vagy BOM-on kívüli család).
     QVector<ProductAssemblyComponent> unassignedComponents;
 
-    // Feloldási és kiértékelési problémák.
-    QStringList issues;
+    QStringList errors;    // blokkolók: ismeretlen anyag, hibás bundle, nincs BOM
+    QStringList warnings;  // tájékoztató: elutasított komponens, többlet
+
+    bool complete() const { return status() == AssemblyStatus::Complete; }
+
+    AssemblyStatus status() const
+    {
+        if (!errors.isEmpty() || rows.isEmpty())
+            return AssemblyStatus::Invalid;
+
+        int satisfied = 0, touched = 0;
+        for (const auto& r : rows)
+        {
+            if (r.satisfied)             ++satisfied;
+            if (r.availableQuantity > 0) ++touched;
+        }
+
+        if (satisfied == rows.size())
+            return AssemblyStatus::Complete;
+
+        return touched > 0 ? AssemblyStatus::Partial
+                           : AssemblyStatus::Invalid;
+    }
 };

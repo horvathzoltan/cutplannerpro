@@ -10,6 +10,8 @@ public:
         case MaterialFamily::TokFed:     return "TokFed";
         case MaterialFamily::Zaro:       return "Zaro";
         case MaterialFamily::Lab:        return "Lab";
+            case MaterialFamily::LabTakaro:        return "LabTakaro";
+            case MaterialFamily::LabBetet:        return "LabBetet";
         case MaterialFamily::Palca:      return "Palca";
         case MaterialFamily::Tengely:    return "Tengely";
         case MaterialFamily::Suly:       return "Suly";
@@ -35,6 +37,8 @@ public:
         if (v == "tokfed")     return MaterialFamily::TokFed;
         if (v == "zaro")       return MaterialFamily::Zaro;
         if (v == "lab")        return MaterialFamily::Lab;
+        if (v == "labtakaro")        return MaterialFamily::LabTakaro;
+        if (v == "labbetet")        return MaterialFamily::LabBetet;
         if (v == "palca")      return MaterialFamily::Palca;
         if (v == "tengely")    return MaterialFamily::Tengely;
         if (v == "suly")       return MaterialFamily::Suly;

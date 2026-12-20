@@ -291,7 +291,6 @@ HEADERS += \
     model/cutting/plan/requeststate.h \
     paint/paintingrequirement_helper.h \
     product/model/product_assembly_component.h \
-    product/model/product_assembly_requirement.h \
     product/model/product_assembly_result.h \
     product/model/product_calcmodes.h \
     product/registry/product_calcmode_registry.h \
@@ -680,8 +679,6 @@ DISTFILES += \
     testdata/materialpaintgroups.msff \
     testdata/materialrolegroups.msff \
     testdata/materials.csv \
-    testdata/old_materialgroup_members.csv \
-    testdata/old_materialgroups.csv \
     testdata/old_materials_old.csv \
     testdata/powder_consumption.csv \
     testdata/product_calcmodes.msff \

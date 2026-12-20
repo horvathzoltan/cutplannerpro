@@ -531,3 +531,924 @@ K9	Audit integráció	⬜
 K10	Worksheet Summary integráció	⬜
 K11	Worksheeteken átívelő elemzés	⬜
 K12	Teljességi mátrix és UI	⬜
+
+
+
+
+
+
+
+
+
+
+
+Na, Zoli, most már van mit auditálnunk! 😄🔧
+
+Átnéztem a beküldött modelleket, a teljes ProductAssemblyService implementációt, és összevetettem őket az eredeti K1–K12 tervvel, valamint az azóta tisztázott gyártási szabályokkal.
+
+Az összkép pozitív: a korábbi túlbonyolított candidate-rendszertől megszabadultunk, és a jelenlegi architektúra lényegesen közelebb áll a valódi feladathoz.
+
+Viszont találtam néhány konkrét hibát és szemantikai problémát. Ezeket az audit és a worksheet integrációja előtt mindenképpen rendezném.
+
+1. A jelenlegi architektúra értékelése
+
+A service jelenleg hat fő műveletet végez.
+
+Művelet	Állapot	Értékelés
+buildRequirements()	✅	BOM-követelmények felépítése
+normalizeRequests()	✅	Simple és bundle normalizálás
+buildAcceptedMaterialIds()	⚠️	RoleMap-feloldás, hibás fallback
+filterAcceptedComponents()	⚠️	Elfogadhatósági szűrés, szemantikai kockázattal
+assignComponentsToFamilies()	✅/⚠️	Helyes besorolás, hiányzó túlcsordulásvédelem
+evaluateRows()	✅	Egyszerű, helyes darabszám-összehasonlítás
+analyzeByReference()	🟡	Csoportosítás kész, mennyiségi probléma
+
+A legfontosabb eredmény:
+
+A teljességvizsgálat végre nem próbálja a bundle darabszámát BOM-egységgé átalakítani.
+
+Ez helyes.
+
+2. A legfontosabb konkrét hiba: a RoleMap feloldása
+
+Nézzük ezt:
+
+const auto roleMap =
+    BomRegistry::instance().bomRoleMap(typeId, subtypeId);
+
+
+Korábban láttuk a BomRegistry::bomRoleMap() implementációját:
+
+double roleQty = (familyQty > 0 ? 1.0 : 0.0);
+
+
+Majd:
+
+out[groupKey] = roleQty;
+
+
+Ez azt jelenti, hogy a RoleMap-feloldás a BOM-familyk jelenlétéhez kötött.
+
+Ez önmagában még nem feltétlenül hiba.
+
+De az új architektúrában a RoleMap feladata:
+
+Az adott terméktípushoz és altípushoz rendelt aktív gyártási szerepkörcsoportok meghatározása.
+
+Erre már van közvetlen API-nk:
+
+MaterialRoleRegistry::instance()
+    .findRoles(typeId, subtypeId);
+
+
+Javaslatom: a buildAcceptedMaterialIds() ne a bomRoleMap() köztes transzformációjára épüljön, hanem közvetlenül a MaterialRoleRegistry adataira.
+
+Így elkerülhető a felesleges:
+
+BOM → RoleMap → groupKey → RoleGroup
+
+
+lánc.
+
+Helyette:
+
+MaterialRoleRegistry
+    → role.groupId
+    → MaterialRoleGroup
+
+
+Ez egyszerűbb, és megőrzi az eredeti azonosítókat.
+
+3. Kritikus hiba: üres RoleMap esetén minden anyagot elfogadunk
+
+A jelenlegi:
+
+if (accepted.isEmpty())
+{
+    result.warnings << "RoleMap szűrés nem alkalmazva.";
+    return;
+}
+
+
+Ez problémás.
+
+Tegyük fel, hogy:
+
+a BOM létezik;
+a RoleMap hiányzik;
+a requestek tartalmaznak megfelelő familyjű anyagokat.
+
+Ekkor a service kihagyja az elfogadhatósági ellenőrzést.
+
+Az eredmény akár:
+
+AssemblyStatus::Complete
+
+
+is lehet.
+
+Ez ellentmond annak az eredeti szabályunknak, hogy a RoleMap határozza meg a megengedett gyártási anyagokat.
+
+Ugyanakkor korábban azt is tisztáztuk, hogy a fizikailag összeállítható terméket nem feltétlenül szabad hiányosnak tekinteni pusztán eltérő gyártási útvonal miatt.
+
+Ezért szerintem itt nem egyszerűen szigorítani kell a szűrést, hanem különválasztani:
+
+A tényleges alkatrészteljességet.
+A RoleMap szerinti gyártási megfelelőséget.
+
+Az üres RoleMap nem jelentheti automatikusan azt, hogy minden anyag elfogadott.
+
+4. Második kritikus probléma: a MaterialGroup-helyettesítés
+
+A jelenlegi:
+
+buildAcceptedMaterialIds(...)
+
+
+összegyűjti:
+
+az aktív RoleGroup anyagait;
+az azokban található bundle-ök komponenseit.
+
+De nem vizsgálja a MaterialGroup kapcsolatokat.
+
+Ezért egy olyan helyettesítő bundle, amely:
+
+MaterialGroup:
+    NP-CL2+CLT2+CLB2
+    NP-CL2+CLT2+CLBR2
+
+
+csoportban szerepel, de nincs az aktív RoleGroupban, nem feltétlenül lesz elfogadott.
+
+A normalizálás után viszont:
+
+NP-CLB → LabBetet
+NP-CLBR → LabBetet
+
+
+mindkettő ugyanazt a BOM-familyt teljesítheti.
+
+Ezért a jelenlegi szűrés és a tényleges összeállíthatóság eredménye eltérhet.
+
+A korábbi megbeszélésünk alapján ez nem feltétlenül hiba, hanem két külön értelmezés.
+
+A fontos az, hogy a service ezt ne keverje össze.
+
+5. Harmadik probléma: AssemblyStatus::Invalid
+
+A jelenlegi modell:
+
+AssemblyStatus status() const
+{
+    if (!errors.isEmpty() || rows.isEmpty())
+        return AssemblyStatus::Invalid;
+
+    int satisfied = 0, touched = 0;
+
+    for (const auto& r : rows)
+    {
+        if (r.satisfied)
+            ++satisfied;
+
+        if (r.availableQuantity > 0)
+            ++touched;
+    }
+
+    if (satisfied == rows.size())
+        return AssemblyStatus::Complete;
+
+    return touched > 0
+        ? AssemblyStatus::Partial
+        : AssemblyStatus::Invalid;
+}
+
+
+Itt van egy szemantikai probléma.
+
+Ha van érvényes BOM, de egyetlen szükséges alkatrész sincs meg:
+
+Tok        0/1
+TokFed     0/1
+Zaro       0/1
+Lab        0/2
+...
+
+
+akkor:
+
+AssemblyStatus::Invalid
+
+
+lesz az eredmény.
+
+Pedig ez nem feltétlenül érvénytelen elemzés.
+
+Egyszerűen:
+
+0% teljesülés
+
+
+Szerintem ez Partial, nem Invalid.
+
+Az Invalid jelentse azt, hogy nem tudtuk megbízhatóan elvégezni a vizsgálatot.
+
+Például:
+
+hiányzó BOM;
+ismeretlen terméktípus;
+hibás bundle-definíció;
+feldolgozhatatlan request.
+
+Ez egy későbbi, önálló modellpatchben javítható.
+
+6. Negyedik probléma: productQuantity
+
+Ez különösen fontos.
+
+Az API:
+
+static ProductAssemblyResult analyze(
+    const QVector<Cutting::Plan::Request>& requests,
+    int productQuantity = 1);
+
+
+A BOM-követelmény:
+
+row.requiredQuantity =
+    qRound(bomMap.value(family)) * productQuantity;
+
+
+Ez helyes lehet, ha a productQuantity valóban a megrendelt termékek darabszáma.
+
+Viszont:
+
+analyzeByReference(...)
+
+
+így hívja:
+
+analyze(it.value())
+
+
+Tehát minden tételszámhoz:
+
+productQuantity = 1
+
+
+kerül.
+
+Ez konkrét mennyiségi hiba lehet többdarabos rendeléseknél.
+
+Például:
+
+NP/CIP
+Termékmennyiség = 3
+
+
+A helyes követelmény:
+
+Lab = 6
+
+
+De a jelenlegi hívás:
+
+Lab = 2
+
+
+követelményt épít.
+
+Ezt az audit integrációja előtt feltétlenül javítanunk kell.
+
+Ráadásul a korábban látott audit:
+
+int productCount = list.first().quantity;
+
+
+sort használta.
+
+Ez külön figyelmet érdemel, mert a Request::quantity a konkrét anyag kért darabszáma, nem feltétlenül a termékek darabszáma.
+
+A termékmennyiségnek egyértelmű, megbízható forrásból kell származnia.
+
+7. Ötödik probléma: qRound() és a BOM
+
+A jelenlegi:
+
+qRound(bomMap.value(family))
+
+
+csendben egész számra kerekíti a BOM-mennyiséget.
+
+Például:
+
+BOM quantity = 1.5
+
+
+ebből:
+
+2
+
+
+lehet.
+
+Mivel most darabszámalapú teljességet vizsgálunk, szerintem a helyes működés:
+
+egész, pozitív BOM-mennyiség: elfogadjuk;
+tört vagy érvénytelen mennyiség: diagnosztika;
+nincs automatikus kerekítés.
+
+Ez nem feltétlenül jelent problémát a jelenlegi NP/CIP adatoknál, de a központi service-ben nem hagynám így.
+
+8. Hatodik probléma: az errors és warnings kezelése
+
+A két lista szétválasztása jó döntés.
+
+Viszont most a RoleMap-szűrés eredménye bekerülhet:
+
+result.unassignedComponents
+
+
+listába.
+
+Ez a lista így két különböző dolgot jelent:
+
+A BOM-ban nem szereplő familyhez tartozó komponens.
+A RoleMap által elutasított komponens.
+
+A kettő nem ugyanaz.
+
+Én ezt a következő modellkorrekciónál különválasztanám.
+
+Mert a későbbi teljességi mátrixban nagyon fontos lesz tudni:
+
+miből van hiány;
+miből van többlet;
+mi nem szerepel a BOM-ban;
+mi tér el az ajánlott gyártási anyagoktól.
+9. Hol tartunk az eredeti tervhez képest?
+Patch	Állapot	Megjegyzés
+K1–K4	✅	Alapmodell és normalizálás
+K5	✅ Kivezetve	Candidate-rendszer megszűnt
+K6/A	✅ Kivezetve	Candidate-kiértékelés megszűnt
+K6/B	✅ Átalakítva	Family szerinti mennyiségi modell
+M1	✅	Candidate-ek eltávolítva
+M2	🟡	RoleMap-szűrés megvan, szemantikailag javítandó
+M3	✅/⚠️	Family-aggregálás megvan
+M4	✅/⚠️	evaluateRows() működési logikája megvan
+K7	🟡	AssemblyStatus létezik, pontosítandó
+K8	⬜	Diagnosztikai tesztek
+K9	⬜	Audit integráció
+K10	⬜	Worksheet Summary
+K11	🟡	analyzeByReference() alapja megvan
+K12	⬜	Teljességi mátrix és UI
+K13	⬜	Régi implementációk kivezetése
+
+A service magja már elkészült, de még nem tekinteném domain szempontból validáltnak.
+
+10. Javasolt következő patching sorrend
+
+Most nem folytatnám rögtön az audit integrációjával.
+
+Előbb öt célzott korrekciót végeznék.
+
+Sorrend	Patch	Feladat
+1	M5	RoleMap és tényleges teljesség szétválasztása
+2	M6	AssemblyStatus szemantikájának javítása
+3	M7	BOM-mennyiségek validálása, productQuantity rendezése
+4	M8	Diagnosztikai és többletkomponens-kezelés
+5	M9	Célzott NP/CIP tesztek
+
+Ezután:
+
+K9: Audit integráció.
+K10: Worksheet Summary.
+K11: Worksheeteken átívelő aggregálás.
+K12: Teljességi mátrix.
+K13: Régi logika kivezetése.
+11. Amit különösen fontosnak tartok
+
+A jelenlegi service-ben még szerepel ez:
+
+filterAcceptedComponents(...)
+
+
+Ez a függvény ténylegesen eltávolít komponenseket a teljességvizsgálatból.
+
+Ez ellentmondhat a legutóbbi domain-döntésünknek:
+
+Az érdekel, hogy a napháló összerakható-e, nem az, hogy pontosan az eredetileg felajánlott anyagot vágtuk-e.
+
+Ezért én ezt tekintem a legfontosabb javítandó pontnak.
+
+A RoleMap és a MaterialGroup továbbra is fontosak, de nem szabad, hogy az anyagfelajánlási szabályok tévesen befolyásolják a fizikai alkatrészteljességet.
+
+Végső értékelés
+
+Az eddigi munkát nem kell újrakezdenünk.
+
+A jelenlegi modellek és a komponensnormalizálás jó alapot adnak.
+
+A fő algoritmus már egyszerű:
+
+BOM
++
+normalizált komponensek
++
+family szerinti darabszám
+=
+összeállíthatóság
+
+
+De az elfogadhatósági szűrés, a termékmennyiség és az állapotok jelentése még pontosításra szorul.
+
+Én a következő lépésben az M5 patch-et készíteném el, amely megszünteti a RoleMap-szűrés és a teljességvizsgálat összekeverését.
+
+Ezután már valóban közel kerülünk ahhoz, hogy az audit, a Worksheet Summary és a teljességi mátrix ugyanabból a megbízható eredményből dolgozzon. 🔧
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Na, Zoli, akkor most rakjuk rendbe az egész hátralévő munkát! 😎🔧
+
+Az eddigi kódok és a megbeszélt gyártási szabályok alapján összeállítottam egy végrehajtható, ellenőrzési pontokra bontott patching tervet.
+
+A cél nem változik:
+
+A ProductAssemblyService legyen az egyetlen központi szolgáltatás, amely megállapítja, hogy a termék a rendelkezésre álló alkatrészekből, darabszám alapján összeállítható-e.
+
+Az audit, a Worksheet Summary és a teljességi mátrix ugyanazt az eredményt használja.
+
+1. Rögzített domain-szabályok
+
+Ezekből indulunk ki, és a további patchek során nem keverjük össze őket.
+
+Fogalom	Felelősség
+BOM	Kötelező alkatrész-familyk és darabszámok
+MaterialRoleMap	Gyártásra felajánlható anyagok meghatározása
+MaterialRoleGroup	Az adott gyártási szerepkör választható anyagai
+MaterialGroup	Anyagok helyettesítési, készletezési kapcsolatai
+BundleDefinition	Összetett anyag konkrét komponensei és mennyiségei
+ProductAssemblyService	Alkatrészek meglétének és mennyiségének vizsgálata
+Kötelező invariánsok
+A simple anyag konkrét MaterialFamily értékkel rendelkezik.
+A bundle saját familyje nem vesz részt a teljességvizsgálatban.
+Egy bundle több különböző family komponenseit is tartalmazhatja.
+A BOM minden kötelező alkatrész-familyt külön megnevez.
+A teljesség kizárólag darabszámalapú.
+A vágási hosszakat megőrizzük, de nem validáljuk.
+A RoleMap szerinti ajánlhatóság és a tényleges összeállíthatóság külön fogalom.
+A felesleg nem jelent hiányt.
+Egy requestet nem számolunk el kétszer.
+A több worksheetből összeálló termék globálisan teljes lehet.
+
+Fontos: a RequestState::Cut szerinti tényleges teljesülést külön eredményként kezeljük a requestek szerinti összeállíthatóságtól.
+
+2. Jelenlegi állapot
+
+A legutóbb bemutatott kód alapján:
+
+Terület	Állapot
+ProductAssemblyComponent	✅
+ProductAssemblyRow	✅
+ProductAssemblyResult	✅ Alapmodell
+normalizeRequests()	✅
+buildRequirements()	🟡 Mennyiségvalidáció hiányzik
+assignComponentsToFamilies()	🟡 Túlcsordulásvédelem hiányzik
+evaluateRows()	✅ Alaplogika
+buildAcceptedMaterialIds()	⚠️ Felülvizsgálandó
+filterAcceptedComponents()	❌ Teljességi szűrőként hibás
+analyzeByReference()	🟡 Termékmennyiség kezelése hiányos
+Audit integráció	⬜
+Worksheet integráció	⬜
+Teljességi mátrix integráció	⬜
+
+A service alapja megvan. Nem kell újraírnunk az egészet.
+
+3. JAVÍTÁSI FÁZIS
+PATCH J1: RoleMap és teljesség szétválasztása
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+Függvények:
+
+buildAcceptedMaterialIds(...)
+filterAcceptedComponents(...)
+ProductAssemblyService::analyze(...)
+
+Módosítások
+A filterAcceptedComponents() nem módosíthatja többé az availableComponents listát.
+A RoleMap-eltérések kizárólag diagnosztikai eredményként jelenjenek meg.
+A normalizált komponensek mind bekerülnek a family szerinti aggregálásba.
+A MaterialGroup-helyettesítést nem tekintjük automatikus BOM-egyezésnek.
+Az eredeti request anyagazonosítóját megőrizzük.
+
+Pontos cserehely:
+
+Az analyze() függvényben:
+
+// 3. RoleMap szerinti szűrés komponensszinten
+
+
+Ezt a szakaszt diagnosztikai ellenőrzéssé alakítjuk.
+
+Checkpoint:
+
+Komplett CLBR bundle: teljes.
+Komplett CLB bundle: szintén teljes, ha minden szükséges family megvan.
+Külön single komponensek: teljes.
+RoleMap-eltérés önmagában nem okozhat Invalid eredményt.
+PATCH J2: AssemblyStatus szemantikájának rendezése
+
+Fájl:
+
+product/model/product_assembly_result.h
+
+Pontos hely:
+
+AssemblyStatus status() const
+
+Cél
+
+Három állapotot különítünk el:
+
+Állapot	Jelentés
+Complete	Minden kötelező alkatrész megvan
+Partial	Van értelmezhető BOM, de hiányzik alkatrész
+Invalid	A teljesség nem állapítható meg megbízhatóan
+Korrekció
+
+A jelenlegi:
+
+return touched > 0 ? AssemblyStatus::Partial
+                   : AssemblyStatus::Invalid;
+
+
+logikát megszüntetjük.
+
+A nulla rendelkezésre álló alkatrész is Partial, ha a BOM értelmezhető.
+
+Az Invalid kizárólag feldolgozási vagy konfigurációs hibát jelentsen.
+
+Checkpoint: érvényes BOM + nulla komponens = Partial.
+
+PATCH J3: BOM-mennyiségek validálása
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+Függvény:
+
+buildRequirements(...)
+
+
+Pontos hely:
+
+row.requiredQuantity =
+    qRound(bomMap.value(family)) * productQuantity;
+
+Módosítások
+A qRound() eltávolítása.
+Pozitív, egész BOM-mennyiség ellenőrzése.
+productQuantity > 0 ellenőrzése.
+Szorzási túlcsordulás ellenőrzése.
+Érvénytelen mennyiség esetén errors diagnosztika.
+
+A modellben a darabszám továbbra is egész szám.
+
+Checkpoint: nincs csendes BOM-kerekítés.
+
+PATCH J4: Termékmennyiség forrásának rendezése
+
+Fájlok:
+
+product/service/product_assembly_service.h
+product/service/product_assembly_service.cpp
+
+
+Függvények:
+
+analyze(...)
+analyzeByReference(...)
+
+A probléma
+
+Jelenleg:
+
+analyze(it.value())
+
+
+mindig az alapértelmezett:
+
+productQuantity = 1
+
+
+értékkel fut.
+
+Ez többdarabos termékmegrendelésnél téves eredményt adhat.
+
+Módosítások
+A termékmennyiséget explicit bemenetté tesszük.
+A requestek quantity mezőjéből nem következtetünk automatikusan a termékmennyiségre.
+Az analyzeByReference() számára biztosítjuk a tételszámhoz tartozó termékmennyiséget.
+Hiányzó vagy ellentmondásos termékmennyiség esetén diagnosztikát adunk.
+
+Checkpoint: három NP/CIP termék esetén a Lab követelmény 6 darab.
+
+PATCH J5: Komponensaggregálás megerősítése
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+Függvény:
+
+assignComponentsToFamilies(...)
+
+Módosítások
+qint64 alapú mennyiségösszesítés.
+Túlcsordulás ellenőrzése.
+MaterialFamily::Unknown simple anyagok külön diagnosztikája.
+Bundle-komponensek saját family szerinti besorolása.
+A components lista requestenkénti eredetének megőrzése.
+
+Checkpoint: egy komplett combo pontosan a komponensdefiníció szerinti mennyiségekkel növeli a megfelelő BOM-sorokat.
+
+PATCH J6: Hiány és felesleg kiszámítása
+
+Fájl:
+
+product/model/product_assembly_result.h
+
+Pontos hely:
+
+struct ProductAssemblyRow
+
+Új mezők
+qint64 missingQuantity = 0;
+qint64 excessQuantity = 0;
+
+
+Fájl:
+
+product/service/product_assembly_service.cpp
+
+Függvény:
+
+evaluateRows(...)
+
+Szabály
+missing = max(0, required - available);
+excess  = max(0, available - required);
+
+
+A satisfied akkor igaz, ha:
+
+missing == 0
+
+
+A felesleg külön figyelmeztetés, nem teszi hiányossá a terméket.
+
+Checkpoint: LabBetet 3/2 esetén Complete, de 1 darab felesleg.
+
+PATCH J7: Diagnosztikák rendezése
+
+Fájlok:
+
+product/model/product_assembly_result.h
+product/service/product_assembly_service.cpp
+
+Feladat
+
+Különválasztjuk:
+
+Blokkoló feldolgozási hibák.
+Hiányzó alkatrészek.
+Felesleges alkatrészek.
+BOM-on kívüli komponensek.
+RoleMaptől eltérő gyártási anyagok.
+
+A hiány nem errors, hanem a BOM-mátrix egyik eredménye.
+
+A RoleMap-eltérés nem blokkoló hiba.
+
+Checkpoint: egy részleges, de érvényesen feldolgozott termék Partial, nem Invalid.
+
+4. VALIDÁCIÓS FÁZIS
+PATCH J8: ProductAssemblyService tesztek
+
+Hely:
+
+tests/
+
+Tesztmátrix
+Teszt	Elvárt
+Teljes NP/CIP	Complete
+Hiányzó Tok	Partial
+Hiányzó LabBetet	Partial
+CLBR bundle	Complete
+CLB helyettesítő bundle	Complete
+Külön single lábkomponensek	Complete
+Nulla rendelkezésre álló alkatrész	Partial
+Egy hiányzó bundle-definíció	Invalid
+Hibás BOM-mennyiség	Invalid
+Többlet lábbetét	Complete + warning
+Többdarabos rendelés	Helyes felszorzott BOM
+Eltérő RoleMap	Nem blokkolja a teljességet
+
+Itt már nemcsak fordítunk, hanem futásidejű eredményeket is ellenőrzünk.
+
+5. INTEGRÁCIÓS FÁZIS
+PATCH I1: Audit átállítása
+
+Fájl:
+
+product_bom_audit_service.cpp
+
+Függvény:
+
+ProductBomAuditService::run(...)
+
+
+Pontos hely:
+
+A jelenlegi:
+
+// 3) BOM lekérése
+
+
+és:
+
+// 6) Többlet anyagok
+
+
+közötti szakasz.
+
+Módosítások
+A régi BOM-mennyiségi összehasonlítást eltávolítjuk.
+Meghívjuk a ProductAssemblyService-t.
+A ProductAssemblyRow alapján készítjük a BOM-audit bejegyzéseit.
+A HEAD audit megmarad.
+A LENGTH audit külön, változatlan felelősségű ellenőrzés marad.
+A szerkezeti hiányt megkülönböztetjük az egyéb audithibáktól.
+
+Checkpoint: az audit BOM-eredménye egyezik az assembly eredményével.
+
+PATCH I2: Worksheet Summary modell
+
+Érintett modell:
+
+WorkSheetOrderInfo
+
+Új adatok
+
+A modell tartalmazza:
+
+Lokális assembly eredmény.
+Globális assembly eredmény.
+A megjelenítéshez használt teljességi állapot.
+
+A konkrét tárolási formát a jelenlegi WorkSheetOrderInfo deklarációjához igazítjuk.
+
+PATCH I3: WorksheetSummaryBuilder átállítása
+
+Fájl:
+
+worksheetsummary_builder.cpp
+
+Függvény:
+
+WorkSheetSummaryBuilder::buildOrderInfos(...)
+
+Módosítások
+A requestek tételszám szerinti csoportosítása.
+Az inference külön kezelése.
+A tárolt típus/altípus elsőbbsége.
+ProductBomCoverageService kiváltása.
+Lokális assembly eredmény kiszámítása.
+A teljességi adatok átadása a UI-nak.
+
+Checkpoint: az 587-es tételszám teljességi eredménye már nem marad Unknown pusztán azért, mert a típus ismert.
+
+PATCH I4: Worksheeteken átívelő aggregálás
+
+Érintett modul:
+
+worksheetsummary/
+
+Feladat
+Azonos tételszámhoz tartozó requestek összegyűjtése minden worksheetből.
+requestId szerinti deduplikáció.
+Globális assembly eredmény kiszámítása.
+A globális eredmény hozzárendelése minden érintett worksheethez.
+Lokális és globális teljesség megkülönböztetése.
+
+Checkpoint: három részleges worksheet együtt teljes terméket ad, és mindhárom sor globálisan Complete állapotot mutat.
+
+PATCH I5: Worksheet UI
+
+Érintett helyek:
+
+worksheetorderrowwidget.cpp
+worksheetsummarydetailwidget.cpp
+
+Megjelenítés
+🟢 Complete
+🟡 Partial
+⚪ Invalid
+
+A tooltip megmutatja:
+
+BOM-family.
+Szükséges mennyiség.
+Rendelkezésre álló mennyiség.
+Hiány.
+Felesleg.
+Konkrét anyagok és névleges vágási hosszak.
+PATCH I6: Teljességi mátrix
+
+Fájl:
+
+series_matrix_view.cpp
+
+Módosítások
+A familySatisfied heurisztika eltávolítása.
+A saját BOM-megfeleltetés megszüntetése.
+A ProductAssemblyResult használata.
+A mátrix frissítési útvonalainak egységesítése.
+A korábbi cache-problémák megszüntetése.
+
+Checkpoint: a mátrix ugyanazokat a mennyiségeket és hiányokat mutatja, mint az audit és a Worksheet Summary.
+
+PATCH I7: Régi logikák kivezetése
+ProductBomCoverageService eltávolítása.
+Régi BOM-mennyiségi számítások megszüntetése.
+Felesleges modellek és cache-ek törlése.
+Regressziós ellenőrzés.
+6. Végrehajtási sorrend
+Sorrend	Patch	Feladat	Állapot
+1	J1	RoleMap/teljesség szétválasztása	⬜
+2	J2	AssemblyStatus javítása	⬜
+3	J3	BOM-mennyiség validálása	⬜
+4	J4	Termékmennyiség rendezése	⬜
+5	J5	Komponensaggregálás	⬜
+6	J6	Hiány/felesleg	⬜
+7	J7	Diagnosztikák	⬜
+8	J8	Tesztek	⬜
+9	I1	Audit integráció	⬜
+10	I2	Worksheet modell	⬜
+11	I3	Worksheet builder	⬜
+12	I4	Globális aggregálás	⬜
+13	I5	Worksheet UI	⬜
+14	I6	Teljességi mátrix	⬜
+15	I7	Régi logikák eltávolítása	⬜
+7. Két fontos korrekció a korábbi elképzelésünkhöz
+A) Az assembly nem gyártási szabályaudit
+
+A RoleMap-eltérés önmagában nem bizonyítja, hogy a termék nem szerelhető össze.
+
+Ezért a filterAcceptedComponents() nem távolíthat el fizikailag rendelkezésre álló alkatrészeket a teljességi számításból.
+
+B) A termékmennyiség nem azonos a request mennyiségével
+
+A Request::quantity anyagdarabszám.
+
+A termékmennyiséget külön kell meghatározni, és az összes BOM-követelményt azzal felszorozni.
+
+Ez az egyik legfontosabb feltétele a helyes többdarabos rendeléskezelésnek.
+
+8. Hol kezdjük?
+
+A következő végrehajtandó lépés:
+
+PATCH J1: RoleMap és teljesség szétválasztása
+
+A jelenlegi teljes ProductAssemblyService kódját már bemutattad, ezért ehhez nem szükséges további forrás.
+
+A patchet a megszokott módon készítjük:
+
+pontos fájl;
+pontos függvény;
+egyértelmű cserehely;
+tiszta, beilleszthető C++20/Qt kód;
+fordítási checkpoint;
+majd a következő lépés.
+
+Ez a terv már nem a régi candidate-rendszer javítgatása, hanem a jelenlegi, egyszerűbb és domain szerint helyes modell befejezése.
+
+És ami a legfontosabb: a végén nem három különböző algoritmus mondja meg, hogy összeáll-e a napháló, hanem egyetlen központi szolgáltatás. 💪
