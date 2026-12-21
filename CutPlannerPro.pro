@@ -648,9 +648,9 @@ DISTFILES += \
     run_5b.txt \
     run_5c.txt \
     run_5d.txt \
+    run_5e \
     run_6.txt \
     run_7.txt \
-    run_Refaktor_terv_fokuszpontok \
     testdata/alias.rbcsv \
     testdata/bom.csv \
     testdata/bundle_components.csv \

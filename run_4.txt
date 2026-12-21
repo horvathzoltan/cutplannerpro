@@ -11,7 +11,6 @@ infer eredményét nem mentjük, és nem is olvassuk vissza, így az elvész
 inputdialog:
 motoros sávrolót nem lehet hozzáadni
 
-alias:
 worksheetsummary:
 a dueDate ha nincs benne a request fileban, akkor a file nevéből kell jöjjön 
 
