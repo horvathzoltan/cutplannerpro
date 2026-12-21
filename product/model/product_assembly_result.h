@@ -16,6 +16,7 @@ struct ProductAssemblyRow
 
     int requiredQuantity  = 0;
     int availableQuantity = 0;
+    int missingQuantity = 0;
 
     QVector<ProductAssemblyComponent> components;
 
@@ -26,14 +27,17 @@ struct ProductAssemblyResult
 {
     QVector<ProductAssemblyRow> rows;
 
-    // Az összes normalizált, elfogadott komponens.
+    // A worksheeten ténylegesen kért anyagok, bundle-felbontás előtt.
+    QVector<ProductAssemblyComponent> requestedComponents;
+
+    // Bundle-felbontás utáni, family szerint vizsgált komponensek.
     QVector<ProductAssemblyComponent> availableComponents;
 
-    // Nem számított komponensek (RoleMap szerint elutasított, vagy BOM-on kívüli család).
-    QVector<ProductAssemblyComponent> unassignedComponents;
+    // Olyan komponensek, amelyek familyje nem szerepel a BOM-ban.
+    QVector<ProductAssemblyComponent> nonBomComponents;
 
-    QStringList errors;    // blokkolók: ismeretlen anyag, hibás bundle, nincs BOM
-    QStringList warnings;  // tájékoztató: elutasított komponens, többlet
+    QStringList errors;
+    QStringList warnings;
 
     bool complete() const { return status() == AssemblyStatus::Complete; }
 
@@ -42,17 +46,18 @@ struct ProductAssemblyResult
         if (!errors.isEmpty() || rows.isEmpty())
             return AssemblyStatus::Invalid;
 
-        int satisfied = 0, touched = 0;
+        bool allSatisfied = true;
         for (const auto& r : rows)
         {
-            if (r.satisfied)             ++satisfied;
-            if (r.availableQuantity > 0) ++touched;
+            if (!r.satisfied)
+            {
+                allSatisfied = false;
+                break;
+            }
         }
 
-        if (satisfied == rows.size())
-            return AssemblyStatus::Complete;
-
-        return touched > 0 ? AssemblyStatus::Partial
-                           : AssemblyStatus::Invalid;
+        return allSatisfied
+                   ? AssemblyStatus::Complete
+                   : AssemblyStatus::Partial;
     }
 };

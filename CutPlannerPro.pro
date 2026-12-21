@@ -61,7 +61,6 @@ SOURCES += \
     product/registry/product_calcmode_registry.cpp \
     product/repository/product_calcmode_repository.cpp \
     product/service/product_assembly_service.cpp \
-    product/service/product_bom_coverage_service.cpp \
     product/service/product_variant_inference_service.cpp \
     rbcsv/export/rbcsv_valueformatter.cpp \
     rbcsv/import/rbcsv_importparser.cpp \
@@ -296,7 +295,6 @@ HEADERS += \
     product/registry/product_calcmode_registry.h \
     product/repository/product_calcmode_repository.h \
     product/service/product_assembly_service.h \
-    product/service/product_bom_coverage_service.h \
     product/service/product_variant_inference_service.h \
     product/utils/material_role_utils.h \
     product/utils/subtype_utils.h \

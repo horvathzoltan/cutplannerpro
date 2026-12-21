@@ -3,20 +3,13 @@
 #include "common/logger.h"
 #include "audit_header_rules.h"
 #include "audit_length_rules.h"
-#include "product/utils/material_role_utils.h"
-#include <product/registry/bom_registry.h>
-#include <product/registry/material_role_registry.h>
-#include <materials/registry/material_registry.h>
-
+#include <product/service/product_assembly_service.h>
 #include <materials/model/material_family_utils.h>
 
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
 
 #include <model/registries/cuttingplanrequestregistry.h>
-
-#include <materials/registry/material_rolegroup_registry.h>
-
 
 // product_bom_audit_service.cpp
 
@@ -89,114 +82,41 @@ ProductBomAuditResult ProductBomAuditService::run(const QVector<Cutting::Plan::R
         auto len = AuditLengthRules::check(list, typeId, subtypeId);
         result.entries.addAll(len.entries.readAll());
 
-        // 3) BOM lekérése
-        auto bomMap = BomRegistry::instance().bomMap(typeId, subtypeId);
+        // 3) Family-alapú assembly-ellenőrzés
+        const ProductAssemblyResult assembly =
+            ProductAssemblyService::analyze(
+                typeId,
+                subtypeId,
+                list,
+                list.first().quantity);
 
-        if (bomMap.isEmpty()) {
+        for (const auto& error : assembly.errors)
+        {
             result.entries.add(
                 ref,
                 "BOM",
-                "bom exists",
+                "assembly valid",
                 false,
-                "non-empty BOM",
-                "empty BOM"
-                );
-            continue;
+                "érvényes BOM és request-anyagok",
+                error);
         }
 
-        // 4) Request anyagok aggregálása role‑alapú family szerint
-        QHash<QString, double> actual;
-
-        for (const auto& r : list)
+        for (const auto& row : assembly.rows)
         {
-            const auto* mm = MaterialRegistry::instance().findById(r.materialId);
-            QString matName = mm ? mm->barcode : r.materialId.toString();
-            if (!mm) {
-                result.entries.add(
-                    ref,
-                    "BOM",
-                    "material exists",
-                    false,
-                    "known materialId",
-                    mm->toReportLabel()
-                    );
-                continue;
-            }
-
-            //MaterialRole normalized = MaterialRoleUtils::makeRole(r, mm);
-            MaterialRole role = MaterialRoleRegistry::instance().roleForBarcode(mm->barcode);
-            auto* roleGroup = MaterialRoleGroupRegistry::instance().findById(role.groupId);
-            QString roleKey = roleGroup->barcode;   // pl. "RNP-CZ"
-
-
-            // if (normalized.family == MaterialFamily::Unknown ||
-            //     normalized.barcodePrefix.isEmpty())
-            // {
-            //     result.entries.add(
-            //         ref,
-            //         "BOM",
-            //         "role known",
-            //         false,
-            //         "valid role",
-            //         mm->barcode
-            //         );
-            //     continue;
-            // }
-
-            // QString roleKey = normalized.barcodePrefix.trimmed();
-            actual[roleKey] += r.quantity;
-        }
-
-        auto bomRoleMap = BomRegistry::instance().bomRoleMap(typeId, subtypeId);
-
-        int productCount = list.first().quantity;
-
-        // 5) BOM hiány / többlet
-        for (auto it2 = bomRoleMap.begin(); it2 != bomRoleMap.end(); ++it2)
-        {
-            //QString rawKey = it2.key();
-            //QString roleKey = MaterialRoleUtils::normalizePrefix(rawKey);
-
-            QString roleKey = it2.key();   // már groupKey
-
-            double expectedPerProduct = it2.value();
-            double expected = expectedPerProduct * productCount;
-
-            double got = actual.value(roleKey, 0.0);
-
-            bool ok = (got == expected);
-
             result.entries.add(
                 ref,
                 "BOM",
-                QString("role %1 quantity").arg(roleKey),
-                ok,
-                QString::number(expected),
-                QString::number(got)
-                );
+                QString("family %1 quantity")
+                    .arg(MaterialFamilyUtils::toString(row.family)),
+                row.satisfied,
+                QString::number(row.requiredQuantity),
+                QString::number(row.availableQuantity),
+                row.missingQuantity > 0
+                    ? QString("hiány: %1").arg(row.missingQuantity)
+                    : QString());
         }
 
-        // 6) Többlet anyagok, amelyek nem szerepelnek a BOM-ban
-        for (auto it3 = actual.begin(); it3 != actual.end(); ++it3)
-        {
-            QString rawKey = it3.key();
-
-            QString roleKey = rawKey;  // már groupKey
-            double got = actual.value(roleKey);
-            bool ok = bomRoleMap.contains(roleKey);
-
-
-            result.entries.add(
-                ref,
-                "BOM",
-                QString("role %1 exists in BOM").arg(roleKey),
-                ok,
-                "role present",
-                ok ? "present" : QString("excess: %1").arg(got)
-                );
-        }
-
-        // 7) Summary
+        // 4) Summary
         QString customer = list.first().ownerName.trimmed();
         if (customer.isEmpty())
             customer = "<ismeretlen>";

@@ -12,6 +12,4 @@ struct ProductAssemblyComponent
     int requiredLengthMm = 0;
 
     QUuid sourceBundleMaterialId;
-
-    QVector<QUuid> matchingRoleGroupIds;
 };

@@ -12,6 +12,7 @@
 
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
+#include <product/service/product_assembly_service.h>
 
 #include <materials/registry/material_registry.h>
 
@@ -410,7 +411,7 @@ bool WorkSheetSummaryRepository::loadFromFile(
     QString text =
         in.readAll();
 
-    const RbCsvDocument doc =
+    RbCsvDocument doc =
         RbCsvImportParser::Parse(
             text);
 
@@ -419,12 +420,63 @@ bool WorkSheetSummaryRepository::loadFromFile(
         return false;
     }
 
-    for(const auto& root : doc.data)
+    for (auto& root : doc.data)
     {
+        auto ordersIt = root.children.find("orders");
+        if (ordersIt != root.children.end())
+        {
+            for (auto& orderNode : ordersIt.value())
+            {
+                auto materialsIt =
+                    orderNode.children.find("materials");
+                if (materialsIt == orderNode.children.end())
+                    continue;
+
+                // Older saved summaries have no material quantity. Keep all
+                // rows loadable, but let assembly report the missing quantity.
+                for (auto& materialNode : materialsIt.value())
+                {
+                    if (!materialNode.record.values.contains("quantity"))
+                        materialNode.record.values.insert("quantity", "0");
+                }
+            }
+        }
+
         WorkSheetSummary summary =
             Materialize<
                 WorkSheetSummary>(
                 root);
+
+        for (auto& order : summary.orders)
+        {
+            QVector<Cutting::Plan::Request> requests;
+            requests.reserve(order.materials.size());
+
+            for (const auto& material : order.materials)
+            {
+                Cutting::Plan::Request request;
+                request.externalReference = order.externalReference;
+                request.materialId = material.materialId;
+                request.quantity = material.quantity;
+                request.requiredLength = material.cutLengthMm;
+                request.productTypeId = order.productTypeId;
+                request.productSubtypeId = order.productSubtypeId;
+                requests.append(request);
+            }
+
+            order.inferredResolution =
+                order.productTypeId.isNull() ||
+                        order.productSubtypeId.isNull()
+                    ? ProductVariantResolution::NoMatch
+                    : ProductVariantResolution::Exact;
+
+            order.assembly =
+                ProductAssemblyService::analyze(
+                    order.productTypeId,
+                    order.productSubtypeId,
+                    requests,
+                    order.quantity);
+        }
 
         registry.registerData(
             summary);

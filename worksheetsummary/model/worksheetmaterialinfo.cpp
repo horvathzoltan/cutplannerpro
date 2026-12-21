@@ -21,6 +21,7 @@ void WorkSheetMaterialInfo::MetaInit()
 
     AddMetaField(materialId);
     AddMetaField(cutLengthMm);
+    AddMetaField(quantity);
 
     _meta.Bind<Material_BarcodeBinding>("materialId",BindContext::CsvExport);
 

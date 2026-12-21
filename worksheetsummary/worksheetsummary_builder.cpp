@@ -5,10 +5,12 @@
 #include <QFile>
 #include <QCryptographicHash>
 
+#include <algorithm>
+
 #include <model/repositories/cuttingrequestrepository.h>
 
+#include <product/service/product_assembly_service.h>
 #include <product/service/product_variant_inference_service.h>
-#include <product/service/product_bom_coverage_service.h>
 
 #include <product/registry/product_subtype_registry.h>
 #include <product/registry/product_type_registry.h>
@@ -45,31 +47,50 @@ WorkSheetSummaryBuilder::buildOrderInfos(
     const QVector<Cutting::Plan::Request>& requests)
 {
     QMap<QString, WorkSheetOrderInfo> orders;
+    QMap<QString, QVector<Cutting::Plan::Request>> orderRequests;
 
     for (const auto& req : requests)
     {
-        auto& order =
-            orders[req.externalReference];
+        const QString reference =
+            req.externalReference.trimmed();
 
-        if (order.externalReference.isEmpty())
+        auto orderIt =
+            orders.find(reference);
+
+        if (orderIt == orders.end())
         {
-            order.externalReference =req.externalReference;
-            order.ownerName =req.ownerName;
-            order.dueDate =req.dueDate;
-            order.productTypeId =req.productTypeId;
-            order.productSubtypeId =req.productSubtypeId;
-            order.requiredColor =req.requiredColor;
-            order.requiredSurface =req.surface;
-            order.quantity =req.quantity;
-            order.fullWidth_mm =req.fullWidth_mm;
-            order.fullHeight_mm =req.fullHeight_mm;
-            order.calcMode =req.calcMode;
+            WorkSheetOrderInfo order;
+            order.externalReference = reference;
+            order.ownerName = req.ownerName;
+            order.dueDate = req.dueDate;
+            order.productTypeId = req.productTypeId;
+            order.productSubtypeId = req.productSubtypeId;
+            order.requiredColor = req.requiredColor;
+            order.requiredSurface = req.surface;
+            order.quantity = req.quantity;
+            order.fullWidth_mm = req.fullWidth_mm;
+            order.fullHeight_mm = req.fullHeight_mm;
+            order.calcMode = req.calcMode;
+            order.attributes = req.attributes;
+            orderIt = orders.insert(reference, order);
         }
+
+        auto& order = orderIt.value();
 
         WorkSheetMaterialInfo matInfo;
         matInfo.materialId = req.materialId;
         matInfo.cutLengthMm = req.requiredLength;
+        matInfo.quantity = req.quantity;
         order.materials.push_back(matInfo);
+
+        ProductAssemblyComponent requestedComponent;
+        requestedComponent.requestId = req.requestId;
+        requestedComponent.materialId = req.materialId;
+        requestedComponent.quantity = req.quantity;
+        requestedComponent.requiredLengthMm = req.requiredLength;
+        order.assembly.requestedComponents.push_back(requestedComponent);
+
+        orderRequests[reference].push_back(req);
 
         ++order.requestCount;
 
@@ -94,113 +115,181 @@ WorkSheetSummaryBuilder::buildOrderInfos(
          ++it)
     {
         auto& order = it.value();
+        const auto& groupedRequests =
+            orderRequests[it.key()];
 
-        if (!order.productTypeId.isNull())
+        const bool quantityConsistent =
+            std::all_of(
+                groupedRequests.cbegin(),
+                groupedRequests.cend(),
+                [&order](const Cutting::Plan::Request& req)
+                {
+                    return req.quantity == order.quantity;
+                });
+        if (!quantityConsistent)
         {
+            order.assembly.errors
+                << "A tételszámhoz tartozó requestek darabszáma eltér; "
+                   "az order mennyisége nem állapítható meg egyértelműen.";
             continue;
         }
 
         QVector<QUuid> materialIds;
+        materialIds.reserve(groupedRequests.size());
 
-        for (const auto& mat : order.materials)
+        QUuid explicitTypeId;
+        QUuid explicitSubtypeId;
+        bool conflictingVariant = false;
+
+        for (const auto& req : groupedRequests)
         {
-            materialIds.push_back(
-                mat.materialId);
-        }
+            materialIds.push_back(req.materialId);
 
-        auto inferred =
-            ProductVariantInferenceService::infer(materialIds);
-
-        order.inferredResolution =
-            inferred.resolution;
-
-        order.coverage =
-            ProductBomCoverageService::analyze(
-                inferred.productTypeId,
-                inferred.productSubtypeId,
-                materialIds);
-
-        switch (inferred.resolution)
-        {
-        case ProductVariantResolution::NoMatch:
-
-            zInfo(
-                QString(
-                    "Worksheet inference failed: externalReference: '%1'")
-                    .arg(order.externalReference));
-            break;
-
-        case ProductVariantResolution::Exact:
-
-            order.productTypeId =
-                inferred.productTypeId;
-
-            order.productSubtypeId =
-                inferred.productSubtypeId;
-
-            if (verbose)
+            if (!req.productTypeId.isNull())
             {
-                auto* type =
-                    ProductTypeRegistry::instance()
-                        .findById(
-                            inferred.productTypeId);
+                if (!explicitTypeId.isNull() &&
+                    explicitTypeId != req.productTypeId)
+                {
+                    conflictingVariant = true;
+                }
+                explicitTypeId = req.productTypeId;
+            }
 
-                auto* subtype =
+            if (!req.productSubtypeId.isNull())
+            {
+                if (!explicitSubtypeId.isNull() &&
+                    explicitSubtypeId != req.productSubtypeId)
+                {
+                    conflictingVariant = true;
+                }
+                explicitSubtypeId = req.productSubtypeId;
+
+                const auto* subtype =
                     ProductSubtypeRegistry::instance()
-                        .findById(
-                            inferred.productSubtypeId);
-
-                zInfo(
-                    QString(
-                        "Worksheet inferred EXACT: '%1' -> %2/%3 score=%4")
-                        .arg(order.externalReference)
-                        .arg(type ? type->name : "???")
-                        .arg(subtype ? subtype->name : "???")
-                        .arg(inferred.score));
+                        .findById(req.productSubtypeId);
+                if (!subtype ||
+                    (!explicitTypeId.isNull() &&
+                     explicitTypeId != subtype->typeId))
+                {
+                    conflictingVariant = true;
+                }
+                else
+                {
+                    explicitTypeId = subtype->typeId;
+                }
             }
-            break;
+        }
 
-        case ProductVariantResolution::TypeOnly:
+        if (conflictingVariant)
+        {
+            order.assembly.errors
+                << "A tételszámhoz tartozó requestek terméktípusa vagy altípusa eltér.";
+            continue;
+        }
 
-            order.productTypeId =
-                inferred.productTypeId;
+        QUuid effectiveTypeId = explicitTypeId;
+        QUuid effectiveSubtypeId = explicitSubtypeId;
+
+        if (effectiveTypeId.isNull() || effectiveSubtypeId.isNull())
+        {
+            const auto inferred =
+                ProductVariantInferenceService::infer(materialIds);
+
+            order.inferredResolution = inferred.resolution;
+
+            if (inferred.resolution == ProductVariantResolution::Exact)
+            {
+                if ((!effectiveTypeId.isNull() &&
+                     effectiveTypeId != inferred.productTypeId) ||
+                    (!effectiveSubtypeId.isNull() &&
+                     effectiveSubtypeId != inferred.productSubtypeId))
+                {
+                    order.assembly.errors
+                        << "Az explicit és az inferált termékváltozat eltér.";
+                    continue;
+                }
+
+                effectiveTypeId = inferred.productTypeId;
+                effectiveSubtypeId = inferred.productSubtypeId;
+            }
 
             if (verbose)
             {
-                auto* type =
-                    ProductTypeRegistry::instance()
-                        .findById(
-                            inferred.productTypeId);
+                if (inferred.resolution == ProductVariantResolution::Exact)
+                {
+                    const auto* type =
+                        ProductTypeRegistry::instance()
+                            .findById(inferred.productTypeId);
+                    const auto* subtype =
+                        ProductSubtypeRegistry::instance()
+                            .findById(inferred.productSubtypeId);
 
-                zInfo(
-                    QString(
-                        "Worksheet inferred TYPE ONLY: '%1' -> %2 score=%3")
-                        .arg(order.externalReference)
-                        .arg(type ? type->name : "???")
-                        .arg(inferred.score));
+                    zInfo(
+                        QString("Worksheet inferred EXACT: '%1' -> %2/%3 score=%4")
+                            .arg(order.externalReference)
+                            .arg(type ? type->name : "???")
+                            .arg(subtype ? subtype->name : "???")
+                            .arg(inferred.score));
+                }
+                else
+                {
+                    zInfo(
+                        QString("Worksheet inference unresolved: '%1' resolution=%2")
+                            .arg(order.externalReference)
+                            .arg(static_cast<int>(inferred.resolution)));
+                }
             }
-            break;
-
-        case ProductVariantResolution::Ambiguous:
-
-            zInfo(
-                QString(
-                    "Worksheet inference ambiguous: '%1' score=%2")
-                    .arg(order.externalReference)
-                    .arg(inferred.score));
-
-            for (const auto& c : inferred.candidates)
-            {
-                zInfo(
-                    SubtypeUtils::toProductVariantDisplayText(
-                        c.productTypeId,
-                        c.productSubtypeId,
-                        {}));
-            }
-            break;
+        }
+        else
+        {
+            order.inferredResolution =
+                ProductVariantResolution::Exact;
         }
 
+        order.productTypeId = effectiveTypeId;
+        order.productSubtypeId = effectiveSubtypeId;
 
+        if (effectiveTypeId.isNull() || effectiveSubtypeId.isNull())
+        {
+            switch (order.inferredResolution)
+            {
+            case ProductVariantResolution::NoMatch:
+                order.assembly.errors
+                    << "Az anyagok alapján nem azonosítható a termékváltozat.";
+                break;
+            case ProductVariantResolution::TypeOnly:
+                order.assembly.errors
+                    << "A terméktípus ismert, de az altípus nem azonosítható.";
+                break;
+            case ProductVariantResolution::Ambiguous:
+                order.assembly.errors
+                    << "Az anyagok alapján több termékváltozat lehetséges.";
+                break;
+            case ProductVariantResolution::Exact:
+                order.assembly.errors
+                    << "Hiányzik a terméktípus vagy az altípus.";
+                break;
+            }
+            continue;
+        }
+
+        QVector<Cutting::Plan::Request> assemblyRequests =
+            groupedRequests;
+
+        for (auto& req : assemblyRequests)
+        {
+            if (req.productTypeId.isNull())
+                req.productTypeId = effectiveTypeId;
+            if (req.productSubtypeId.isNull())
+                req.productSubtypeId = effectiveSubtypeId;
+        }
+
+        order.assembly =
+            ProductAssemblyService::analyze(
+                effectiveTypeId,
+                effectiveSubtypeId,
+                assemblyRequests,
+                order.quantity);
     }
 
     return orders.values().toVector();

@@ -1,5 +1,6 @@
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QSet>
 
 #include "worksheetorderrowwidget.h"
 
@@ -36,88 +37,179 @@ QLabel* createLabel(
     return lbl;
 }
 
-QString coverageIcon(
-    ProductBomCoverageState state)
+QString assemblyCellText(
+    const WorkSheetOrderInfo& order)
 {
-    switch (state)
+    switch (order.assembly.status())
     {
-    case ProductBomCoverageState::Full:
+    case AssemblyStatus::Complete:
         return "🟢";
 
-    case ProductBomCoverageState::Partial:
-        return "🟡";
-
-    case ProductBomCoverageState::MaterialList:
-        return "🔵";
-
-    case ProductBomCoverageState::Unknown:
+    case AssemblyStatus::Invalid:
         return "⚪";
+
+    case AssemblyStatus::Partial:
+    {
+        QSet<QUuid> requestedMaterialIds;
+        for (const auto& component : order.assembly.requestedComponents)
+            requestedMaterialIds.insert(component.materialId);
+
+        if (requestedMaterialIds.size() == 1)
+        {
+            const auto* material =
+                MaterialRegistry::instance()
+                    .findById(*requestedMaterialIds.cbegin());
+            return material
+                       ? QString("🟡 %1").arg(material->toDisplay())
+                       : QString("🟡 Részleges");
+        }
+
+        QSet<QString> familyNames;
+        const auto addFamilies =
+            [&familyNames](
+                const QVector<ProductAssemblyComponent>& components)
+        {
+            for (const auto& component : components)
+            {
+                const auto* material =
+                    MaterialRegistry::instance()
+                        .findById(component.materialId);
+                if (material &&
+                    material->family != MaterialFamily::Unknown)
+                {
+                    familyNames.insert(
+                        MaterialFamilyUtils::toString(material->family));
+                }
+            }
+        };
+
+        addFamilies(order.assembly.availableComponents);
+        addFamilies(order.assembly.nonBomComponents);
+
+        QStringList sortedFamilies = familyNames.values();
+        sortedFamilies.sort();
+        return sortedFamilies.isEmpty()
+                   ? QString("🟡 Részleges")
+                   : QString("🟡 %1").arg(sortedFamilies.join(", "));
+    }
     }
 
     return "⚪";
 }
 
-QString coverageTooltip(
-    const ProductBomCoverageResult& coverage)
+QString assemblyComponentText(
+    const ProductAssemblyComponent& component)
+{
+    const auto* material =
+        MaterialRegistry::instance()
+            .findById(component.materialId);
+
+    const QString materialName =
+        material
+            ? material->toDisplay()
+            : QString("Ismeretlen anyag (%1)")
+                  .arg(component.materialId.toString());
+
+    QString line =
+        QString("%1 × %2")
+            .arg(component.quantity)
+            .arg(materialName);
+
+    if (material)
+    {
+        line += QString(" — %1")
+                    .arg(MaterialFamilyUtils::toString(material->family));
+    }
+
+    if (component.requiredLengthMm > 0)
+    {
+        line += QString(", %1 mm")
+                    .arg(component.requiredLengthMm);
+    }
+
+    if (!component.sourceBundleMaterialId.isNull())
+    {
+        const auto* bundle =
+            MaterialRegistry::instance()
+                .findById(component.sourceBundleMaterialId);
+        line += QString(" (bundle: %1)")
+                    .arg(bundle
+                             ? bundle->toDisplay()
+                             : component.sourceBundleMaterialId.toString());
+    }
+
+    return line;
+}
+
+QString assemblyTooltip(
+    const ProductAssemblyResult& assembly)
 {
     QStringList lines;
 
-    switch (coverage.state)
+    switch (assembly.status())
     {
-    case ProductBomCoverageState::Full:
+    case AssemblyStatus::Complete:
         lines << "Teljes BOM";
         break;
-
-    case ProductBomCoverageState::Partial:
-        lines << "Részleges BOM";
+    case AssemblyStatus::Partial:
+        lines << "Részleges vágás ezen a worksheeten";
         break;
-
-    case ProductBomCoverageState::MaterialList:
-        lines << "Anyaglista";
-        break;
-
-    case ProductBomCoverageState::Unknown:
-        lines << "Ismeretlen";
+    case AssemblyStatus::Invalid:
+        lines << "Érvénytelen assembly-elemzés";
         break;
     }
 
-    if (!coverage.presentFamilies.isEmpty())
+    if (!assembly.errors.isEmpty())
     {
         lines << "";
-        lines << "Meglévő familyk:";
+        lines << "Hibák:";
+        lines << assembly.errors;
+    }
 
-        for (const auto& family :
-             coverage.presentFamilies)
+    if (!assembly.rows.isEmpty())
+    {
+        lines << "";
+        lines << "BOM family-k:";
+        for (const auto& row : assembly.rows)
         {
-            lines << QString("✓ %1")
-                         .arg(family);
+            lines << QString("%1: %2/%3 db%4")
+                         .arg(MaterialFamilyUtils::toString(row.family))
+                         .arg(row.availableQuantity)
+                         .arg(row.requiredQuantity)
+                         .arg(row.missingQuantity > 0
+                                  ? QString(", hiány %1")
+                                        .arg(row.missingQuantity)
+                                  : QString());
+
+            for (const auto& component : row.components)
+                lines << QString("  • %1")
+                             .arg(assemblyComponentText(component));
         }
     }
 
-    if (!coverage.missingFamilies.isEmpty())
+    if (!assembly.requestedComponents.isEmpty())
     {
         lines << "";
-        lines << "Hiányzó familyk:";
-
-        for (const auto& family :
-             coverage.missingFamilies)
-        {
-            lines << QString("✗ %1")
-                         .arg(family);
-        }
-    }
-
-    if (!coverage.materialFamilies.isEmpty())
-    {
-        lines << "";
-        lines << "Family lista:";
-
-        for (const auto& family :
-             coverage.materialFamilies)
-        {
+        lines << "Kért anyagok:";
+        for (const auto& component : assembly.requestedComponents)
             lines << QString("• %1")
-                         .arg(family);
-        }
+                         .arg(assemblyComponentText(component));
+    }
+
+    if (!assembly.nonBomComponents.isEmpty())
+    {
+        lines << "";
+        lines << "BOM-ban nem szereplő family-k:";
+        for (const auto& component : assembly.nonBomComponents)
+            lines << QString("• %1")
+                         .arg(assemblyComponentText(component));
+    }
+
+    if (!assembly.warnings.isEmpty())
+    {
+        lines << "";
+        lines << "Figyelmeztetések:";
+        lines << assembly.warnings;
     }
 
     return lines.join("\n");
@@ -226,10 +318,8 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
 
     QLabel* lblType = createLabel(typeTxt);
 
-    QLabel* lblCoverage =
-        createLabel(
-            coverageIcon(
-                order.coverage.state));
+    QLabel* lblAssembly =
+        createLabel(assemblyCellText(order));
 
     QLabel* lblSize = createLabel(sizeTxt);
 
@@ -280,7 +370,11 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
             const MaterialMaster* mat = MaterialRegistry::instance().findById(a.materialId);
             QString matName = mat? mat->toDisplay() : "Ismeretlen anyag";
             QString familyName = mat? MaterialFamilyUtils::toString(mat->family) : "Ismeretlen család";
-            typeTooltipTxt += QString("%3: %1: %2 mm").arg(matName).arg(a.cutLengthMm).arg(familyName);
+            typeTooltipTxt += QString("%4 × %1: %3: %2 mm")
+                                  .arg(matName)
+                                  .arg(a.cutLengthMm)
+                                  .arg(familyName)
+                                  .arg(a.quantity);
         }
     } else{
         typeTooltipTxt = "Üres anyaglista";
@@ -299,15 +393,13 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
 
     lblType->setToolTip(tooltip);
 
-    lblCoverage->setToolTip(
-        coverageTooltip(
-            order.coverage));
+    lblAssembly->setToolTip(assemblyTooltip(order.assembly));
 
     grid->addWidget(lblRef, row, toColumnIndex(WorkSheetOrderColumn::Ref));
     grid->addWidget(lblOwner, row, toColumnIndex(WorkSheetOrderColumn::Owner));
     grid->addWidget(lblDue, row, toColumnIndex(WorkSheetOrderColumn::Due));
     grid->addWidget(lblType, row, toColumnIndex(WorkSheetOrderColumn::TypeSubtype));
-    grid->addWidget(lblCoverage, row, toColumnIndex(WorkSheetOrderColumn::BomCoverage));
+    grid->addWidget(lblAssembly, row, toColumnIndex(WorkSheetOrderColumn::Assembly));
     grid->addWidget(lblSize, row, toColumnIndex(WorkSheetOrderColumn::Size));
 
     if (colorVm.hasWidget())
@@ -329,7 +421,7 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Owner)]= lblOwner;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Due)] = lblDue;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::TypeSubtype)] = lblType;
-    ui.widgets[toColumnIndex(WorkSheetOrderColumn::BomCoverage)] = lblCoverage;
+    ui.widgets[toColumnIndex(WorkSheetOrderColumn::Assembly)] = lblAssembly;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Size)] = lblSize;
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Color)] = colorVm.widget();
     ui.widgets[toColumnIndex(WorkSheetOrderColumn::Progress)] = lblProgress;
@@ -338,7 +430,7 @@ OrderRowUi WorkSheetOrderRowWidget::insertRow(
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Owner)]= lblOwner->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Due)] = lblDue->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::TypeSubtype)] = lblType->styleSheet();
-    ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::BomCoverage)] = lblCoverage->styleSheet();
+    ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Assembly)] = lblAssembly->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Size)] = lblSize->styleSheet();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Color)] = colorVm.hasWidget()? colorVm.widget()->styleSheet() : QString();
     ui.originalStyles[toColumnIndex(WorkSheetOrderColumn::Progress)] = lblProgress->styleSheet();

@@ -46,14 +46,6 @@ inline WorkSheetPresence fromCsv(const QString& s) {
 
 }
 
-enum class BomCoverageState
-{
-    Unknown,
-    Full,
-    Partial,
-    MaterialList
-};
-
 struct WorkSheetSummary
 {
     QUuid id = QUuid::createUuid();

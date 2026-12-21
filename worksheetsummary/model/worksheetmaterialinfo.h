@@ -11,6 +11,7 @@ struct WorkSheetMaterialInfo
 {
     QUuid materialId;
     int cutLengthMm = 0;
+    int quantity = 0;
 
 private:
     static MetaData<WorkSheetMaterialInfo> _meta;

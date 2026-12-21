@@ -8,7 +8,7 @@ enum class WorkSheetOrderColumn
     Owner,
     Due,
     TypeSubtype,
-    BomCoverage,
+    Assembly,
     Size,
     Color,
     Progress,

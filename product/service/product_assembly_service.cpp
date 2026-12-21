@@ -1,24 +1,30 @@
 #include "product_assembly_service.h"
 
-#include <QSet>
-#include <QHash>
-#include <QMap>
-
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 #include <product/registry/bom_registry.h>
-#include <product/registry/material_role_registry.h>
+#include <product/registry/product_subtype_registry.h>
 
 #include <materials/model/material_master.h>
+#include <materials/model/material_family_utils.h>
 #include <materials/registry/material_registry.h>
+#include <materials/registry/material_topology_registry.h>
 
 #include <material_bundles/registry/bundle_registry.h>
-#include <materials/registry/material_rolegroup_registry.h>
 
 
 namespace
 {
+
+QString requestLabel(const Cutting::Plan::Request& req)
+{
+    const QString reference = req.externalReference.trimmed();
+    return reference.isEmpty()
+               ? QString("tételszám nélkül")
+               : QString("tételszám %1").arg(reference);
+}
 
 QVector<ProductAssemblyComponent> normalizeRequests(
     const QVector<Cutting::Plan::Request>& requests,
@@ -31,8 +37,9 @@ QVector<ProductAssemblyComponent> normalizeRequests(
         if (req.quantity <= 0)
         {
             issues << QString(
-                          "Érvénytelen request mennyiség: %1")
-                          .arg(req.requestId.toString());
+                          "%1: érvénytelen request mennyiség (%2).")
+                          .arg(requestLabel(req))
+                          .arg(req.quantity);
 
             continue;
         }
@@ -44,8 +51,9 @@ QVector<ProductAssemblyComponent> normalizeRequests(
         if (!material)
         {
             issues << QString(
-                          "Ismeretlen request anyag: %1")
-                          .arg(req.materialId.toString());
+                          "%1: ismeretlen request anyag (%2).")
+                          .arg(requestLabel(req),
+                                req.materialId.toString());
 
             continue;
         }
@@ -74,7 +82,8 @@ QVector<ProductAssemblyComponent> normalizeRequests(
         if (!definition || definition->components.isEmpty())
         {
             issues << QString(
-                          "Hiányzó vagy üres bundle definíció: %1")
+                          "%1: hiányzó vagy üres bundle definíció (%2).")
+                          .arg(requestLabel(req))
                           .arg(material->bundleCode);
 
             continue;
@@ -104,7 +113,8 @@ QVector<ProductAssemblyComponent> normalizeRequests(
         if (!validBundle)
         {
             issues << QString(
-                          "Nem feloldható bundle: %1")
+                          "%1: nem feloldható bundle (%2).")
+                          .arg(requestLabel(req))
                           .arg(material->bundleCode);
 
             continue;
@@ -139,6 +149,8 @@ void assignComponentsToFamilies(ProductAssemblyResult& result)
     {
         row.components.clear();
         row.availableQuantity = 0;
+        row.missingQuantity = row.requiredQuantity;
+        row.satisfied = false;
     }
 
     for (const auto& component : result.availableComponents)
@@ -148,9 +160,17 @@ void assignComponentsToFamilies(ProductAssemblyResult& result)
 
         if (!material)
         {
-            result.errors << QString("Ismeretlen komponens: %1")
-            .arg(component.materialId.toString());
-            result.unassignedComponents.append(component);
+            result.errors << QString("Ismeretlen normalizált komponens: %1.")
+                                 .arg(component.materialId.toString());
+            continue;
+        }
+
+        if (material->family == MaterialFamily::Unknown)
+        {
+            result.errors << QString(
+                                 "Nem állapítható meg a request anyag familyje: %1.")
+                                 .arg(material->barcode);
+            result.nonBomComponents.append(component);
             continue;
         }
 
@@ -161,6 +181,18 @@ void assignComponentsToFamilies(ProductAssemblyResult& result)
             if (row.family != material->family)
                 continue;
 
+            if (component.quantity >
+                std::numeric_limits<int>::max() - row.availableQuantity)
+            {
+                result.errors << QString(
+                                     "Túlcsordulás a %1 family elérhető "
+                                     "mennyiségének összesítésekor.")
+                                     .arg(MaterialFamilyUtils::toString(
+                                         row.family));
+                assigned = true;
+                break;
+            }
+
             row.components.append(component);
             row.availableQuantity += component.quantity;
             assigned = true;
@@ -169,10 +201,16 @@ void assignComponentsToFamilies(ProductAssemblyResult& result)
 
         if (!assigned)
         {
-            result.warnings << QString("Nem BOM-családba tartozó anyag: %1")
-                                   .arg(material->barcode);
-            result.unassignedComponents.append(component);
+            result.nonBomComponents.append(component);
         }
+    }
+
+    for (auto& row : result.rows)
+    {
+        row.missingQuantity =
+            qMax(0, row.requiredQuantity - row.availableQuantity);
+        row.satisfied =
+            row.availableQuantity >= row.requiredQuantity;
     }
 }
 
@@ -199,109 +237,82 @@ bool buildRequirements(const QUuid& typeId,
 
     for (MaterialFamily family : families)
     {
+        const double quantityPerProduct = bomMap.value(family);
+        if (family == MaterialFamily::Unknown ||
+            !std::isfinite(quantityPerProduct) ||
+            quantityPerProduct <= 0 ||
+            std::floor(quantityPerProduct) != quantityPerProduct ||
+            quantityPerProduct >
+                std::numeric_limits<int>::max() / productQuantity)
+        {
+            result.errors << QString(
+                                 "Érvénytelen BOM-mennyiség vagy family: %1.")
+                                 .arg(MaterialFamilyUtils::toString(family));
+            result.rows.clear();
+            return false;
+        }
+
         ProductAssemblyRow row;
         row.family = family;
         row.requiredQuantity =
-            qRound(bomMap.value(family)) * productQuantity;
+            static_cast<int>(quantityPerProduct) * productQuantity;
         result.rows.append(row);
     }
 
     return true;
 }
 
-// A termékhez aktívan elfogadott anyagok: a RoleMap aktív csoportjainak
-// tagjai, plusz a bennük lévő bundle-ök komponensei.
-// Üres halmaz = a RoleMap nem olvasható -> a szűrést kihagyjuk.
-// A termékhez aktívan elfogadott anyagok:
-// az aktív RoleGroupok tagjai + a bennük lévő bundle-ök komponensei.
-QSet<QUuid> buildAcceptedMaterialIds(const QUuid& typeId,
-                                     const QUuid& subtypeId,
-                                     QStringList& warnings)
+void validateRequestMaterials(
+    const QUuid& subtypeId,
+    const QVector<Cutting::Plan::Request>& requests,
+    ProductAssemblyResult& result)
 {
-    QSet<QUuid> accepted;
+    const auto& topology =
+        MaterialTopologyRegistry::instance().product();
 
-    const auto roleMap =
-        BomRegistry::instance().bomRoleMap(typeId, subtypeId);
-
-    for (auto it = roleMap.cbegin(); it != roleMap.cend(); ++it)
+    for (const auto& req : requests)
     {
-        const QString groupKey = it.key();
-
-        const auto* group =
-            MaterialRoleGroupRegistry::instance().findByBarcode(groupKey);
-
-        if (!group)
-        {
-            warnings << QString("Ismeretlen RoleGroup: %1").arg(groupKey);
+        const auto* material =
+            MaterialRegistry::instance().findById(req.materialId);
+        if (!material)
             continue;
-        }
 
-        for (const QUuid& materialId : group->members())
+        const auto subtypes =
+            topology.materialToSubtypes.value(req.materialId);
+        if (!subtypes.contains(subtypeId))
         {
-            accepted.insert(materialId);
-
-            const auto* material =
-                MaterialRegistry::instance().findById(materialId);
-
-            if (!material || material->kind != MaterialKind::Bundle)
-                continue;
-
-            const auto* definition =
-                BundleRegistry::instance().findByCode(material->bundleCode);
-
-            if (!definition)
-                continue;   // a hibás bundle-t a normalizeRequests jelzi
-
-            for (const auto& item : definition->components)
-                accepted.insert(item.materialId);
+            result.errors << QString(
+                                 "%1: a kért anyag nem tartozik ehhez a "
+                                 "termékváltozathoz: %2 [%3], family: %4. "
+                                 "Ellenőrizendő a BOM, az anyag familyje "
+                                 "vagy a keveredett request.")
+                                 .arg(requestLabel(req),
+                                      material->name,
+                                      material->barcode,
+                                      MaterialFamilyUtils::toString(
+                                          material->family));
         }
     }
-
-    return accepted;
-}
-
-void filterAcceptedComponents(ProductAssemblyResult& result,
-                              const QSet<QUuid>& accepted)
-{
-    if (accepted.isEmpty())
-    {
-        result.warnings << "RoleMap szűrés nem alkalmazva.";
-        return;
-    }
-
-    QVector<ProductAssemblyComponent> kept;
-
-    for (const auto& c : result.availableComponents)
-    {
-        if (accepted.contains(c.materialId))
-        {
-            kept.append(c);
-            continue;
-        }
-
-        const auto* m = MaterialRegistry::instance().findById(c.materialId);
-        result.warnings << QString("Nem elfogadott anyag ehhez a termékhez: %1")
-                               .arg(m ? m->barcode : c.materialId.toString());
-        result.unassignedComponents.append(c);
-    }
-
-    result.availableComponents = kept;
-}
-
-void evaluateRows(ProductAssemblyResult& result)
-{
-    for (auto& row : result.rows)
-        row.satisfied = row.availableQuantity >= row.requiredQuantity;
 }
 
 } // namespace
 
 ProductAssemblyResult ProductAssemblyService::analyze(
-    const QUuid typeId, const QUuid subtypeId,
+    const QUuid& typeId, const QUuid& subtypeId,
     const QVector<Cutting::Plan::Request>& requests,
     int productQuantity)
 {
     ProductAssemblyResult result;
+
+    for (const auto& req : requests)
+    {
+        ProductAssemblyComponent requested;
+        requested.requestId = req.requestId;
+        requested.materialId = req.materialId;
+        requested.quantity = req.quantity;
+        requested.requiredLengthMm = req.requiredLength;
+        result.requestedComponents.append(requested);
+    }
 
     if (requests.isEmpty())
     {
@@ -315,47 +326,45 @@ ProductAssemblyResult ProductAssemblyService::analyze(
         return result;
     }
 
-    // const QUuid typeId    = requests.first().productTypeId;
-    // const QUuid subtypeId = requests.first().productSubtypeId;
-
     if (typeId.isNull() || subtypeId.isNull())
     {
         result.errors << "Hiányzó terméktípus vagy altípus.";
         return result;
     }
 
+    const auto* subtype =
+        ProductSubtypeRegistry::instance().findById(subtypeId);
+    if (!subtype || subtype->typeId != typeId)
+    {
+        result.errors << "A megadott terméktípus és altípus nem összetartozó.";
+        return result;
+    }
+
     for (const auto& req : requests)
     {
-        if (req.productTypeId != typeId || req.productSubtypeId != subtypeId)
+        if ((!req.productTypeId.isNull() && req.productTypeId != typeId) ||
+            (!req.productSubtypeId.isNull() &&
+             req.productSubtypeId != subtypeId))
         {
-            result.errors << "Eltérő terméktípus vagy altípus.";
+            result.errors << QString("%1: eltérő terméktípus vagy altípus.")
+                                 .arg(requestLabel(req));
             return result;
         }
     }
 
-    // 1. BOM-követelmények
+    validateRequestMaterials(subtypeId, requests, result);
+
+    // 1. Requestek bontása komponensekre.
+    result.availableComponents =
+        normalizeRequests(requests, result.errors);
+
+    // 2. BOM-követelmények.
     if (!buildRequirements(typeId, subtypeId, productQuantity, result))
         return result;
 
-    // 2. Requestek bontása komponensekre
-    result.availableComponents = normalizeRequests(requests, result.errors);
-
-    // 3. RoleMap szerinti szűrés komponensszinten
-    filterAcceptedComponents(
-        result,
-        buildAcceptedMaterialIds(typeId, subtypeId, result.warnings));
-
-    // 4. Családonkénti összegzés
+    // 3. Családonkénti összegzés.
     assignComponentsToFamilies(result);
 
-    // 5. Teljesülés
-    evaluateRows(result);
-
-    // az analyze() végén, csak ideiglenesen:
-    QStringList dummy;
-    for (const QUuid& id : buildAcceptedMaterialIds(typeId, subtypeId, dummy))
-        if (const auto* m = MaterialRegistry::instance().findById(id))
-            zInfo(m->barcode);
     return result;
 }
 
