@@ -1,74 +1,164 @@
-## Következő munkakör: inference, perzisztálás és határidő
+# Worksheet assembly, méretadatok és kiegészítő adatok – aktualizált terv
 
-**A tervben javasolt szemantika:** ha a típus ismert, de az altípus nem, az elemzés nem `Invalid`; ez feloldatlan, de érvényes rész-eredmény, warninggal. A bogyóhoz sárgát javaslok. A pontos szín holnap még megerősíthető.
+## Rögzített döntések és jelenlegi állapot
 
-### Kiinduló megállapítások
+- A worksheet a requestekből generált nézet/snapshot; a forrás requestfájl
+  újrageneráláskor felülírhatja a belőle származó mezőket.
+- A `Request::fullWidth_mm` és `fullHeight_mm` a termék kért teljes méretei.
+  A `Request::requiredLength` egy alkatrész vágási hossza, abból késztermék-
+  méretet nem következtetünk.
+- Hiányzó méretet nem becslünk a family, `RelevantDimension`, anyag-
+  keresztmetszet vagy a csoport maximális vágási hossza alapján.
+- Hiányzó méret esetén a tömör jelölés `Unknown(?×?)`; ismert részméretnél a
+  hiányzó oldal `?` marad (például `Unknown(1200×?)`). Nulla nem jelenhet meg
+  hiányzó adat helyettesítőjeként.
+- A felhasználó által megadott kiegészítő adatok külön tartós forrásban
+  maradnak. Összefésüléskor a normalizált worksheet/order adatba kerülnek,
+  hogy a táblázat és a statisztikák ugyanazt az értéket lássák.
+- A TypeOnly inference, az `Unresolved` assembly státusz, a sárga bogyó,
+  valamint a BOM-family tooltip zöld/piros jelölése már elkészült:
+  `c739887` és `2e34df9`.
 
-- A `ProductVariantInferenceService::infer()` már visszaadja a felismert `productTypeId`-t `TypeOnly` esetben.
-- A builder ezt jelenleg csak `Exact` esetén használja, ezért a típus sem kerül az orderbe.
-- A `WorkSheetOrderInfo` tartalmaz `inferredResolution` és `assembly` mezőt, de a `MetaInit()` egyik mezőt sem regisztrálja. A repository betöltéskor újraszámol assemblyt, viszont az inference-t csak az ID-kből rekonstruálja `Exact` vagy `NoMatch` értékre; a `TypeOnly` elveszik.
-- A tooltip már kiírja a családok hiányzó darabszámát, de nem emeli ki ikon­nal a hiányos sort.
-- A request parser a hiányzó dátumot jelenleg a mai dátumra cseréli, így a worksheet builder nem tudja felismerni, hogy a fájlban nem volt határidő.
+## 1. patch – hiányos méret őszinte megjelenítése
 
-### Pontonkénti patching terv
+**Cél:** ne jelenjen meg `0×0`, ha a teljes méret nincs megadva, és különüljön
+el a méret hiánya a számítási mód hiányától.
 
-1. **`TypeOnly` felismerés megőrzése**
-   - Fájl: `worksheetsummary/worksheetsummary_builder.cpp`
-   - A `TypeOnly` ágban állítsuk be az `effectiveTypeId`-t az inference eredményéből, de hagyjuk nullon az `effectiveSubtypeId`-t.
-   - Kerüljön be az `order.productTypeId`-ba a típus; az altípus maradjon ismeretlen. A requestek tényleges típus- és altípus-adatait ne írjuk felül.
-   - Pontos altípus nélkül ne hívjuk meg a BOM-összehasonlítást, mert nincs egyértelmű BOM, amihez mérhetnénk.
-   - A `ProductVariantInferenceService`-en várhatóan nem kell változtatni: már előállítja a típusazonosítót `TypeOnly` esetben.
+1. A `WorkSheetOrderInfo::toSizeCalcModeString()` formázását alakítsuk úgy,
+   hogy mindkét hiányzó méretnél `Unknown(?×?)` legyen az eredmény.
+2. Ismert számítási mód mellett is `?` jelenjen meg a hiányzó méret helyén;
+   ismert méretek mellett, ismeretlen móddal `Unknown(W×H)` jelenjen meg.
+3. Részleges méretnél az ismert oldal maradjon meg, a másik legyen `?`.
+4. Csak a worksheet méretmegjelenítését módosítsuk; ne változtassuk meg
+   globálisan a `SizeCalcModeUtils` kimenetét, amíg a többi felhasználását és
+   szerződését nem ellenőriztük.
+5. Ellenőrizzük, hogy a méretoszlop rövid szövege és tooltipje nem mond
+   ellent egymásnak.
 
-2. **Az „ismeretlen altípus” ne legyen assembly-hiba**
-   - Fájl: `product/model/product_assembly_result.h`, esetleg `worksheetsummary/model/worksheetorderinfo.h`
-   - A tényleges hibák (`errors`) maradjanak a hibás adatokra, például eltérő típusokra, invalid BOM-ra vagy topology-ellentmondásra.
-   - A `TypeOnly` szöveg kerüljön a `warnings` közé: „A terméktípus ismert, de az altípus nem azonosítható.”
-   - Mivel az `AssemblyStatus::status()` jelenleg üres BOM-soroknál `Invalid`-ot ad, adjunk az ilyen eredménynek külön, nem hibás állapotot — például `Unresolved` —, vagy rögzítsük egyértelműen `Partial`-ként. Javaslatom: külön `Unresolved` állapot, amit a UI sárgaként jelenít meg.
-   - A `NoMatch` és `Ambiguous` kezelését ne változtassuk meg automatikusan ebben a patchben; ezekhez külön egyeztethetjük a kívánt szemantikát.
+## 2. patch – a kiegészítő adatok forrásának és merge-határának felderítése
 
-3. **Típus és figyelmeztetés megjelenítése**
-   - Fájl: `view/common/widgets/worksheetorderrowwidget.cpp`
-   - A típusszöveg már az `order.productTypeId` alapján készül, így az 1. pont után a „Napháló / ismeretlen altípus” jellegű megjelenítéshez meglesz a szükséges adat.
-   - A TypeOnly eredményt ne „Érvénytelen assembly-elemzés” címmel mutassuk; a tooltipben figyelmeztetésként jelenjen meg, hogy csak a típus ismert.
-   - A bogyó legyen sárga az `Unresolved`/megegyezett állapotra. A Roletta-pálcás esetet külön ellenőrizzük: ha az anyagok egyetlen terméktípusra, de több altípusra utalnak, a terméktípus jelenjen meg, altípus nélkül.
+**Előfeltétel:** a jelenleg átnézett forrásban nem találtunk egyértelmű,
+worksheet/order méretadatokra szolgáló külön registryt vagy merge-folyamatot.
+Implementálás előtt pontosan azonosítsuk a felhasználó által említett
+kiegészítő adatok funkcióját és az összefésülés tényleges belépési pontját.
 
-4. **Részleges BOM-tooltip hiányainak kiemelése**
-   - Fájl: `view/common/widgets/worksheetorderrowwidget.cpp`, az `assemblyTooltip()` BOM-family sorai
-   - A hiányos család kapjon jól látható `❌` vagy áthúzott kör jelölést, például: `❌ Záró: 0/1 db, hiány 1`.
-   - A teljes család jelölhető `✅`-val; a mennyiségi szöveg maradjon meg.
-   - A Minitokos példában a rendelkezésre álló családlista maradjon úgy, ahogy most elfogadható; a tooltip tegye egyértelművé a hiányzó Záró családot. Ne adjunk hozzá kért anyagként olyan alkatrészt, amit a worksheet nem kért.
+1. Keressük meg, hol választódnak ki és fűződnek össze a requestfájlok, az
+   opcionális/kiegészítő adatok és a worksheet summary forrásai.
+2. Rögzítsük, melyik az order stabil kulcsa. Alapjavaslat:
+   normalizált forrás-/worksheet-azonosító + `externalReference`; az
+   `externalReference` önmagában nem feltétlenül globálisan egyedi.
+3. Határozzuk meg, hogy a kiegészítő rekord jelenlegi értékeket is
+   felülírhat-e, vagy csak a hiányzó requestmezőket egészítheti ki.
+   Alapjavaslat: explicit, érvényes requestadat elsőbbséget élvez; a
+   kiegészítő adat csak hiányzó értéket pótol. Ellentmondó, mindkét forrásban
+   megadott méret ne legyen csendben felülírva, hanem jelenjen meg
+   konfliktusként.
 
-5. **Inference és assembly mentési/betöltési szabálya**
-   - Fájlok: `worksheetsummary/model/worksheetorderinfo.cpp`, `worksheetsummary/model/worksheetorderinfo.h`, `worksheetsummary/repository/worksheetsummary_repository.cpp`
-   - A `productTypeId`, `productSubtypeId`, a darabszám és az anyaglista már perzisztált forrásadatok. Az inference eredményét (`inferredResolution`) vegyük fel a Meta mezők közé, és adjunk neki stabil szerializálást; régi fájloknál legyen kompatibilis a mező hiánya.
-   - **Javaslat:** az `assembly` maradjon számított adat, ne serializáljuk az egész összetett eredményt. Betöltéskor ugyanazzal a közös elemzőlogikával számoljuk újra, mint építéskor.
-   - A repository jelenlegi `Exact`/`NoMatch` visszaállítása helyett a mentett inference értéket használja; régi mentésnél az anyaglistából futtassa újra az inference-t. Így a `TypeOnly` állapot és az abból származó sárga jelölés betöltés után is megmarad.
+## 3. patch – kiegészítő adatok külön modellje, repositoryja és registryje
 
-6. **Hiányzó `dueDate` pótlása fájlnévből**
-   - Fájlok: `model/repositories/cuttingrequestrepository.cpp`, `worksheetsummary/worksheetsummary_builder.cpp`
-   - Először rögzítsük a tényleges fájlnév-dátumformátumot, és vizsgáljuk meg a használatban lévő névváltozatokat.
-   - A request parser ne cserélje a hiányzó dátumot automatikusan a mai napra. A hiányzó és a hibásan megadott dátumot különböztessük meg, és ellenőrizzük a többi request-felhasználót is.
-   - A `WorkSheetSummaryBuilder::build(fileName)` adja át a fájlnévből kinyert fallback dátumot az orderépítésnek.
-   - Elsőbbség: érvényes request-dátum, egyébként fájlnév-dátuma. Ha egyikből sem nyerhető ki dátum, maradjon invalid/üres, ne legyen csendes mai dátum.
+**Cél:** a kézzel vagy külön adatfolyamból megadott tények ne vesszenek el a
+worksheet újragenerálásakor.
 
-7. **Célzott ellenőrzések**
-   - `TypeOnly`: ismert típus mentődik, altípus null, nincs assembly error, warning megjelenik, bogyó nem fehér.
-   - `Exact`: meglévő zöld/complete viselkedés változatlan.
-   - `Ambiguous` és `NoMatch`: ne találjunk ki típusazonosítót.
-   - Roletta-pálca: a típus megjelenik, az altípus feloldatlan marad.
-   - Részleges Minitokos: a hiányzó család piros jelölést kap a tooltipben, az elérhető családlista nem változik.
-   - Mentés/betöltés: `TypeOnly` felismerés és a hozzá tartozó UI-állapot megmarad.
-   - Határidő: a requestben lévő dátum felülírja a fájlnév-fallbacket; hiányzó request-dátumnál a fájlnév dátuma érvényesül; hibás dátum nem alakul mai dátummá.
+1. A meglévő projektmintákhoz igazodva tervezzünk külön kiegészítő
+   order-adat modellt és tartós repositoryt/registryt. Ne az assembly
+   eredményébe vagy a generált summaryba írjuk vissza a felhasználói adat
+   egyetlen példányát.
+2. Minimális mezők: stabil order-kulcs, opcionális teljes szélesség és
+   magasság, opcionális méretszámítási mód. Csak olyan további mező kerüljön
+   bele, amelyet a kiegészítő adatfolyam valóban birtokol.
+3. A rekord kezelje külön az „nincs megadva” és a numerikus nulla esetét;
+   hiányzó méretet ne lehessen nullaként félreérteni.
+4. Döntsük el, kell-e provenance (például request vagy kiegészítő forrás),
+   módosítási idő és rekordverzió. Ezek szükségesek lehetnek a konfliktusok
+   megjelenítéséhez és az újragenerálás auditálhatóságához.
+5. A mentés/betöltés legyen kompatibilis a még kiegészítő rekord nélküli
+   projektek régi állapotával.
 
-Ez most **terv, nem új kódmódosítás**; a jelenlegi commitot és branchet nem változtattam.
+## 4. patch – kiegészítő adatok összefésülése a kanonikus orderbe
 
-Megnézem a branch aktuális `run_5e` tervét és a dátumkezelés körüli határokat, hogy a patch-csoportok ne mossák össze az inference/assembly változásokat a parser szélesebb hatású módosításával.
+1. A megtalált merge belépési ponton töltsük be a kiegészítő adatokat, és
+   kulcs alapján illesszük őket a requestcsoportokhoz.
+2. A merge eredménye a worksheet számára használt kanonikus order-adat
+   legyen. A worksheet builder, a méretoszlop és a statisztika ezt az egy
+   eredményt használja; ne legyen külön, egymástól eltérő UI- és statisztika-
+   lookup.
+3. Az explicit requestmezőket ne írjuk át a forrás requestfájlban. A merge
+   csak a feldolgozott order/summary adatra alkalmazza a megállapodott
+   precedenciaszabályt.
+4. Hiányzó kiegészítő rekord esetén maradjon az adat ismeretlen. Ne legyen
+   family- vagy vágáshossz-alapú becslés.
+5. Ha mindkét forrás különböző értéket ad, a konfliktus legyen látható és
+   javítható a kiegészítő adatoknál; ne válasszunk első/maximum értéket.
 
-Igen, a **`run_5e` végrehajtható**, és egyetértek a csoportosításoddal. Én négy egymásra épülő patchként csinálnám, mindet **ugyanazon a branchen**:
+## 5. patch – generált snapshot és számított/dinamikus adatok határa
 
-1. **TypeOnly felismerés és eredményállapot** — a terv 1–2. pontja. A felismert típust kitöltjük, az altípus ismeretlen marad; ez warning, nem assembly error. Ehhez külön `Unresolved` állapotot javaslok, hogy ne keveredjen sem az érvénytelen, sem a hiányos BOM-mal.
-2. **Megjelenítés** — a 3–4. pont. A feloldatlan típus sárga bogyót és warning-tooltipet kap; a BOM-tooltipban a hiányzó family-k jól látható jelölést kapnak. Ezek együtt alkotják a felhasználói visszajelzést.
-3. **Betöltéskori újraszámítás** — az 5. pont. Itt módosítanék a terven: az `inferredResolution` és az `assembly` számított adat. Ne magukat perzisztáljuk, hanem betöltéskor ugyanazzal a közös logikával számítsuk újra őket a már mentett típustól, altípustól és anyaglistától. Így a `TypeOnly` felismerés is visszaáll, miközben nem mentünk elavulható elemzési eredményt.
-4. **Határidő a fájlnévből** — a 6. pont külön patchként, mert a request parser más felhasználóira is hathat. Először tisztázzuk a valós fájlnév-formátumokat, aztán a summary kapjon fallback dátumot, miközben a parser nem tünteti el a hiányzó dátumot mai dátummal.
+1. A requestből és kiegészítő forrásból származó méret/mód tények kerülhetnek
+   a worksheet summary MSFF snapshotjába, mert azok a merge utáni
+   worksheet/order állapotot írják le. Újrageneráláskor azonban a forrás-
+   requestek és a külön kiegészítő repository legyen az igazság forrása.
+2. Az `inferredResolution` és az assembly eredmény számított adat. Ezek a
+   requesteken túl a topology, BOM és anyagtörzs állapotától is függnek;
+   ezért az egyszerű request-fájlkivonat nem bizonyítja, hogy a korábbi
+   eredmény még érvényes.
+3. Alapjavaslat: inference-t és assemblyt a betöltött, merge-elt orderadatból
+   a közös analizáló logikával számítsuk újra. A számított adatot ne tegyük a
+   kézi kiegészítő adatok registryjébe.
+4. Ha később szükség lesz korábbi elemzési eredmény reprodukálására, azt
+   külön verziózott audit-snapshotként tervezzük. Ehhez a request- és
+   kiegészítő források verziója mellett a BOM/topology/anyagadat és az
+   elemzőverzió azonosítása is kell; pusztán az MSFF-be mentett státusz nem
+   elég.
+5. A felhasználó által változtatható, időfüggő operatív státuszok (ha ilyen
+   igény megerősítést nyer) külön runtime repositoryba kerüljenek, ne a
+   requestből újragenerált snapshotba és ne a számított assembly eredménybe.
 
-A 7. pont maradhat alkalmazásteszt: az első három patch után nézd meg a TypeOnly, mentés/betöltés és részleges Minitokos esetet; a dátumos teszt külön jöhet a 4. patch után. **A branch marad a mostani**, új ágat nem hozok létre.
+## 6. patch – requestcsoport-adatok konzisztenciája
+
+1. A `worksheetsummary_builder.cpp` most az order első requestjéből veszi át
+   a méretet és a `calcMode`-ot.
+2. Ellenőrizzük a tételszámhoz tartozó összes requestet. Az azonos értékek
+   használhatók közös order-adatként; az eltérésekből ne válasszunk
+   önkényesen első vagy maximum értéket.
+3. A hiányzó requestérték kiegészíthető a 4. patch precedenciaszabálya
+   szerint; a különböző explicit érték konfliktus marad.
+4. A `RelevantDimension` requestenkénti irányjelzés, nem teljes termékméret
+   és nem bizonyíték a hiányzó szélesség/magasság kitalálásához.
+
+## 7. patch – `dueDate` fájlnévből (külön téma)
+
+1. Mérjük fel a tényleges worksheet-fájlnév formátumait és dátumhelyeit.
+2. Kövessük végig a `CuttingRequestRepository` parser minden felhasználását,
+   mielőtt megszüntetjük a hiányzó dátum mai napra cserélését.
+3. A worksheet summary csak akkor használjon fájlnév-fallbacket, ha a request
+   dátuma valóban hiányzik; az érvényes requestdátum élvezzen elsőbbséget.
+4. A hiányzó vagy hibás dátum egyik forrásból se váljon csendben mai dátummá.
+
+## Alkalmazásteszt – a felhasználó futtatja
+
+- Hiányzó méret: `Unknown(?×?)`, nem `0×0`.
+- Részleges méret: ismert dimenzió látszik, hiányzó dimenzió `?`.
+- Ismert méret, ismeretlen mód: a méret látszik, a mód külön ismeretlen.
+- Kiegészítő adat megadása után újragenerálás/összefésülés a megadott
+  méretet a worksheet sorban és statisztikában is megmutatja.
+- Újragenerálás nem törli a kiegészítő rekordot.
+- Requestben megadott érték és kiegészítő érték konfliktusa látható, nem
+  oldódik fel csendes felülírással.
+- Különböző alkatrészhosszakból nem következtetünk teljes termékméretre.
+- Worksheet MSFF mentés/betöltés után a merge-elt forrásadatok változatlanok;
+  az inference/assembly a betöltéskor a pillanatnyi katalógusok alapján
+  frissül.
+- `dueDate`: érvényes requestdátum, hiányzó dátum fájlnév-fallbackje, illetve
+  mindkét forrás hiánya/hibája.
+
+## Végrehajtási sorrend
+
+1. Először az 1. patch kis, biztonságos UI-javítása.
+2. A 2. patch felderítése és a kiegészítőadat-folyamat kulcsának/merge-
+   határának megerősítése.
+3. Ezután a 3–4. patch együtt: külön forrás perzisztálása és merge a
+   kanonikus orderbe.
+4. Az 5–6. patch a merge-szerződéshez igazítva.
+5. A `dueDate`-del foglalkozó 7. patch külön, mert a request parsernek más
+   felhasználói is vannak.
+6. Minden kódpatch után `git diff --check`; build csak Qt/qmake környezettel.
+   A végső elfogadási teszteket az alkalmazásban a felhasználó futtatja.
