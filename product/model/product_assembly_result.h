@@ -8,7 +8,7 @@
 
 #include "product_assembly_component.h"
 
-enum class AssemblyStatus { Complete, Partial, Invalid };
+enum class AssemblyStatus { Complete, Partial, Unresolved, Invalid };
 
 struct ProductAssemblyRow
 {
@@ -38,12 +38,19 @@ struct ProductAssemblyResult
 
     QStringList errors;
     QStringList warnings;
+    bool productVariantUnresolved = false;
 
     bool complete() const { return status() == AssemblyStatus::Complete; }
 
     AssemblyStatus status() const
     {
-        if (!errors.isEmpty() || rows.isEmpty())
+        if (!errors.isEmpty())
+            return AssemblyStatus::Invalid;
+
+        if (productVariantUnresolved)
+            return AssemblyStatus::Unresolved;
+
+        if (rows.isEmpty())
             return AssemblyStatus::Invalid;
 
         bool allSatisfied = true;

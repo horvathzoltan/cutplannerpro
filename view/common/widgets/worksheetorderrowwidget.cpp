@@ -92,6 +92,9 @@ QString assemblyCellText(
                    ? QString("🟡 Részleges")
                    : QString("🟡 %1").arg(sortedFamilies.join(", "));
     }
+
+    case AssemblyStatus::Unresolved:
+        return "🟡";
     }
 
     return "⚪";
@@ -156,6 +159,9 @@ QString assemblyTooltip(
         break;
     case AssemblyStatus::Invalid:
         lines << "Érvénytelen assembly-elemzés";
+        break;
+    case AssemblyStatus::Unresolved:
+        lines << "A terméktípus ismert, de az altípus nem azonosítható";
         break;
     }
 

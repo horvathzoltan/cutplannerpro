@@ -212,6 +212,18 @@ WorkSheetSummaryBuilder::buildOrderInfos(
                 effectiveTypeId = inferred.productTypeId;
                 effectiveSubtypeId = inferred.productSubtypeId;
             }
+            else if (inferred.resolution == ProductVariantResolution::TypeOnly)
+            {
+                if (!effectiveTypeId.isNull() &&
+                    effectiveTypeId != inferred.productTypeId)
+                {
+                    order.assembly.errors
+                        << "Az explicit és az inferált terméktípus eltér.";
+                    continue;
+                }
+
+                effectiveTypeId = inferred.productTypeId;
+            }
 
             if (verbose)
             {
@@ -249,6 +261,16 @@ WorkSheetSummaryBuilder::buildOrderInfos(
         order.productTypeId = effectiveTypeId;
         order.productSubtypeId = effectiveSubtypeId;
 
+        if (!effectiveTypeId.isNull() &&
+            effectiveSubtypeId.isNull() &&
+            order.inferredResolution == ProductVariantResolution::TypeOnly)
+        {
+            order.assembly.productVariantUnresolved = true;
+            order.assembly.warnings
+                << "A terméktípus ismert, de az altípus nem azonosítható.";
+            continue;
+        }
+
         if (effectiveTypeId.isNull() || effectiveSubtypeId.isNull())
         {
             switch (order.inferredResolution)
@@ -258,8 +280,6 @@ WorkSheetSummaryBuilder::buildOrderInfos(
                     << "Az anyagok alapján nem azonosítható a termékváltozat.";
                 break;
             case ProductVariantResolution::TypeOnly:
-                order.assembly.errors
-                    << "A terméktípus ismert, de az altípus nem azonosítható.";
                 break;
             case ProductVariantResolution::Ambiguous:
                 order.assembly.errors
