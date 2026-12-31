@@ -9,31 +9,12 @@
   méretet nem következtetünk.
 - Hiányzó méretet nem becslünk a family, `RelevantDimension`, anyag-
   keresztmetszet vagy a csoport maximális vágási hossza alapján.
-- Hiányzó méret esetén a tömör jelölés `Unknown(?×?)`; ismert részméretnél a
-  hiányzó oldal `?` marad (például `Unknown(1200×?)`). Nulla nem jelenhet meg
-  hiányzó adat helyettesítőjeként.
 - A felhasználó által megadott kiegészítő adatok külön tartós forrásban
   maradnak. Összefésüléskor a normalizált worksheet/order adatba kerülnek,
   hogy a táblázat és a statisztikák ugyanazt az értéket lássák.
 - A TypeOnly inference, az `Unresolved` assembly státusz, a sárga bogyó,
   valamint a BOM-family tooltip zöld/piros jelölése már elkészült:
   `c739887` és `2e34df9`.
-
-## 1. patch – hiányos méret őszinte megjelenítése
-
-**Cél:** ne jelenjen meg `0×0`, ha a teljes méret nincs megadva, és különüljön
-el a méret hiánya a számítási mód hiányától.
-
-1. A `WorkSheetOrderInfo::toSizeCalcModeString()` formázását alakítsuk úgy,
-   hogy mindkét hiányzó méretnél `Unknown(?×?)` legyen az eredmény.
-2. Ismert számítási mód mellett is `?` jelenjen meg a hiányzó méret helyén;
-   ismert méretek mellett, ismeretlen móddal `Unknown(W×H)` jelenjen meg.
-3. Részleges méretnél az ismert oldal maradjon meg, a másik legyen `?`.
-4. Csak a worksheet méretmegjelenítését módosítsuk; ne változtassuk meg
-   globálisan a `SizeCalcModeUtils` kimenetét, amíg a többi felhasználását és
-   szerződését nem ellenőriztük.
-5. Ellenőrizzük, hogy a méretoszlop rövid szövege és tooltipje nem mond
-   ellent egymásnak.
 
 ## 2. patch – a kiegészítő adatok forrásának és merge-határának felderítése
 
@@ -135,9 +116,6 @@ worksheet újragenerálásakor.
 
 ## Alkalmazásteszt – a felhasználó futtatja
 
-- Hiányzó méret: `Unknown(?×?)`, nem `0×0`.
-- Részleges méret: ismert dimenzió látszik, hiányzó dimenzió `?`.
-- Ismert méret, ismeretlen mód: a méret látszik, a mód külön ismeretlen.
 - Kiegészítő adat megadása után újragenerálás/összefésülés a megadott
   méretet a worksheet sorban és statisztikában is megmutatja.
 - Újragenerálás nem törli a kiegészítő rekordot.
@@ -152,13 +130,12 @@ worksheet újragenerálásakor.
 
 ## Végrehajtási sorrend
 
-1. Először az 1. patch kis, biztonságos UI-javítása.
-2. A 2. patch felderítése és a kiegészítőadat-folyamat kulcsának/merge-
+1. A kiegészítőadat-folyamat kulcsának/merge-
    határának megerősítése.
-3. Ezután a 3–4. patch együtt: külön forrás perzisztálása és merge a
+2. Ezután a 3–4. patch együtt: külön forrás perzisztálása és merge a
    kanonikus orderbe.
-4. Az 5–6. patch a merge-szerződéshez igazítva.
-5. A `dueDate`-del foglalkozó 7. patch külön, mert a request parsernek más
+3. Az 5–6. patch a merge-szerződéshez igazítva.
+4. A `dueDate`-del foglalkozó 7. patch külön, mert a request parsernek más
    felhasználói is vannak.
-6. Minden kódpatch után `git diff --check`; build csak Qt/qmake környezettel.
+5. Minden kódpatch után `git diff --check`; build csak Qt/qmake környezettel.
    A végső elfogadási teszteket az alkalmazásban a felhasználó futtatja.
