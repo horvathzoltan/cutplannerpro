@@ -161,7 +161,7 @@ QString assemblyTooltip(
         lines << "Érvénytelen assembly-elemzés";
         break;
     case AssemblyStatus::Unresolved:
-        lines << "A terméktípus ismert, de az altípus nem azonosítható";
+        lines << "A termékváltozat-felismerés nem teljes";
         break;
     }
 
@@ -178,7 +178,10 @@ QString assemblyTooltip(
         lines << "BOM family-k:";
         for (const auto& row : assembly.rows)
         {
-            lines << QString("%1: %2/%3 db%4")
+            const QString statusIcon =
+                row.satisfied ? "✅" : "❌";
+            lines << QString("%1 %2: %3/%4 db%5")
+                         .arg(statusIcon)
                          .arg(MaterialFamilyUtils::toString(row.family))
                          .arg(row.availableQuantity)
                          .arg(row.requiredQuantity)
