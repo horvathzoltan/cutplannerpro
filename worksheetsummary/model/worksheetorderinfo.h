@@ -58,6 +58,18 @@ struct WorkSheetOrderInfo
 
     QString toSizeCalcModeString() const
     {
+        const bool hasWidth = fullWidth_mm > 0;
+        const bool hasHeight = fullHeight_mm > 0;
+
+        if (!hasWidth && !hasHeight)
+            return "Nincs méret";
+
+        if (hasWidth && !hasHeight)
+            return QString("w=%1").arg(fullWidth_mm);
+
+        if (!hasWidth && hasHeight)
+            return QString("h=%1").arg(fullHeight_mm);
+
         return SizeCalcModeUtils::toString(calcMode, fullWidth_mm, fullHeight_mm);
     }
 
