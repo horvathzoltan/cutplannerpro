@@ -61,3 +61,14 @@
    - Határidő: a requestben lévő dátum felülírja a fájlnév-fallbacket; hiányzó request-dátumnál a fájlnév dátuma érvényesül; hibás dátum nem alakul mai dátummá.
 
 Ez most **terv, nem új kódmódosítás**; a jelenlegi commitot és branchet nem változtattam.
+
+Megnézem a branch aktuális `run_5e` tervét és a dátumkezelés körüli határokat, hogy a patch-csoportok ne mossák össze az inference/assembly változásokat a parser szélesebb hatású módosításával.
+
+Igen, a **`run_5e` végrehajtható**, és egyetértek a csoportosításoddal. Én négy egymásra épülő patchként csinálnám, mindet **ugyanazon a branchen**:
+
+1. **TypeOnly felismerés és eredményállapot** — a terv 1–2. pontja. A felismert típust kitöltjük, az altípus ismeretlen marad; ez warning, nem assembly error. Ehhez külön `Unresolved` állapotot javaslok, hogy ne keveredjen sem az érvénytelen, sem a hiányos BOM-mal.
+2. **Megjelenítés** — a 3–4. pont. A feloldatlan típus sárga bogyót és warning-tooltipet kap; a BOM-tooltipban a hiányzó family-k jól látható jelölést kapnak. Ezek együtt alkotják a felhasználói visszajelzést.
+3. **Betöltéskori újraszámítás** — az 5. pont. Itt módosítanék a terven: az `inferredResolution` és az `assembly` számított adat. Ne magukat perzisztáljuk, hanem betöltéskor ugyanazzal a közös logikával számítsuk újra őket a már mentett típustól, altípustól és anyaglistától. Így a `TypeOnly` felismerés is visszaáll, miközben nem mentünk elavulható elemzési eredményt.
+4. **Határidő a fájlnévből** — a 6. pont külön patchként, mert a request parser más felhasználóira is hathat. Először tisztázzuk a valós fájlnév-formátumokat, aztán a summary kapjon fallback dátumot, miközben a parser nem tünteti el a hiányzó dátumot mai dátummal.
+
+A 7. pont maradhat alkalmazásteszt: az első három patch után nézd meg a TypeOnly, mentés/betöltés és részleges Minitokos esetet; a dátumos teszt külön jöhet a 4. patch után. **A branch marad a mostani**, új ágat nem hozok létre.
